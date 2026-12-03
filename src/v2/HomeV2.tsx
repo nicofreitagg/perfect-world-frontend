@@ -312,8 +312,8 @@ export default function HomeV2() {
     <AutoFilm src="/assets/videos/home-film-1111.mp4" srcPhone="/assets/videos/home-film-1111-43.mp4" card="/v2/img/hero-film-1111-first.webp" cardPhone="/v2/img/hero-film-1111-first-43.webp" label={tr('Perfect World film: the future exists for those who dare to dream')}>
       <h1 className="pwl-head">
         <span className="pw-hand pwl-head-a">{tr('Wear what you')}</span>
-        <span className="pwl-head-row"><span className="pwl-hope pwl-hope-long pw-fat">{tr('BELIEVE')}<svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path className="pw-draw pw-loop" pathLength={1000} d="M306 20 C 236 0, 104 4, 44 46 C -2 80, 6 148, 88 176 C 172 204, 318 198, 372 152 C 408 120, 398 60, 330 32 C 282 12, 222 10, 160 22" /></svg></span>
-<span className="pw-hand pwl-head-b">{tr('in.')}</span></span>
+        <span className="pwl-head-row"><span className="pwl-hope pw-fat">{tr('HOPE')}<svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path className="pw-draw pw-loop" pathLength={1000} d="M306 20 C 236 0, 104 4, 44 46 C -2 80, 6 148, 88 176 C 172 204, 318 198, 372 152 C 408 120, 398 60, 330 32 C 282 12, 222 10, 160 22" /></svg></span>
+<span className="pw-hand pwl-head-b">{tr('for.')}</span></span>
       </h1>
       <p className="pwl-cine-lede">{tr('Fairly made streetwear. Six causes. A real donation with every piece.')}</p>
       {/* The tee's price and its donation side by side: the amount always says "donated" and to whom, so it never reads as the price */}
@@ -322,7 +322,6 @@ export default function HomeV2() {
         <div className="pwl-split-cell is-give"><span className="pwl-split-k">{tr('DONATED')}</span><span className="pwl-split-v">{tr('€11.11')}</span><span className="pwl-split-n">{tr('to the cause on its design. One third of the price.')}</span></div>
       </div>
       <A href="/shop" className="pwl-btn pwl-cine-btn">{tr('SHOP HOPE')}</A>
-      <p className="pw-hand pwl-cine-sign">{tr('Wear the world you hope for.')}</p>
     </AutoFilm>
   </section>
 

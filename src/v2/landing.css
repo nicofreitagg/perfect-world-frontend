@@ -1094,8 +1094,8 @@
   .pwl-cine-over.is-end,.pwl-cine-over.is-end.is-dim:hover,.pwl-cine-over.is-end.is-dim:focus-within{opacity:0;filter:none;pointer-events:none}
 }
 
-/* Hero, Dec 2026: "Wear what you BELIEVE in." + T-shirt price vs. donation */
-.pwl-hope.pwl-hope-long{font-size:clamp(64px,6.6vw,108px)}
+/* Hero, Dec 2026: "Wear what you HOPE for." + T-shirt price vs. donation */
+@media (min-width:1280px){.pwl-cine-over .pwl-hope{font-size:clamp(96px,8.4vw,150px)}}
 .pwl-split{display:flex;gap:0;margin:0 0 24px;width:fit-content;max-width:100%;border:1.5px solid currentColor;border-radius:18px;overflow:hidden;text-shadow:none}
 .pwl-split-cell{display:flex;flex-direction:column;gap:4px;padding:12px 20px;min-width:0}
 .pwl-split-cell:first-child{flex:none}
@@ -1104,11 +1104,9 @@
 .pwl-split-k{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;opacity:.85}
 .pwl-split-v{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(28px,2.6vw,38px);line-height:1}
 .pwl-split-n{font-size:14px;line-height:1.35;font-weight:500}
-.pwl-cine-sign{margin:16px 0 0;font-size:clamp(20px,1.7vw,26px);opacity:.85}
 @media (min-width:1280px){.pwl-cine-over .pwl-split{background:rgba(11,10,9,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}}
 @media (max-width:1279px){.pwl-split{margin-left:auto;margin-right:auto;text-align:left}}
 @media (max-width:640px){
-  .pwl-hope.pwl-hope-long{font-size:clamp(60px,17vw,84px)}
   .pwl-split-cell{padding:12px 14px}
   .pwl-split-cell.is-give{max-width:none}
   .pwl-split-k{font-size:11px;letter-spacing:.08em}
