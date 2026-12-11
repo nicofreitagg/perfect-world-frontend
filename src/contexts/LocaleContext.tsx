@@ -28,9 +28,17 @@ const LocaleContext = createContext<LocaleState>({
 // eslint-disable-next-line react-refresh/only-export-components
 export const useLocale = () => useContext(LocaleContext)
 
-function applyBuyerContext(country: string | null, language: string) {
+// Shopify always gets Germany as the buyer country, never the visitor's location.
+// Asking Shopify "in the visitor's country" made every product unavailable for anyone
+// browsing from outside our shipping zone (Dubai, US, UK...), even when they wanted to
+// send it to a German or other European address. Now everyone can shop; Shopify's
+// checkout checks the shipping address and only accepts countries we deliver to.
+// Prices are the same everywhere (EUR), so nothing else changes.
+const SHOP_COUNTRY = 'DE'
+
+function applyBuyerContext(_country: string | null, language: string) {
   setShopifyBuyerContext({
-    country: country ?? undefined,
+    country: SHOP_COUNTRY,
     language: language.toUpperCase() as 'EN' | 'ES' | 'DE',
   })
 }
