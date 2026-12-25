@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import Shell from './Shell'
 import { A } from './A'
@@ -73,6 +73,7 @@ export default function ProductHandleV2() {
   const price = variant ? Number(variant.price.amount) : Number(p.priceRange.minVariantPrice.amount)
   const give = giveOf(p.title)
   const kindOf = /bomber/i.test(p.title) ? 'bomber' : /beanie/i.test(p.title) ? undefined : WOMEN.test(p.title) ? 'tshirt' : extractProductType(p.title)
+  const partner = causeBySlug(minDesignOf(p.title)?.slug)?.partner ?? (og ? cause?.partner : undefined)
   const does = impactOf(causeBySlug(minDesignOf(p.title)?.slug)?.id ?? (og ? cause?.id : undefined), kindOf)
   // Minimal: the back (the design) leads, for the picked colour when Shopify has its photo.
   // OG listings come in the same front/back pairs, so the back print leads there too.
@@ -104,7 +105,7 @@ export default function ProductHandleV2() {
               </div>
             )}
             <p style={{ margin: '14px 0 0', fontFamily: mono, fontSize: '22px' }}>€{price.toFixed(2)}</p>
-            {give && <p style={{ margin: '6px 0 0', fontFamily: mono, fontSize: '14px', color: '#c0322a' }}>€{give} {/beanie/i.test(p.title) ? t('shared by all six partners') : t('goes to the partner it was made with')}</p>}
+            {give && <p style={{ margin: '6px 0 0', fontFamily: mono, fontSize: '14px', color: '#c0322a' }}>€{give} {/beanie/i.test(p.title) ? t('shared by all six partners') : partner ? `${t('goes to')} ${partner}` : t('goes to the partner it was made with')}</p>}
             {does && <p style={{ margin: '6px 0 0', fontSize: '15px', lineHeight: 1.45, color: '#3a3a3a', maxWidth: '440px' }}>= {t(does)}</p>}
           </div>
           {colours.length > 1 && (
@@ -131,15 +132,25 @@ export default function ProductHandleV2() {
               </div>
             </div>
           )}
-          <button type="button" disabled={!variant} onClick={() => { if (!variant) return; addToCart({ variantId: variant.id, productId: p.id, title: p.title, variant: variant.title, price, image: p.images[0]?.url ?? '', quantity: 1 }); openCart() }} style={{ minHeight: '56px', borderRadius: '999px', border: 'none', background: '#0b0b0c', color: '#fff', fontFamily: 'inherit', fontWeight: 700, fontSize: '16px', cursor: variant ? 'pointer' : 'not-allowed', opacity: variant ? 1 : 0.5 }}>
+          <AddButton images={images} colourUrl={colourFront} minimal={minimal} disabled={!variant} onAdd={(image) => { if (!variant) return; addToCart({ variantId: variant.id, productId: p.id, title: p.title, variant: variant.title, price, image, quantity: 1 }); openCart() }}>
             {variant ? `${t('ADD TO CART')} · €${price.toFixed(2)}` : t(noShip ? "WE DON'T DELIVER TO YOUR COUNTRY YET" : 'SOLD OUT')}
-          </button>
+          </AddButton>
           {noShip && !variant && <p style={{ margin: '-10px 0 0', fontSize: '14px', lineHeight: 1.5, color: '#3a3a3a' }}>{t("Currently we only ship within the EU and Switzerland. We hope to come to you soon.")} {t("Still keen? Write to us at")} <a href="mailto:info@perfectworld.global" style={{ color: "#0b0b0c", fontWeight: 600 }}>info@perfectworld.global</a>{t(", maybe we can find a way.")}</p>}
           {p.descriptionHtml ? <div className="pw-desc" dangerouslySetInnerHTML={{ __html: cleanDescription(p.descriptionHtml) }} /> : p.description && <p style={{ margin: 0, fontSize: '16px', lineHeight: 1.6, color: '#3a3a3a' }}>{p.description}</p>}
           <p style={{ margin: 0, fontFamily: mono, fontSize: '12px', color: '#5c5c5c' }}>{t('MADE TO ORDER · ABOUT 1½ TO 2 WEEKS · SHIPPING FROM €5.95')}</p>
         </div>
       </section>
     </Shell>
+  )
+}
+
+// Add to cart, with the photo of the picked colour (the design side when the photos come in pairs).
+function AddButton({ images, colourUrl, minimal, disabled, onAdd, children }: { images: { url: string }[]; colourUrl?: string; minimal: boolean; disabled: boolean; onAdd: (image: string) => void; children: ReactNode }) {
+  const pair = useDesignPairOrGuess(minimal ? images : undefined, colourUrl)
+  return (
+    <button type="button" disabled={disabled} onClick={() => onAdd((minimal && pair?.[0]) || colourUrl || images[0]?.url || '')} style={{ minHeight: '56px', borderRadius: '999px', border: 'none', background: '#0b0b0c', color: '#fff', fontFamily: 'inherit', fontWeight: 700, fontSize: '16px', cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.5 : 1 }}>
+      {children}
+    </button>
   )
 }
 
