@@ -33,8 +33,8 @@ const ALIVE: { slug: string; img: string; piece: string; src?: string }[] = [
   { slug: 'endangered-oceans', img: 'oceans', piece: 'T-shirt' },
   { slug: 'cool-down', img: 'cool-tote', piece: 'Tote bag' },
   { slug: 'one-world', img: 'one-world-oversized', piece: 'Oversized shirt' },
-  // Hoodie in India Ink Grey (Nico, 16 Oct): no local mockup yet, so the Shopify photo is cut out in the browser.
-  { slug: 'wild-at-heart', img: 'wild', piece: 'Hoodie', src: 'https://cdn.shopify.com/s/files/1/0862/1110/1009/files/mockup-c715-back_0293fc2a-f3eb-4550-8923-ba3a9a602961.jpg?v=1791818463' },
+  // Hoodie in India Ink Grey (Nico, 16 Oct). Saved here, because the Shopify link broke when the photo was replaced.
+  { slug: 'wild-at-heart', img: 'wild-hoodie', piece: 'Hoodie' },
   { slug: 'rich-in-life', img: 'womens-rich', piece: "Women's T-shirt" },
 ]
 // Three pieces up front, each with only its price and where its amount goes.

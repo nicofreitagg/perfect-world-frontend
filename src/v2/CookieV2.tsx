@@ -50,11 +50,12 @@ export default function CookieV2() {
 
   if (!open) return null
   return (
+    // Sits below the cart (2147482000), so it never covers the checkout button on phones.
     <div
       role="dialog"
       aria-label={tr("Cookies")}
       style={{
-        position: 'fixed', left: small ? '10px' : '16px', right: small ? '10px' : '16px', bottom: small ? '10px' : '16px', zIndex: 2147483000, maxWidth: '400px',
+        position: 'fixed', left: small ? '10px' : '16px', right: small ? '10px' : '16px', bottom: small ? '10px' : '16px', zIndex: 2147481000, maxWidth: '400px',
         background: '#f8f2e7', color: '#0b0b0c', border: '1.5px solid #0b0b0c', borderRadius: small ? '16px' : '22px',
         boxShadow: '0 18px 40px rgba(0,0,0,.18)', padding: small ? '10px 12px' : '18px 18px 16px',
         fontFamily: "'Bricolage Grotesque', system-ui, sans-serif", fontWeight: 500,
