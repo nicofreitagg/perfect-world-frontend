@@ -4,7 +4,7 @@ import { useT } from './t'
 // What the clothes are made of, only what is true for each piece (25 Dec 2026), with the old site's hover effect: the icon glows and the glass card lights up.
 const CERTS = [
   { name: 'Organic cotton', sub: 'T-shirts and hoodies', rgb: '52,211,153', icon: <><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76z" /><path d="m9 12 2 2 4-4" /></> },
-  { name: 'Recycled', sub: 'Bomber and tote bag', rgb: '96,165,250', icon: <><path d="M10 2v7.586a1 1 0 0 1-.293.707l-6.414 6.414a1 1 0 0 0-.293.707V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2.586a1 1 0 0 0-.293-.707l-6.414-6.414a1 1 0 0 1-.293-.707V2z" /><path d="M6 14h12" /></> },
+  { name: 'Recycled', sub: 'Bomber and tote bag', rgb: '96,165,250', icon: <><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></> },
   { name: 'Made to order', sub: 'Printed once you buy', rgb: '251,113,133', icon: <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /> },
   { name: 'Fair Wear', sub: 'Stanley/Stella is a member', rgb: '251,191,36', icon: <><rect width="20" height="14" x="2" y="6" rx="2" /><path d="M16 6V4a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v2" /><path d="M12 11h.01" /></> },
 ]
@@ -35,8 +35,8 @@ export default function Sustain() {
               <span className="pw-cert-ico">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c.icon}</svg>
               </span>
-              <p className="pw-fat pw-cert-name">{c.name}</p>
-              <p style={{ margin: '8px 0 0', fontSize: '16px', color: 'rgba(255,255,255,.7)' }}>{c.sub}</p>
+              <p className="pw-fat pw-cert-name">{tr(c.name)}</p>
+              <p style={{ margin: '8px 0 0', fontSize: '16px', color: 'rgba(255,255,255,.7)' }}>{tr(c.sub)}</p>
             </div>
           ))}
         </div>
