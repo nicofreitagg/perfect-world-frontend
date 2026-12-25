@@ -115,7 +115,7 @@ export function SizeGuideV2() {
   }, [])
   return (
     <Shell active="/shop">
-      <Page kicker={t('fits like this.')} title={t('Size guide')} sub={t('Every piece is a Stanley/Stella garment in organic cotton. These are the official measurements, in centimetres, with the piece laid flat.')}>
+      <Page kicker={t('fits like this.')} title={t('Size guide')} sub={t('These are the official measurements, in centimetres, with the piece laid flat.')}>
         <div className="pw-howto">
           <p><b>A · {t('Half chest')}</b> {t('Straight across the front, 2.5 cm below the armholes.')}</p>
           <p><b>B · {t('Body length')}</b> {t('From the highest point of the shoulder down to the hem.')}</p>

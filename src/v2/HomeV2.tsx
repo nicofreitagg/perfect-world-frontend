@@ -15,6 +15,7 @@ import { CAUSES, causeBySlug, causeTitle as titleCase } from './causes'
 import { PIECES, NEW_PIECES, MIN_DESIGNS, icon, minDesignOf, pieceOf, type CauseKey } from './data'
 import { useCart } from '../contexts/CartContext'
 import CartDrawer from './CartDrawerV2'
+import HomeHero from './HomeHero'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useT } from './t'
 // Phones show the flat globe; the same ?globe= trial skins as the 3D one (Nico 19 Oct).
@@ -54,126 +55,6 @@ const VOICES = [
   { name: 'Ilai Bachrach', img: '/v2/img/voice-ilai.webp', pos: '50% 18%', quote: 'Perfect World for me is about creating one world where we care for each other and love each other the way we are, as imperfect beings.' },
   { name: 'Nico Higgins', img: '/v2/img/voice-nico.webp', pos: '50% 35%', quote: "It makes it easier for people to make a difference and help charities they may not have heard of." },
 ]
-
-const FIRST_WORD_S = 1.6
-// Light frames in the desktop film: the 11.11 intro card (until ~1.25 s) and the Together. Not Alone. end card (from ~58.4 s on desktop).
-const INTRO_END_S = 1.25
-const END_CARD_S = 58.4
-
-/** The film fills the hero and plays by itself with sound where the browser allows it, looping. It opens on the 11.11 card, then the copy fades in over it. */
-function AutoFilm({ src, srcPhone, card, cardPhone, label, children }: { src: string; srcPhone: string; card: string; cardPhone: string; label: string; children: React.ReactNode }) {
-  const tr = useT()
-  const ref = useRef<HTMLVideoElement>(null)
-  // The 11.11 card and countdown run for everyone, Reduce Motion included (only the zoom is left out then).
-  const [intro, setIntro] = useState(true)
-  const [muted, setMuted] = useState(true)
-  // Sound on by default (Nico 2 Nov). Browsers only allow sound after a first tap or key, so until then the film
-  // plays muted and a note says "Tap for sound"; with sound a short "Sound is on" note shows next to the button.
-  const [note, setNote] = useState<'' | 'on' | 'tap'>('')
-  const wantSound = useRef(true)
-  const swallow = useRef(false)
-  useEffect(() => { if (note !== 'on') return; const id = setTimeout(() => setNote(''), 4500); return () => clearTimeout(id) }, [note])
-  const [paused, setPaused] = useState(false)
-  // The countdown starts only once the 11.11 card is on screen (Nico 16 Oct: on a slow phone the time ran out before it showed).
-  const cardRef = useRef<HTMLImageElement>(null)
-  const [cardReady, setCardReady] = useState(false)
-  useEffect(() => {
-    if (cardRef.current?.complete) setCardReady(true)
-    const id = setTimeout(() => setCardReady(true), 6000)
-    return () => clearTimeout(id)
-  }, [])
-  // The 11.11 card stays up until the film is really playing (phones on low power never autoplay).
-  const [playing, setPlaying] = useState(false)
-  // The copy is the focus until the first spoken word ("Sometimes," at ~2.2 s), then steps back so the film leads.
-  const [dim, setDim] = useState(false)
-  // On the light intro card the copy turns ink; on the end card it steps away so the card reads alone.
-  const [tone, setTone] = useState<'intro' | 'film' | 'end'>('intro')
-  const phone = useMemo(() => window.matchMedia('(max-width:700px)').matches, [])
-  useEffect(() => {
-    const v = ref.current
-    if (!v) return
-    // Browsers only autoplay a film that is muted as an attribute too (React sets just the property).
-    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '')
-    const go = () => {
-      if (!wantSound.current) { v.play().catch(() => {}); return }
-      v.muted = false
-      v.play().then(() => { setMuted(false); setNote('on') }).catch(() => {
-        v.muted = true; setMuted(true)
-        v.play().then(() => setNote('tap')).catch(() => {})
-      })
-    }
-    // If the browser still holds it back (low power mode, data saver), the first touch, scroll or key starts it.
-    // The film waits for the intro, then starts from its first frame.
-    let ready = false
-    const kick = (e: Event) => {
-      if (stopped.current) return off()
-      if (!ready) return
-      // The buttons handle their own taps.
-      if ((e.target as Element | null)?.closest?.('.pwl-film-ctrls')) return
-      // A real tap or key may switch the sound on (scrolling can't); a tap on the film then doesn't also pause it.
-      if (e.type !== 'scroll' && wantSound.current && v.muted && !v.paused) {
-        v.muted = false; setMuted(false); setNote('on')
-        if ((e.target as Element | null)?.closest?.('.pwl-cine-stage')) swallow.current = true
-      }
-      if (v.paused) { go(); if ((e.target as Element | null)?.closest?.('.pwl-cine-stage')) swallow.current = true }
-      if (!v.paused && (!v.muted || !wantSound.current)) off()
-    }
-    const off = () => ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((e) => window.removeEventListener(e, kick))
-    ;['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((e) => window.addEventListener(e, kick, { passive: true }))
-    // The intro (Nico 16 Oct): the 11.11 card holds with a slow zoom and a countdown, then the film runs from its start.
-    if (!cardReady || !introRef.current) return off
-    let id3 = 0
-    // If the phone still holds the film back (low power, data saver), show the play button so one tap starts it.
-    const start = () => { ready = true; v.currentTime = 0; setIntro(false); go(); id3 = window.setTimeout(() => { if (v.paused) setPaused(true) }, 2500) }
-    // 6 Nov: one 4:3 film for every screen, with its own 11.11 intro card, so it starts straight away everywhere.
-    const id = setTimeout(start, 0)
-    return () => { clearTimeout(id); clearTimeout(id3); off() }
-  }, [cardReady, phone])
-  const introRef = useRef(true)
-  useEffect(() => { introRef.current = intro }, [intro])
-  // Pause and play (Nico 16 Oct); once paused by hand, nothing restarts it by itself.
-  const stopped = useRef(false)
-  const toggle = () => { const v = ref.current; if (!v) return; if (swallow.current) { swallow.current = false; return } setIntro(false); if (v.paused) { stopped.current = false; v.play().catch(() => {}); setPaused(false) } else { stopped.current = true; v.pause(); setPaused(true) } }
-  const sound = () => { const v = ref.current; if (!v) return; const m = !v.muted; v.muted = m; setMuted(m); wantSound.current = !m; setNote(''); setIntro(false); v.play().catch(() => {}) }
-  const full = () => {
-    const v = ref.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null
-    if (!v) return
-    setIntro(false); stopped.current = false
-    if (v.muted) { v.muted = false; setMuted(false); wantSound.current = true; setNote('') }
-    v.play().catch(() => {}); setPaused(false)
-    if (v.requestFullscreen) v.requestFullscreen().catch(() => v.webkitEnterFullscreen?.())
-    else v.webkitEnterFullscreen?.()
-  }
-  return (
-    <div className="pwl-cine-box">
-    <div className="pwl-cine-stage">
-      <video ref={ref} src={phone ? srcPhone : src} poster={phone ? cardPhone : card} muted playsInline preload="auto" aria-label={label} className="pwl-autofilm" onClick={toggle} onPlaying={() => { setPlaying(true); setPaused(false) }} onEnded={() => setPaused(true)} onTimeUpdate={(e) => { const t = e.currentTarget.currentTime; const d = t >= FIRST_WORD_S; if (d !== dim) setDim(d); const n = t < INTRO_END_S ? 'intro' : t >= END_CARD_S ? 'end' : 'film'; if (n !== tone) setTone(n) }} />
-      <div className="pwl-cine-shade" aria-hidden="true" />
-      <picture>
-        <source media="(max-width:700px)" srcSet={cardPhone} />
-        <img ref={cardRef} onLoad={() => setCardReady(true)} src={card} alt="" aria-hidden="true" className={'pwl-autofilm-card' + (intro && cardReady ? ' is-intro' : '') + (!intro && playing ? ' is-gone' : '')} />
-      </picture>
-      <div className="pwl-film-ctrls">
-      {note && <span className="pwl-sound-note" role="status">{note === 'on' ? tr('Sound is on') : tr('Tap for sound')}</span>}
-      <button type="button" className="pwl-autofilm-pause" onClick={toggle} aria-label={paused ? tr('Play') : tr('Pause')}>
-        <svg viewBox="0 0 24 24" aria-hidden="true">{paused ? <path d="M8 5v14l11-7z" fill="currentColor" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />}</svg>
-      </button>
-      <button type="button" className="pwl-autofilm-pause" onClick={full} aria-label={tr('Full screen')}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </button>
-      <button type="button" className={'pwl-autofilm-sound' + (muted ? ' is-muted' : '')} onClick={sound} aria-pressed={!muted} aria-label={muted ? tr('Sound on') : tr('Sound off')}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />{muted
-          ? <path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          : <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />}</svg>
-        <span>{muted ? tr('Turn sound on') : tr('Sound off')}</span>
-      </button>
-      </div>
-    </div>
-    {/* On wide screens the copy sits on the film; narrower, it sits under it so it never meets the film's own captions. */}
-    <div className={'pwl-cine-over is-in' + (dim ? ' is-dim' : '') + ' is-' + tone}>{children}</div>
-    </div>
-  )
-}
 
 /** The six Minimal designs: the artwork draws itself, then the piece it's printed on floats in. Cycles until someone picks one. */
 function DesignStage() {
@@ -307,18 +188,8 @@ export default function HomeV2() {
   <Header big dark={look === 'dark'} active="/" cartCount={cartCount} openCart={openCart} />
   {asked && <LookSwitch look={look} />}
 
-  {/* 1 · Hero: the film fills the first screen; it opens on the 11.11 card, then the line and SHOP HOPE come in */}
-  <section id="top" className="pwl-cine pw-iso">
-    <AutoFilm src="/assets/videos/home-film-1111.mp4" srcPhone="/assets/videos/home-film-1111-43.mp4" card="/v2/img/hero-film-1111-first.webp" cardPhone="/v2/img/hero-film-1111-first-43.webp" label={tr('Perfect World film: the future exists for those who dare to dream')}>
-      <h1 className="pwl-head">
-        <span className="pw-hand pwl-head-a">{tr('Wear the world you')}</span>
-        <span className="pwl-head-row"><span className="pwl-hope pw-fat">{tr('HOPE')}<svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path className="pw-draw pw-loop" pathLength={1000} d="M306 20 C 236 0, 104 4, 44 46 C -2 80, 6 148, 88 176 C 172 204, 318 198, 372 152 C 408 120, 398 60, 330 32 C 282 12, 222 10, 160 22" /></svg></span>
-<span className="pw-hand pwl-head-b">{tr('for.')}</span></span>
-      </h1>
-      <p className="pwl-cine-lede">{tr('Clothing that helps the world: every piece supports a cause.')} <b>{tr('Join the movement.')}</b></p>
-      <A href="/shop" className="pwl-btn pwl-cine-btn">{tr('SHOP HOPE')}</A>
-    </AutoFilm>
-  </section>
+  {/* 1 · Hero: who it's for, what we do, one button, and a short clip */}
+  <HomeHero />
 
   <Lines />
 
@@ -526,7 +397,7 @@ function HowSteps() {
       </div>
       <ol className="pwl-how">
         <li><span className="pwl-how-pic pwl-how-art"><img key={h.a.slug} className="pwl-how-swap" src={`/v2/img/art-${h.a.slug}-w.webp`} alt={`${d.name}, ${tr('artwork')}`} /></span><span className="pwl-how-n">1</span><b><span className="pwl-how-k">1. </span>{tr('Pick a design')}</b><span>{tr('Each one belongs to one of six causes.')}</span></li>
-        <li><span className="pwl-how-pic"><PieceImg key={h.a.img} className="pwl-how-swap" a={h.a} alt={`${d.name} ${tr(h.a.piece)}`} /></span><span className="pwl-how-n">2</span><b><span className="pwl-how-k">2. </span>{tr('We print it for you')}</b><span>{tr('Made to order, so nothing is wasted.')}</span></li>
+        <li><span className="pwl-how-pic"><PieceImg key={h.a.img} className="pwl-how-swap" a={h.a} alt={`${d.name} ${tr(h.a.piece)}`} /></span><span className="pwl-how-n">2</span><b><span className="pwl-how-k">2. </span>{tr('We print it for you')}</b><span>{tr('Made to order, so there are no piles of unsold stock.')}</span></li>
         <li><span className="pwl-how-pic pwl-how-amt"><span className="pw-fat" aria-live="polite"><CountUp to={h.give} run={seen} /></span>{c && <img key={c.logo} className="pwl-how-swap" src={c.logo} alt={c.partner} loading="lazy" />}</span><span className="pwl-how-n">3</span><b><span className="pwl-how-k">3. </span>{tr('A fixed amount supports the partner')}</b><span>{c ? `${tr('For')} ${c.partner}, ${tr('already in the price.')}` : tr('Already in the price of every piece.')} <A href="/how-giving-works" className="pwl-how-link">{tr('How giving works')}</A></span></li>
       </ol>
     </div>
