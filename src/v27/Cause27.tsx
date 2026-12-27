@@ -40,7 +40,7 @@ export default function Cause27() {
       <section className="y27-band is-paper"><div className="y27-in y27-blocks">
         {c.blocks.map((b) => (
           <div key={b.title}>
-            <h2>{TITLES[b.title] ? <Two a={TITLES[b.title][0]} b={TITLES[b.title][1]} /> : <>{tr('Meet')} <i>{c.partner}.</i></>}
+            <h2>{TITLES[b.title] ? <Two a={TITLES[b.title][0]} b={TITLES[b.title][1]} /> : <>{tr('This is')} <i>{c.partner}.</i></>}
               {!TITLES[b.title] && <img src={c.logo} alt={`${c.partner} logo`} className="y27-plogo" />}
             </h2>
             <div>{b.paras.map((p) => <p key={p}>{tr(p)}</p>)}</div>
