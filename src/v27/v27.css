@@ -261,19 +261,32 @@
 .y27-worn a{text-decoration:underline;text-underline-offset:4px}
 
 /* What gives them hope: the partners' own answers */
-.y27-face{position:relative;aspect-ratio:4/5;background:var(--ink)}
+.y27-face{position:relative;aspect-ratio:4/5;background:#fff}
 .y27-face video{width:100%;height:100%;object-fit:cover}
-.y27-face button{position:absolute;inset:0;display:flex;align-items:flex-end;padding:clamp(12px,1.4vw,24px)}
-.y27-face .y27-btn{padding:13px 20px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.y27-face button:hover .y27-btn{transform:translateY(-6px)}
-.y27-hope{display:grid;grid-template-columns:minmax(0,clamp(320px,42vw,680px)) 1fr;align-items:center}
+.y27-face button{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:clamp(18px,8%,52px);background:#fff;color:var(--ink);container-type:inline-size}
+.y27-ask{font-weight:500;font-size:14cqw;letter-spacing:-.045em;line-height:.98}
+.y27-ask i{display:block;font-family:'Serif 27',Georgia,serif;font-weight:400;font-size:1.15em;letter-spacing:-.02em;line-height:.95}
+.y27-face button img{width:56cqw;height:36cqw;object-fit:contain;object-position:0 50%;margin:auto 0}
+.y27-face .y27-more{margin:0;font-size:max(15px,4.4cqw);text-decoration-color:var(--line)}
+.y27-face button:hover .y27-more{text-decoration-thickness:4px}
+.y27-hope{display:grid;grid-template-columns:minmax(0,clamp(320px,40vw,620px)) 1fr;align-items:center}
 .y27-hope>div+div{padding:clamp(36px,5vw,88px) var(--x) clamp(36px,5vw,88px) clamp(24px,5vw,88px)}
-.y27-hope blockquote{margin:clamp(24px,3.4vw,52px) 0 clamp(20px,2.4vw,34px);font-weight:500;font-size:clamp(25px,2.9vw,44px);letter-spacing:-.035em;line-height:1.14;text-wrap:balance}
+.y27-hope blockquote{margin:0 0 clamp(20px,2.4vw,34px);font-weight:500;font-size:clamp(28px,3.7vw,58px);letter-spacing:-.04em;line-height:1.08;text-wrap:balance}
 .y27-hope p+p{margin-top:12px;font-size:15px}
 .y27 :is(.y27-hope,.y27-hopes) b{font-weight:500}
-.y27-hopes{padding-top:clamp(56px,8vw,112px)}
-.y27-hopes ul{display:grid;grid-template-columns:repeat(6,1fr);margin-top:clamp(32px,4vw,56px)}
-.y27-hopes li>p{padding:14px clamp(12px,1.3vw,20px) 20px;font-size:15px;line-height:1.35}
+.y27-hopes{padding:clamp(56px,8vw,112px) var(--x) 0}
+.y27-hopes .y27-pad{padding:0}
+.y27-hopes ul{max-width:1240px;margin:clamp(28px,4vw,52px) auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,2.6vw,38px) clamp(10px,1.6vw,22px)}
+.y27-hopes li>p{padding-top:12px;font-size:16px;line-height:1.35}
+
+/* Real moments from the partners */
+.y27-moments h2{padding:0 var(--x) clamp(24px,3.4vw,48px)}
+.y27-moments>div{display:grid;grid-template-columns:1fr 1fr}
+.y27-moments figure{margin:0}
+.y27-moments button{display:block;width:100%}
+.y27-moments :is(img,video){display:block;width:100%;aspect-ratio:1;max-height:86vh;object-fit:cover}
+.y27-moments figcaption{padding:14px var(--x) clamp(22px,3vw,40px);font-weight:500}
+@media(max-width:640px){.y27-moments>div{grid-template-columns:1fr}}
 
 /* What sits in the shared older parts, dressed for this look */
 .y27 .pw-langnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 18px;max-width:none;margin:0;padding:8px var(--x);background:#F2C230;color:var(--ink);border:0;border-radius:0;box-shadow:none;font:400 16px/1.4 'Inter 27',system-ui,sans-serif}
@@ -323,7 +336,6 @@
   .y27-field{min-height:270px}
   .y27-logos{grid-template-columns:repeat(3,1fr)}
   .y27-facts{grid-template-columns:1fr 1fr;gap:24px}
-  .y27-hopes ul{grid-template-columns:repeat(3,1fr)}
   .y27-does li{grid-template-columns:clamp(100px,15vw,150px) 1fr}
   .y27-does li p{grid-column:2}
   .y27-foot-row{grid-template-columns:1fr}
@@ -336,8 +348,6 @@
   .y27-hope{grid-template-columns:1fr}
   .y27-hope>div+div{padding:32px 20px 48px}
   .y27-hopes ul{grid-template-columns:1fr 1fr}
-  .y27-hopes .y27-face button{padding:0}
-  .y27-hopes .y27-btn{padding:9px 13px;font-size:15px}
   .y27-worn img{height:64vw}
   .y27-worn h2{font-size:clamp(28px,8.4vw,44px);padding:0 16px}
   .y27-top{flex-wrap:wrap;justify-content:space-between;padding-top:10px;padding-bottom:4px;gap:0 12px}

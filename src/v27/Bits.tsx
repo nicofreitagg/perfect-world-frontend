@@ -3,7 +3,9 @@ import { A } from '../v2/A'
 import { useT } from '../v2/t'
 import { useCutout } from '../v2/cutout'
 import { hexOf } from '../v2/colours'
-import { useScrollShare } from './motion'
+import { CAUSES } from '../v2/causes'
+import { MOMENTS, type Moment } from './moments'
+import { calm, useScrollShare } from './motion'
 import { WORN, wornPic } from './worn'
 import { HOPE } from './hope'
 import { FIELDS, GARMENT, KINDS, type Field, type Item, coloursOf, fieldOf, leadOf, linkOf, partnerOf, shotsOf } from './data'
@@ -148,12 +150,14 @@ export function Worn({ item, items }: { item: Item; items?: Item[] }) {
   )
 }
 
-/** The face of someone behind a cause. A tap plays their answer, with sound, and stops any other film. */
+/** A film with a quiet cover: the question and the partner's logo. A tap plays the answer, with sound, and stops any other film. */
 export function Face({ slug }: { slug: string }) {
   const tr = useT()
   const ref = useRef<HTMLVideoElement>(null)
   const [on, setOn] = useState(false)
   const h = HOPE[slug]
+  const f = fieldOf(slug)!
+  const partner = partnerOf({ slug })
   const play = () => {
     document.querySelectorAll<HTMLVideoElement>('.y27-face video').forEach((v) => { if (v !== ref.current) v.pause() })
     setOn(true)
@@ -161,8 +165,12 @@ export function Face({ slug }: { slug: string }) {
   }
   return (
     <div className="y27-face">
-      <video ref={ref} src={`/v2/video/hope-${slug}.mp4`} poster={`/v2/img/hope-${slug}.webp`} preload="none" playsInline controls={on} onEnded={(e) => { setOn(false); e.currentTarget.load() }} aria-label={`${h.name}: ${tr('What gives you')} ${tr('hope?')}`} />
-      {!on && <button type="button" onClick={play} aria-label={`${tr('Play the video')}: ${h.name}`}><span className="y27-btn">{tr('Play')}</span></button>}
+      <video ref={ref} src={`/v2/video/hope-${slug}.mp4`} preload="none" playsInline controls={on} onEnded={(e) => { setOn(false); e.currentTarget.load() }} aria-label={`${h.name}: ${tr('What gives you')} ${tr('hope?')}`} />
+      {!on && <button type="button" onClick={play} aria-label={`${tr('Play the video')}: ${tr('What gives you')} ${tr('hope?')} ${partner}`} style={{ ['--line' as string]: f.line }}>
+        <span className="y27-ask"><Two a="What gives you" b="hope?" /></span>
+        <img src={CAUSES.find((c) => c.slug === slug)?.logo} alt="" loading="lazy" />
+        <span className="y27-more">{tr('Play')}</span>
+      </button>}
     </div>
   )
 }
@@ -173,10 +181,9 @@ export function HopeOf({ slug }: { slug: string }) {
   const h = HOPE[slug]
   if (!h) return null
   return (
-    <section className="y27-hope is-ink" aria-labelledby="y27-hope">
+    <section className="y27-hope is-paper" aria-label={`${tr('What gives you')} ${tr('hope?')}`}>
       <Face slug={slug} />
       <div>
-        <h2 id="y27-hope"><Two a="What gives you" b="hope?" /></h2>
         <blockquote>“{tr(h.says)}”</blockquote>
         <p><b>{tr(h.name)}</b><br />{h.role && `${tr(h.role)}, `}{partnerOf({ slug })}</p>
         {h.note && <p>{tr(h.note)}</p>}
@@ -189,12 +196,48 @@ export function HopeOf({ slug }: { slug: string }) {
 export function HopeAll() {
   const tr = useT()
   return (
-    <section className="y27-hopes is-ink" aria-labelledby="y27-hopes">
+    <section className="y27-hopes is-paper" aria-labelledby="y27-hopes">
       <div className="y27-pad"><div className="y27-in">
-        <h2 id="y27-hopes"><Two a="What gives you" b="hope?" /></h2>
-        <p className="y27-lead">{tr('We asked the people behind the six causes.')}</p>
+        <h2 id="y27-hopes"><Two a="We asked all six" b="one question." /></h2>
       </div></div>
-      <ul>{FIELDS.map((f) => <li key={f.slug} className={`is-${f.bg}`}><Face slug={f.slug} /><p><b>{tr(HOPE[f.slug].name)}</b><br />{partnerOf(f)}</p></li>)}</ul>
+      <ul>{FIELDS.map((f) => <li key={f.slug}><Face slug={f.slug} /><p><b>{tr(HOPE[f.slug].name)}</b><br />{partnerOf(f)}</p></li>)}</ul>
+    </section>
+  )
+}
+
+/** One photo, or one silent loop that plays only while it is on screen. A tap stops and starts it. */
+function MomentPic({ src, m }: { src: string; m: Moment }) {
+  const tr = useT()
+  const ref = useRef<HTMLVideoElement>(null)
+  const [on, setOn] = useState(() => !calm())
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    if (!on) { v.pause(); return }
+    const io = new IntersectionObserver((e) => { if (e[e.length - 1].isIntersecting) v.play().catch(() => {}); else v.pause() }, { threshold: .25 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [on])
+  return (
+    <figure>
+      {m.film
+        ? <button type="button" onClick={() => setOn(!on)} aria-label={`${tr(on ? 'Pause the video' : 'Play the video')}: ${tr(m.says)}`}>
+            <video ref={ref} src={`${src}.mp4`} poster={`${src}.webp`} loop muted playsInline preload="none" />
+          </button>
+        : <img src={`${src}.webp`} alt="" loading="lazy" />}
+      <figcaption>{tr(m.says)}</figcaption>
+    </figure>
+  )
+}
+
+/** Two real moments from a partner's work. */
+export function Moments({ slug }: { slug: string }) {
+  const two = MOMENTS[slug]
+  if (!two) return null
+  return (
+    <section className="y27-moments is-paper" aria-labelledby="y27-moments">
+      <h2 id="y27-moments"><Two a="What caring" b="looks like." /></h2>
+      <div>{two.map((m, i) => <MomentPic key={m.says} src={`/v2/moments/${slug}-${i + 1}`} m={m} />)}</div>
     </section>
   )
 }

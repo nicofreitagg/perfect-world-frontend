@@ -5,7 +5,7 @@ import { useT } from '../v2/t'
 import { CAUSES, IMPACT, SITES, ext, type GiveKind } from '../v2/causes'
 import { usePageTitle } from '../hooks/usePageTitle'
 import Shell27 from './Shell27'
-import { HopeOf, Rack, Two } from './Bits'
+import { HopeOf, Moments, Rack, Two } from './Bits'
 import { FIELDS, GARMENT, KINDS, fieldOf, useItems } from './data'
 
 const TITLES: Record<string, [string, string]> = { 'THE CHALLENGE': ['The', 'challenge.'], 'WHAT WE DO TOGETHER': ['What we do', 'together.'] }
@@ -49,6 +49,8 @@ export default function Cause27() {
           </div>
         ))}
       </div></section>
+
+      <Moments key={`m-${c.slug}`} slug={c.slug} />
 
       <section className={`y27-band is-${f.bg}`} aria-labelledby="y27-does"><div className="y27-in">
         <h2 id="y27-does"><Two a="What your piece" b="does." /></h2>
