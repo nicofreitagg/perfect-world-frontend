@@ -55,7 +55,7 @@ export function Card({ item, turn = 0, bare = false }: { item: Item; turn?: numb
   const f = fieldOf(item.slug)
   const bg: Field = f?.bg ?? 'paper'
   const colours = coloursOf(item)
-  const lead = leadOf(item, f?.hex ?? '#E4DDCF', turn)
+  const lead = leadOf(item, f?.hex ?? '#F2ECE2', turn)
   const [over, setOver] = useState<string | undefined>(undefined)
   const kind = KINDS[item.kind]
   const partner = partnerOf(item)

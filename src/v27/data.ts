@@ -6,16 +6,16 @@ import { CAUSES, causeBySlug, causeTitle } from '../v2/causes'
 import { MIN_DESIGNS, NEW_PIECES, PIECES, isNewOG, minDesignOf, pieceOf } from '../v2/data'
 import { hexOf, rankColours, variantColours } from '../v2/colours'
 
-export type Field = 'paper' | 'ink' | 'red' | 'apricot' | 'green' | 'blue' | 'grey' | 'brown' | 'sky'
+export type Field = 'paper' | 'ink' | 'red' | 'apricot' | 'lavender' | 'green' | 'blue' | 'grey' | 'brown' | 'sky'
 
 // Each cause has one colour field, and one strand in the thread.
 export const FIELDS: { slug: string; a: string; b: string; bg: Field; hex: string; line: string; says: string }[] = [
-  { slug: 'talk-about-it', a: 'Talk', b: 'about it.', bg: 'apricot', hex: '#F6A04D', line: '#F6A04D', says: 'Breaking the silence on mental health.' },
-  { slug: 'one-world', a: 'One', b: 'world.', bg: 'sky', hex: '#8FD0F0', line: '#8FD0F0', says: 'Hope for children facing the realities of war.' },
-  { slug: 'cool-down', a: 'Cool', b: 'down.', bg: 'green', hex: '#22704A', line: '#4CC37F', says: 'Fighting for climate justice, one tree at a time.' },
-  { slug: 'endangered-oceans', a: 'Endangered', b: 'oceans.', bg: 'blue', hex: '#2B5E95', line: '#4F92DB', says: 'Saving our oceans, one coral at a time.' },
-  { slug: 'wild-at-heart', a: 'Wild', b: 'at heart.', bg: 'grey', hex: '#525C69', line: '#9FADBE', says: 'Together for giants. Together for hope.' },
-  { slug: 'rich-in-life', a: 'Rich', b: 'in life.', bg: 'brown', hex: '#7A5A4A', line: '#C0937A', says: 'Rethinking what wealth truly means.' },
+  { slug: 'talk-about-it', a: 'Talk', b: 'about it.', bg: 'lavender', hex: '#BBA4F6', line: '#BBA4F6', says: 'Breaking the silence on mental health.' },
+  { slug: 'one-world', a: 'One', b: 'world.', bg: 'sky', hex: '#86D2FF', line: '#86D2FF', says: 'Hope for children facing the realities of war.' },
+  { slug: 'cool-down', a: 'Cool', b: 'down.', bg: 'green', hex: '#0B7F50', line: '#3CCB86', says: 'Fighting for climate justice, one tree at a time.' },
+  { slug: 'endangered-oceans', a: 'Endangered', b: 'oceans.', bg: 'blue', hex: '#1D55B8', line: '#5C97F5', says: 'Saving our oceans, one coral at a time.' },
+  { slug: 'wild-at-heart', a: 'Wild', b: 'at heart.', bg: 'grey', hex: '#43546E', line: '#A3B4CC', says: 'Together for giants. Together for hope.' },
+  { slug: 'rich-in-life', a: 'Rich', b: 'in life.', bg: 'brown', hex: '#84472F', line: '#D48A68', says: 'Rethinking what wealth truly means.' },
 ]
 export const fieldOf = (slug?: string) => FIELDS.find((f) => f.slug === slug)
 

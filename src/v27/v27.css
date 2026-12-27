@@ -1,7 +1,7 @@
 /* The 2027 look: flat full-bleed colour fields, Inter with one serif italic phrase, one thread. */
 @font-face{font-family:'Inter 27';src:url(/v2/fonts/inter.woff2) format('woff2');font-weight:400 600;font-display:swap}
 @font-face{font-family:'Serif 27';src:url(/v2/fonts/instrument-serif-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
-.y27{--paper:#F4F0E7;--ink:#191918;--x:max(5vw,20px);background:var(--ink);color:var(--ink);font:400 17px/1.5 'Inter 27',system-ui,sans-serif;font-optical-sizing:auto;overflow-x:clip}
+.y27{--paper:#FFFBF4;--ink:#141414;--x:max(5vw,20px);background:var(--ink);color:var(--ink);font:400 17px/1.5 'Inter 27',system-ui,sans-serif;font-optical-sizing:auto;overflow-x:clip}
 .y27 *{box-sizing:border-box;min-width:0}
 .y27 :is(h1,h2,h3,p,ul,ol,blockquote){margin:0;padding:0;list-style:none}
 .y27 :is(h1,h2,h3){font-family:inherit;font-weight:500;letter-spacing:-.035em;line-height:1;text-wrap:balance;color:inherit}
@@ -20,13 +20,14 @@
 .y27-lead{max-width:34em;margin-top:18px!important;font-size:clamp(17px,1.5vw,20px)}
 .y27 .is-paper{background:var(--paper);color:var(--ink)}
 .y27 .is-ink{background:var(--ink);color:var(--paper)}
-.y27 .is-red{background:#B8342F;color:var(--paper)}
-.y27 .is-apricot{background:#F6A04D;color:var(--ink)}
-.y27 .is-green{background:#22704A;color:var(--paper)}
-.y27 .is-blue{background:#2B5E95;color:var(--paper)}
-.y27 .is-grey{background:#525C69;color:var(--paper)}
-.y27 .is-brown{background:#7A5A4A;color:var(--paper)}
-.y27 .is-sky{background:#8FD0F0;color:var(--ink)}
+.y27 .is-red{background:#D22F27;color:var(--paper)}
+.y27 .is-apricot{background:#FF9A3D;color:var(--ink)}
+.y27 .is-lavender{background:#BBA4F6;color:var(--ink)}
+.y27 .is-green{background:#0B7F50;color:var(--paper)}
+.y27 .is-blue{background:#1D55B8;color:var(--paper)}
+.y27 .is-grey{background:#43546E;color:var(--paper)}
+.y27 .is-brown{background:#84472F;color:var(--paper)}
+.y27 .is-sky{background:#86D2FF;color:var(--ink)}
 .y27-btn{display:inline-block;padding:16px 26px;background:var(--paper);color:var(--ink)!important;font-weight:500;line-height:1.2}
 .y27-btn.is-ink{color:var(--paper)!important}
 .y27-link{display:inline-block;padding:8px 0!important;font-weight:500!important;text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:6px}
@@ -71,7 +72,7 @@
 .y27-name,.y27-piece,.y27-give{display:block;line-height:1.35}
 .y27-name{font-weight:500;font-size:clamp(19px,1.8vw,24px);letter-spacing:-.025em;line-height:1.2}
 .y27-piece{margin-top:4px}
-.y27-give{color:#A32C27;font-weight:500;text-wrap:balance}
+.y27-give{color:#C22720;font-weight:500;text-wrap:balance}
 
 .y27-causes{background:var(--ink);color:var(--paper);padding-top:clamp(56px,8vw,112px)}
 .y27-fields{display:flex;height:clamp(300px,29vw,420px)}
@@ -120,19 +121,19 @@
 .y27-signup label,.y27-signup-ok{display:block;font-weight:500;font-size:24px;letter-spacing:-.03em}
 .y27-signup div{display:flex;margin:14px 0 8px}
 .y27-signup input{flex:1;font:inherit;padding:14px;border:0;border-radius:0;background:var(--paper);color:var(--ink)}
-.y27-signup button{padding:14px 18px;background:#F6A04D;color:var(--ink);font-weight:500;white-space:nowrap}
+.y27-signup button{padding:14px 18px;background:#FF9A3D;color:var(--ink);font-weight:500;white-space:nowrap}
 .y27-signup p{font-size:15px}
 .y27-signup p a{text-decoration:underline}
 
 /* Shop, product and the other pages */
-.y27 .is-sand{background:#E4DDCF;color:var(--ink)}
+.y27 .is-sand{background:#F2ECE2;color:var(--ink)}
 .y27-shophead{padding-bottom:clamp(28px,3vw,44px)}
 .y27-tabs{display:flex;gap:26px;margin-top:clamp(22px,3vw,40px)}
 .y27-tabs button{padding:4px 0 6px;font-weight:500;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.03em;opacity:.45;border-bottom:3px solid transparent}
 .y27-tabs [aria-pressed=true]{opacity:1;border-color:currentColor}
 .y27-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
-.y27-chips button{min-height:44px;padding:10px 16px;background:#E4DDCF;font-weight:500;font-size:16px;line-height:1.2;transition:background .2s,color .2s}
-.y27-chips button:hover{background:#d8cfbd}
+.y27-chips button{min-height:44px;padding:10px 16px;background:#F2ECE2;font-weight:500;font-size:16px;line-height:1.2;transition:background .2s,color .2s}
+.y27-chips button:hover{background:#E8E0D3}
 .y27-chips [aria-pressed=true]{background:var(--ink)!important;color:var(--paper)}
 .y27-wait{padding:20px var(--x) 45vh}
 .y27-gridband{padding-top:0}
@@ -183,8 +184,8 @@
 .y27-swatches button{width:44px;height:44px;border:1px solid rgba(25,25,24,.35)}
 .y27-swatches [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
 .y27-swatches{gap:12px;padding:4px}
-.y27-sizes button{min-width:54px;min-height:48px;padding:0 12px;background:#E4DDCF;font-weight:500}
-.y27-sizes button:hover{background:#d8cfbd}
+.y27-sizes button{min-width:54px;min-height:48px;padding:0 12px;background:#F2ECE2;font-weight:500}
+.y27-sizes button:hover{background:#E8E0D3}
 .y27-sizes [aria-pressed=true]{background:var(--ink)!important;color:var(--paper)}
 .y27-sizes button:disabled{opacity:.4;text-decoration:line-through;cursor:default}
 .y27-add{width:100%;font-size:18px!important;padding:19px;background:var(--ink)!important}
@@ -294,7 +295,7 @@
 @media(max-width:640px){.y27-moments>div{grid-template-columns:1fr}}
 
 /* What sits in the shared older parts, dressed for this look */
-.y27 .pw-langnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 18px;max-width:none;margin:0;padding:8px var(--x);background:#F6A04D;color:var(--ink);border:0;border-radius:0;box-shadow:none;font:400 16px/1.4 'Inter 27',system-ui,sans-serif}
+.y27 .pw-langnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 18px;max-width:none;margin:0;padding:8px var(--x);background:#FF9A3D;color:var(--ink);border:0;border-radius:0;box-shadow:none;font:400 16px/1.4 'Inter 27',system-ui,sans-serif}
 .y27 .pw-langnote button{border-radius:0;background:none;color:inherit;min-height:40px;padding:0;width:auto;height:auto}
 .y27 .pw-langnote-go{font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .y27 .pw-langnote .pw-langnote-x{font-size:24px;min-width:40px}
@@ -307,17 +308,17 @@
 .y27-on .pw-prose :is(a,button)[style*="999px"]{border-radius:0!important;font-weight:500!important;padding:16px 26px!important;text-decoration:none}
 .y27-on .pw-prose :is(input,textarea){border-radius:0!important;border:0!important;background:#fff!important;padding:16px!important}
 .y27-on .pw-prose [style*="monospace"]{font-family:inherit!important}
-.y27-on .pw-howto{background:#E4DDCF;border-radius:0;padding:20px 22px;font-size:16px}
+.y27-on .pw-howto{background:#F2ECE2;border-radius:0;padding:20px 22px;font-size:16px}
 .y27-on .pw-size-model{font:inherit;font-size:15px}
 .y27-on .pw-size-scroll{border:0;border-top:2px solid;border-bottom:2px solid;border-radius:0}
 .y27-on .pw-size table{font-family:inherit;font-variant-numeric:tabular-nums;font-size:16px}
-.y27-on .pw-size :is(th,td){border-color:#cfc7b6}
+.y27-on .pw-size :is(th,td){border-color:#DDD5C8}
 .y27-on .pw-size thead th{background:var(--paper);color:var(--ink);font-weight:500}
 .y27-on .pw-size tbody th{font-family:inherit;font-weight:500;background:var(--paper)}
 .y27-on .pw-size-hint{font-family:inherit;font-size:13px;letter-spacing:0}
 .y27-on .pw-fit{margin:0}
 .y27-on .pw-fit-scale{display:grid;grid-template-columns:repeat(4,1fr);border:0;border-radius:0;padding:0;gap:0;background:none;border-top:2px solid}
-.y27-on .pw-fit-scale span{border-radius:0;font:inherit;font-size:14px;letter-spacing:0;color:#6b665c;padding:9px 2px;margin-top:-2px;border-top:2px solid var(--ink);text-align:left}
+.y27-on .pw-fit-scale span{border-radius:0;font:inherit;font-size:14px;letter-spacing:0;color:#66625C;padding:9px 2px;margin-top:-2px;border-top:2px solid var(--ink);text-align:left}
 .y27-on .pw-fit-scale span.is-on{background:none;color:var(--ink);font-weight:600;border-top-width:7px}
 .y27-on :is(.pw-fit-tip,.pw-fit-one){font-size:15px;margin:6px 0 0;color:inherit}
 .y27-on .pw-desc{font-size:17px;color:inherit;border-top:2px solid;padding-top:20px}
@@ -325,16 +326,16 @@
 .y27-on .pw-desc ul{list-style:disc;padding-left:20px;margin:0 0 14px}
 .y27-on .pw-desc p{margin:0 0 14px}
 .y27-on .pw-desc li::marker{color:inherit}
-.y27-on aside[aria-label][style],.y27-on div[role=dialog][style*="2147481000"]{font-family:'Inter 27',system-ui,sans-serif!important;background:#F4F0E7!important;border-radius:0!important;border:0!important;color:#191918}
+.y27-on aside[aria-label][style],.y27-on div[role=dialog][style*="2147481000"]{font-family:'Inter 27',system-ui,sans-serif!important;background:#FFFBF4!important;border-radius:0!important;border:0!important;color:#141414}
 .y27-on aside[aria-label][style] *,.y27-on div[role=dialog][style*="2147481000"] *{font-family:inherit!important;border-radius:0!important;box-shadow:none!important}
 .y27-on aside[aria-label][style] h2{font-weight:500!important;letter-spacing:-.04em}
 .y27-on aside[aria-label][style] .pw-tear{display:none}
-.y27-on div[role=dialog][style*="2147481000"]{box-shadow:none!important;outline:2px solid #191918}
+.y27-on div[role=dialog][style*="2147481000"]{box-shadow:none!important;outline:2px solid #141414}
 .y27-on div[role=dialog][style*="2147481000"] button{font-weight:500!important}
-.y27-on [aria-labelledby=pw-waitlist-title]{border-radius:0;background:#191918;border:0;box-shadow:none;backdrop-filter:none;font-family:'Inter 27',system-ui,sans-serif}
+.y27-on [aria-labelledby=pw-waitlist-title]{border-radius:0;background:#141414;border:0;box-shadow:none;backdrop-filter:none;font-family:'Inter 27',system-ui,sans-serif}
 .y27-on [aria-labelledby=pw-waitlist-title] *{border-radius:0;font-family:inherit}
 .y27-on [aria-labelledby=pw-waitlist-title] h3{font-weight:500;letter-spacing:-.03em}
-.y27-on .rounded-\[22px\]{border-radius:0!important;box-shadow:none!important;background:#F4F0E7!important;font-family:'Inter 27',system-ui,sans-serif!important}
+.y27-on .rounded-\[22px\]{border-radius:0!important;box-shadow:none!important;background:#FFFBF4!important;font-family:'Inter 27',system-ui,sans-serif!important}
 
 @media(max-width:1000px){
   .y27-fields{display:grid;grid-template-columns:repeat(3,1fr);height:auto}

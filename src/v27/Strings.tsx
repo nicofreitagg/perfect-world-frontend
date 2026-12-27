@@ -3,7 +3,7 @@ import { FIELDS } from './data'
 
 // Seven threads: the first red one and the six causes. They sway on their own, and a pointer or
 // finger that crosses them plucks them, so they swing and settle again.
-const COLOURS = ['#E5483F', ...FIELDS.map((f) => f.line)]
+const COLOURS = ['#FF5A4E', ...FIELDS.map((f) => f.line)]
 const STEP = 14
 // The opening: the red thread crosses alone, then the six leave it one after the other.
 const ALONE = 1700, EACH = 260, JOIN = 1700
