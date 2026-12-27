@@ -4,8 +4,8 @@ import { FIELDS } from './data'
 // Seven threads: the first red one and the six causes. They sway on their own, and a pointer or
 // finger that crosses them plucks them, so they swing and settle again.
 const COLOURS = ['#FF5A4E', ...FIELDS.map((f) => f.line)]
-// On paper the light strands would vanish, so they run a shade deeper there.
-const ON_PAPER = ['#D22F27', '#9F82EE', '#4DB8F5', '#0B7F50', '#1D55B8', '#566A88', '#9A583C']
+// On paper the strands take the colours of the fields themselves, which are deeper.
+const ON_PAPER = ['#D22F27', ...FIELDS.map((f) => f.hex)]
 const STEP = 14
 // The opening: the red thread crosses alone, then the six leave it one after the other.
 const ALONE = 1700, EACH = 260, JOIN = 1700

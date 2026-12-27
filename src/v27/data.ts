@@ -10,12 +10,12 @@ export type Field = 'paper' | 'ink' | 'red' | 'apricot' | 'lavender' | 'green' |
 
 // Each cause has one colour field, and one strand in the thread.
 export const FIELDS: { slug: string; a: string; b: string; bg: Field; hex: string; line: string; says: string }[] = [
-  { slug: 'talk-about-it', a: 'Talk', b: 'about it.', bg: 'lavender', hex: '#BBA4F6', line: '#BBA4F6', says: 'Breaking the silence on mental health.' },
-  { slug: 'one-world', a: 'One', b: 'world.', bg: 'sky', hex: '#86D2FF', line: '#86D2FF', says: 'Hope for children facing the realities of war.' },
-  { slug: 'cool-down', a: 'Cool', b: 'down.', bg: 'green', hex: '#0B7F50', line: '#3CCB86', says: 'Fighting for climate justice, one tree at a time.' },
-  { slug: 'endangered-oceans', a: 'Endangered', b: 'oceans.', bg: 'blue', hex: '#1D55B8', line: '#5C97F5', says: 'Saving our oceans, one coral at a time.' },
-  { slug: 'wild-at-heart', a: 'Wild', b: 'at heart.', bg: 'grey', hex: '#566A88', line: '#A3B4CC', says: 'Together for giants. Together for hope.' },
-  { slug: 'rich-in-life', a: 'Rich', b: 'in life.', bg: 'brown', hex: '#9A583C', line: '#D48A68', says: 'Rethinking what wealth truly means.' },
+  { slug: 'talk-about-it', a: 'Talk', b: 'about it.', bg: 'lavender', hex: '#9A7CEB', line: '#BBA4F6', says: 'Breaking the silence on mental health.' },
+  { slug: 'one-world', a: 'One', b: 'world.', bg: 'sky', hex: '#3A9FE3', line: '#86D2FF', says: 'Hope for children facing the realities of war.' },
+  { slug: 'cool-down', a: 'Cool', b: 'down.', bg: 'green', hex: '#118C59', line: '#3CCB86', says: 'Fighting for climate justice, one tree at a time.' },
+  { slug: 'endangered-oceans', a: 'Endangered', b: 'oceans.', bg: 'blue', hex: '#2C66D0', line: '#5C97F5', says: 'Saving our oceans, one coral at a time.' },
+  { slug: 'wild-at-heart', a: 'Wild', b: 'at heart.', bg: 'grey', hex: '#64799A', line: '#A3B4CC', says: 'Together for giants. Together for hope.' },
+  { slug: 'rich-in-life', a: 'Rich', b: 'in life.', bg: 'brown', hex: '#AB6445', line: '#D48A68', says: 'Rethinking what wealth truly means.' },
 ]
 // The six cause icons, the same set the carousels use.
 export const ICON: Record<string, string> = { 'talk-about-it': 'talk', 'one-world': 'one-world', 'cool-down': 'cool', 'endangered-oceans': 'oceans', 'wild-at-heart': 'wild', 'rich-in-life': 'rich' }

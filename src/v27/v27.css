@@ -22,12 +22,14 @@
 .y27 .is-ink{background:var(--ink);color:var(--paper)}
 .y27 .is-red{background:#D22F27;color:var(--paper)}
 .y27 .is-apricot{background:#FF9A3D;color:var(--ink)}
-.y27 .is-lavender{background:#BBA4F6;color:var(--ink)}
-.y27 .is-green{background:#0B7F50;color:var(--paper)}
-.y27 .is-blue{background:#1D55B8;color:var(--paper)}
-.y27 .is-grey{background:#566A88;color:var(--paper)}
-.y27 .is-brown{background:#9A583C;color:var(--paper)}
-.y27 .is-sky{background:#86D2FF;color:var(--ink)}
+.y27 .is-lavender{background:#9A7CEB;color:var(--paper)}
+.y27 .is-green{background:#118C59;color:var(--paper)}
+.y27 .is-blue{background:#2C66D0;color:var(--paper)}
+.y27 .is-grey{background:#64799A;color:var(--paper)}
+.y27 .is-brown{background:#AB6445;color:var(--paper)}
+.y27 .is-sky{background:#3A9FE3;color:var(--paper)}
+/* White is softer on these two, so their small text runs a touch bolder. */
+.y27 :is(.is-sky,.is-lavender) :is(p,li,span,small){font-weight:500}
 .y27-btn{display:inline-block;padding:16px 26px;background:var(--paper);color:var(--ink)!important;font-weight:500;line-height:1.2}
 .y27-btn.is-ink{color:var(--paper)!important}
 .y27-link{display:inline-block;padding:8px 0!important;font-weight:500!important;text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:6px}
