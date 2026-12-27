@@ -29,6 +29,10 @@ export function isNewSiteVisible(): boolean {
   return Date.now() >= LAUNCH_AT
 }
 
+/** The home page in the 2027 look is a trial: previews show it at /?look=2027, the public site never does. */
+export const isLook2027 = (search: string) =>
+  !PUBLIC_HOSTS.includes(window.location.hostname) && new URLSearchParams(search).get('look') === '2027'
+
 /** True once the 11.11 moment has passed, so copy can say "since 11.11" instead of "from 11.11". */
 export const isLaunched = () => Date.now() >= LAUNCH_AT
 
