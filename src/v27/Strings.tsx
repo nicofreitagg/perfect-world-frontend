@@ -4,13 +4,15 @@ import { FIELDS } from './data'
 // Seven threads: the first red one and the six causes. They sway on their own, and a pointer or
 // finger that crosses them plucks them, so they swing and settle again.
 const COLOURS = ['#FF5A4E', ...FIELDS.map((f) => f.line)]
+// On paper the light strands would vanish, so they run a shade deeper there.
+const ON_PAPER = ['#D22F27', '#9F82EE', '#4DB8F5', '#0B7F50', '#1D55B8', '#566A88', '#9A583C']
 const STEP = 14
 // The opening: the red thread crosses alone, then the six leave it one after the other.
 const ALONE = 1700, EACH = 260, JOIN = 1700
 export const THREADS_MS = ALONE + EACH * 5 + JOIN
 const ease = (s: number) => s * s * (3 - 2 * s)
 
-export default function Strings({ join = false, opening = false, className = '' }: { join?: boolean; opening?: boolean; className?: string }) {
+export default function Strings({ join = false, opening = false, light = false, className = '' }: { join?: boolean; light?: boolean; opening?: boolean; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const el = ref.current
@@ -50,7 +52,7 @@ export default function Strings({ join = false, opening = false, className = '' 
       g.lineJoin = 'round'
       // The red one is drawn last, so it stays in front while the others leave it.
       ;[1, 2, 3, 4, 5, 6, 0].forEach((k) => {
-        const c = COLOURS[k], o = off[k], v = vel[k]
+        const c = (light ? ON_PAPER : COLOURS)[k], o = off[k], v = vel[k]
         const left = still || !opening || !k ? 1 : Math.max(0, Math.min(1, (age - ALONE - EACH * (k - 1)) / JOIN))
         if (!left) return
         const out = ease(left)
@@ -99,6 +101,6 @@ export default function Strings({ join = false, opening = false, className = '' 
     size(); io.observe(el); ro.observe(el)
     window.addEventListener('pointermove', move, { passive: true })
     return () => { on = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); window.removeEventListener('pointermove', move) }
-  }, [join, opening])
+  }, [join, opening, light])
   return <canvas ref={ref} className={'y27-strings ' + className} aria-hidden="true" />
 }

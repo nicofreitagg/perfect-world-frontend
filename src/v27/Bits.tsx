@@ -8,12 +8,17 @@ import { MOMENTS, type Moment } from './moments'
 import { calm, useScrollShare } from './motion'
 import { WORN, wornPic } from './worn'
 import { HOPE } from './hope'
-import { FIELDS, GARMENT, KINDS, type Field, type Item, coloursOf, fieldOf, leadOf, linkOf, partnerOf, shotsOf } from './data'
+import { FIELDS, GARMENT, ICON, KINDS, type Field, type Item, coloursOf, fieldOf, leadOf, linkOf, partnerOf, shotsOf } from './data'
 
 /** Plain words, then the ones that carry the feeling, in the serif italic. */
 export function Two({ a, b }: { a: string; b: string }) {
   const tr = useT()
   return <>{tr(a)} <i>{tr(b)}</i></>
+}
+
+/** A cause's icon, drawn in the colour of the text around it. */
+export function CauseIcon({ slug }: { slug: string }) {
+  return <span className="y27-ico" aria-hidden="true" style={{ ['--ico' as string]: `url(/v2/icons/${ICON[slug]}-a.svg)` }} />
 }
 
 /** A big sentence whose words light up as it moves through the screen. */
@@ -93,7 +98,7 @@ export function Rack({ slug, items, head = true, photo = false }: { slug: string
       )}
       {head && (
         <header className="y27-rack-head">
-          <h2>{f.a} <i>{f.b}</i></h2>
+          <h2><CauseIcon slug={slug} /><span>{f.a} <i>{f.b}</i></span></h2>
           <p>{partnerOf({ slug })}<A href={`/project/${slug}`} className="y27-more">{tr('Meet them')}</A></p>
         </header>
       )}
@@ -110,6 +115,7 @@ export function CauseFields() {
       {FIELDS.map((f) => (
         <A key={f.slug} href={`/project/${f.slug}`} className={`y27-field is-${f.bg}`}>
           <h3>{f.a} <i>{f.b}</i></h3>
+          <CauseIcon slug={f.slug} />
           <img src={`/v2/img/mm-${GARMENT[f.slug]}.webp`} alt="" loading="lazy" />
           <p><b>{partnerOf(f)}</b>{tr(PLACE[f.slug])}</p>
           <span className="y27-more">{tr('Meet them')}</span>

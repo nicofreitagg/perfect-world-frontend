@@ -14,9 +14,11 @@ export const FIELDS: { slug: string; a: string; b: string; bg: Field; hex: strin
   { slug: 'one-world', a: 'One', b: 'world.', bg: 'sky', hex: '#86D2FF', line: '#86D2FF', says: 'Hope for children facing the realities of war.' },
   { slug: 'cool-down', a: 'Cool', b: 'down.', bg: 'green', hex: '#0B7F50', line: '#3CCB86', says: 'Fighting for climate justice, one tree at a time.' },
   { slug: 'endangered-oceans', a: 'Endangered', b: 'oceans.', bg: 'blue', hex: '#1D55B8', line: '#5C97F5', says: 'Saving our oceans, one coral at a time.' },
-  { slug: 'wild-at-heart', a: 'Wild', b: 'at heart.', bg: 'grey', hex: '#43546E', line: '#A3B4CC', says: 'Together for giants. Together for hope.' },
-  { slug: 'rich-in-life', a: 'Rich', b: 'in life.', bg: 'brown', hex: '#84472F', line: '#D48A68', says: 'Rethinking what wealth truly means.' },
+  { slug: 'wild-at-heart', a: 'Wild', b: 'at heart.', bg: 'grey', hex: '#566A88', line: '#A3B4CC', says: 'Together for giants. Together for hope.' },
+  { slug: 'rich-in-life', a: 'Rich', b: 'in life.', bg: 'brown', hex: '#9A583C', line: '#D48A68', says: 'Rethinking what wealth truly means.' },
 ]
+// The six cause icons, the same set the carousels use.
+export const ICON: Record<string, string> = { 'talk-about-it': 'talk', 'one-world': 'one-world', 'cool-down': 'cool', 'endangered-oceans': 'oceans', 'wild-at-heart': 'wild', 'rich-in-life': 'rich' }
 export const fieldOf = (slug?: string) => FIELDS.find((f) => f.slug === slug)
 
 const np = (id: string) => NEW_PIECES.find((n) => n.id === id)!

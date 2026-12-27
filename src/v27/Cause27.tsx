@@ -5,7 +5,7 @@ import { useT } from '../v2/t'
 import { CAUSES, IMPACT, SITES, ext, type GiveKind } from '../v2/causes'
 import { usePageTitle } from '../hooks/usePageTitle'
 import Shell27 from './Shell27'
-import { HopeOf, Moments, Rack, Two } from './Bits'
+import { CauseIcon, HopeOf, Moments, Rack, Two } from './Bits'
 import { FIELDS, GARMENT, KINDS, fieldOf, useItems } from './data'
 
 const TITLES: Record<string, [string, string]> = { 'THE CHALLENGE': ['The', 'challenge.'], 'WHAT WE DO TOGETHER': ['What we do', 'together.'] }
@@ -26,6 +26,7 @@ export default function Cause27() {
     <Shell27 active="/projects">
       <section className={`y27-chero is-${f.bg}`}>
         <div>
+          <CauseIcon slug={f.slug} />
           <h1>{f.a} <i>{f.b}</i></h1>
           <p className="y27-lead">{tr(f.says)}</p>
           <p><b>{c.partner}</b><br />{tr(c.place)}</p>

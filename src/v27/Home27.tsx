@@ -107,7 +107,7 @@ export default function Home27() {
             <h2 id="y27-causes"><Two a="Look what we’re" b="capable of." /></h2>
             <p className="y27-lead">{tr('It started as one line. Then six causes joined, and the people who wear them.')}</p>
           </div></div>
-          <Strings join className="is-join" />
+          <Strings join light className="is-join" />
           <CauseFields />
         </section>
 
@@ -126,7 +126,7 @@ export default function Home27() {
 
         <section className="y27-split is-flip" aria-labelledby="y27-story">
           <img src="/v2/img/vision.webp" alt={tr('Nico, founder of Perfect World')} loading="lazy" />
-          <div className="is-ink">
+          <div className="is-sand">
             <h2 id="y27-story"><Two a="Perfect World isn’t mine anymore." b="It’s ours." /></h2>
             <p className="y27-lead">{tr("I built this movement because I've received more love in my life than I ever deserved. This is my way of giving some of it back.")}</p>
             <p>{tr('Nico, founder')}</p>
