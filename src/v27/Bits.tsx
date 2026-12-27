@@ -4,6 +4,8 @@ import { useT } from '../v2/t'
 import { useCutout } from '../v2/cutout'
 import { hexOf } from '../v2/colours'
 import { useScrollShare } from './motion'
+import { WORN, wornPic } from './worn'
+import { HOPE } from './hope'
 import { FIELDS, GARMENT, KINDS, type Field, type Item, coloursOf, fieldOf, leadOf, linkOf, partnerOf, shotsOf } from './data'
 
 /** Plain words, then the ones that carry the feeling, in the serif italic. */
@@ -26,13 +28,6 @@ export function Say({ a, b, bg }: { a: string; b: string; bg: Field }) {
       })}</p>
     </section>
   )
-}
-
-/** One line of large type that slides sideways with the scroll. */
-export function Slide({ a, b, bg }: { a: string; b: string; bg: Field }) {
-  const ref = useRef<HTMLDivElement>(null)
-  useScrollShare(ref)
-  return <div ref={ref} className={`y27-slide is-${bg}`} aria-hidden="true"><p>{[0, 1, 2, 3].map((n) => <span key={n}>{a} <i>{b}</i> </span>)}</p></div>
 }
 
 /** A Shopify photo without its white studio background, cut only once it comes near the screen. */
@@ -80,12 +75,20 @@ export function Card({ item, turn = 0, bare = false }: { item: Item; turn?: numb
 }
 
 /** One cause as a field of colour with all its pieces standing on it. */
-export function Rack({ slug, items, head = true }: { slug: string; items: Item[]; head?: boolean }) {
+export function Rack({ slug, items, head = true, photo = false }: { slug: string; items: Item[]; head?: boolean; photo?: boolean }) {
   const tr = useT()
   const f = fieldOf(slug)!
   if (!items.length) return null
+  const w = photo ? WORN[slug] : undefined
+  const worn = w && items.find((i) => i.style === 'minimal' && i.kind === w.kind)
   return (
-    <section className={`y27-rack is-${f.bg}`} aria-label={`${f.a} ${f.b}`}>
+    <section className={`y27-rack is-${f.bg}${worn ? ' has-photo' : ''}`} aria-label={`${f.a} ${f.b}`}>
+      {worn && w && (
+        <A href={linkOf(worn, w.colour)} className="y27-rack-pic">
+          <img src={wornPic(slug)} alt={`${tr(worn.name)}, ${tr(KINDS[w.kind].name)}, ${w.colour}`} loading="lazy" />
+          {w.front && <img src={wornPic(slug, 'front')} alt="" loading="lazy" />}
+        </A>
+      )}
       {head && (
         <header className="y27-rack-head">
           <h2>{f.a} <i>{f.b}</i></h2>
@@ -124,5 +127,74 @@ export function Questions({ list, first }: { list: { q: string; a: string }[]; f
       <div className="y27-faq">{(all ? list : list.slice(0, first)).map((f) => <details key={f.q}><summary>{tr(f.q)}</summary><p>{tr(f.a)}</p></details>)}</div>
       {!all && <button type="button" className="y27-link" onClick={() => setAll(true)}>{tr('More questions')} ({list.length - (first ?? 0)})</button>}
     </>
+  )
+}
+
+/** Two photos of someone wearing this design, and which piece it is. */
+export function Worn({ item, items }: { item: Item; items?: Item[] }) {
+  const tr = useT()
+  const w = item.style === 'minimal' && item.slug ? WORN[item.slug] : undefined
+  if (!w || !item.slug) return null
+  const f = fieldOf(item.slug)!
+  const same = item.kind === w.kind
+  const piece = same ? item : items?.find((i) => i.style === 'minimal' && i.slug === item.slug && i.kind === w.kind)
+  const label = `${tr(KINDS[w.kind].name)}, ${w.colour}`
+  return (
+    <section className={`y27-worn is-${f.bg}`} aria-label={tr('Worn')}>
+      <img src={wornPic(item.slug)} alt={`${tr(item.name)}, ${label}`} loading="lazy" />
+      {w.front ? <img src={wornPic(item.slug, 'front')} alt={label} loading="lazy" /> : <h2>{tr(f.says)}</h2>}
+      <p>{tr('In the photo')}: {same || !piece ? label : <A href={linkOf(piece, w.colour)}>{label}</A>}</p>
+    </section>
+  )
+}
+
+/** The face of someone behind a cause. A tap plays their answer, with sound, and stops any other film. */
+export function Face({ slug }: { slug: string }) {
+  const tr = useT()
+  const ref = useRef<HTMLVideoElement>(null)
+  const [on, setOn] = useState(false)
+  const h = HOPE[slug]
+  const play = () => {
+    document.querySelectorAll<HTMLVideoElement>('.y27-face video').forEach((v) => { if (v !== ref.current) v.pause() })
+    setOn(true)
+    ref.current?.play().catch(() => {})
+  }
+  return (
+    <div className="y27-face">
+      <video ref={ref} src={`/v2/video/hope-${slug}.mp4`} poster={`/v2/img/hope-${slug}.webp`} preload="none" playsInline controls={on} onEnded={(e) => { setOn(false); e.currentTarget.load() }} aria-label={`${h.name}: ${tr('What gives you')} ${tr('hope?')}`} />
+      {!on && <button type="button" onClick={play} aria-label={`${tr('Play the video')}: ${h.name}`}><span className="y27-btn">{tr('Play')}</span></button>}
+    </div>
+  )
+}
+
+/** One partner's answer, large: the film beside their words. */
+export function HopeOf({ slug }: { slug: string }) {
+  const tr = useT()
+  const h = HOPE[slug]
+  if (!h) return null
+  return (
+    <section className="y27-hope is-ink" aria-labelledby="y27-hope">
+      <Face slug={slug} />
+      <div>
+        <h2 id="y27-hope"><Two a="What gives you" b="hope?" /></h2>
+        <blockquote>“{tr(h.says)}”</blockquote>
+        <p><b>{tr(h.name)}</b><br />{h.role && `${tr(h.role)}, `}{partnerOf({ slug })}</p>
+        {h.note && <p>{tr(h.note)}</p>}
+      </div>
+    </section>
+  )
+}
+
+/** All six answers side by side. */
+export function HopeAll() {
+  const tr = useT()
+  return (
+    <section className="y27-hopes is-ink" aria-labelledby="y27-hopes">
+      <div className="y27-pad"><div className="y27-in">
+        <h2 id="y27-hopes"><Two a="What gives you" b="hope?" /></h2>
+        <p className="y27-lead">{tr('We asked the people behind the six causes.')}</p>
+      </div></div>
+      <ul>{FIELDS.map((f) => <li key={f.slug} className={`is-${f.bg}`}><Face slug={f.slug} /><p><b>{tr(HOPE[f.slug].name)}</b><br />{partnerOf(f)}</p></li>)}</ul>
+    </section>
   )
 }

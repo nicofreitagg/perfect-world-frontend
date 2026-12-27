@@ -93,9 +93,6 @@
 .y27-steps li{padding:18px 0;border-bottom:2px solid}
 .y27-steps b{display:block;font-weight:500;font-size:clamp(23px,2.1vw,30px);letter-spacing:-.03em;line-height:1.15;margin-bottom:4px}
 
-.y27-bar{display:flex;gap:4px;margin:clamp(32px,4vw,56px) 0 26px}
-.y27-bar div{flex:var(--n) 1 0;min-height:180px;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;line-height:1.25;font-size:16px}
-.y27-bar b{font-weight:500;font-size:clamp(22px,2.6vw,38px);letter-spacing:-.04em;line-height:1}
 
 .y27-voices{margin-top:clamp(32px,4vw,56px)!important;border-top:2px solid}
 .y27-voices li{display:grid;grid-template-columns:1fr 12em;gap:10px 40px;align-items:baseline;padding:24px 0;border-bottom:2px solid}
@@ -238,9 +235,6 @@
 .y27-say p{max-width:1240px;margin:auto;font-weight:500;font-size:clamp(42px,7.4vw,108px);letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
 .y27-say i{font-family:'Serif 27',Georgia,serif;font-weight:400;font-size:1.1em;letter-spacing:-.025em}
 .y27-say p>span>*{opacity:clamp(.22,calc((var(--p,1) - var(--at))*14),1)}
-.y27-slide{overflow:hidden;padding:clamp(22px,3vw,44px) 0}
-.y27-slide p{white-space:nowrap;font-weight:500;font-size:clamp(56px,10vw,150px);letter-spacing:-.05em;line-height:1;transform:translateX(calc(var(--p,0)*-52vw))}
-.y27-slide i{font-family:'Serif 27',Georgia,serif;font-weight:400;font-size:1.1em;letter-spacing:-.025em;line-height:.9;margin-right:.22em}
 .y27-film{position:relative;display:grid;place-items:center}
 .y27-film video{width:100%;max-height:88svh;aspect-ratio:16/9;object-fit:contain}
 .y27-film button{position:absolute;left:var(--x);bottom:clamp(16px,4vw,48px);background:var(--paper)!important}
@@ -248,6 +242,38 @@
 .y27-me h1 i{display:block}
 .y27-text{max-width:860px}
 .y27 .y27-text h1{font-size:clamp(44px,6.4vw,92px)}
+
+/* People wearing the pieces: the back first, the face when you point at it */
+.y27-shop.is-worn .y27-tile,.y27-rack-pic{position:relative}
+.y27-shop.is-worn .y27-tile img,.y27-rack-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.y27-shop.is-worn .y27-tile img{transition:opacity .45s,transform .9s cubic-bezier(.2,.7,.2,1)}
+:is(.y27-tile,.y27-rack-pic) img+img{opacity:0;transition:opacity .45s}
+@media(hover:hover){a:hover :is(.y27-tile) img+img,.y27-rack-pic:hover img+img{opacity:1}}
+.y27-rack.has-photo{display:grid;grid-template:auto 1fr/clamp(260px,28vw,440px) 1fr;padding:0}
+.y27-rack.has-photo>.y27-rack-pic{grid-row:1/3;overflow:hidden}
+.y27-rack.has-photo>.y27-rack-head{padding:clamp(24px,2.6vw,38px) var(--x) 0 clamp(20px,2.6vw,40px)}
+.y27-rack.has-photo>.y27-rail{padding-left:clamp(20px,2.6vw,40px);padding-bottom:clamp(24px,2.6vw,38px);scroll-padding-left:clamp(20px,2.6vw,40px);align-items:end}
+.y27-worn{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.y27-worn img{width:100%;height:min(62vw,860px);object-fit:cover;object-position:50% 22%}
+.y27-worn h2{padding:0 clamp(24px,5vw,80px);font-size:clamp(46px,7vw,110px)}
+.y27-worn h2 i{display:block}
+.y27-worn p{grid-column:1/3;padding:14px var(--x);font-weight:500}
+.y27-worn a{text-decoration:underline;text-underline-offset:4px}
+
+/* What gives them hope: the partners' own answers */
+.y27-face{position:relative;aspect-ratio:4/5;background:var(--ink)}
+.y27-face video{width:100%;height:100%;object-fit:cover}
+.y27-face button{position:absolute;inset:0;display:flex;align-items:flex-end;padding:clamp(12px,1.4vw,24px)}
+.y27-face .y27-btn{padding:13px 20px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.y27-face button:hover .y27-btn{transform:translateY(-6px)}
+.y27-hope{display:grid;grid-template-columns:minmax(0,clamp(320px,42vw,680px)) 1fr;align-items:center}
+.y27-hope>div+div{padding:clamp(36px,5vw,88px) var(--x) clamp(36px,5vw,88px) clamp(24px,5vw,88px)}
+.y27-hope blockquote{margin:clamp(24px,3.4vw,52px) 0 clamp(20px,2.4vw,34px);font-weight:500;font-size:clamp(25px,2.9vw,44px);letter-spacing:-.035em;line-height:1.14;text-wrap:balance}
+.y27-hope p+p{margin-top:12px;font-size:15px}
+.y27 :is(.y27-hope,.y27-hopes) b{font-weight:500}
+.y27-hopes{padding-top:clamp(56px,8vw,112px)}
+.y27-hopes ul{display:grid;grid-template-columns:repeat(6,1fr);margin-top:clamp(32px,4vw,56px)}
+.y27-hopes li>p{padding:14px clamp(12px,1.3vw,20px) 20px;font-size:15px;line-height:1.35}
 
 /* What sits in the shared older parts, dressed for this look */
 .y27 .pw-langnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 18px;max-width:none;margin:0;padding:8px var(--x);background:#F2C230;color:var(--ink);border:0;border-radius:0;box-shadow:none;font:400 16px/1.4 'Inter 27',system-ui,sans-serif}
@@ -297,11 +323,23 @@
   .y27-field{min-height:270px}
   .y27-logos{grid-template-columns:repeat(3,1fr)}
   .y27-facts{grid-template-columns:1fr 1fr;gap:24px}
+  .y27-hopes ul{grid-template-columns:repeat(3,1fr)}
   .y27-does li{grid-template-columns:clamp(100px,15vw,150px) 1fr}
   .y27-does li p{grid-column:2}
   .y27-foot-row{grid-template-columns:1fr}
 }
 @media(max-width:700px){
+  .y27-rack.has-photo{display:block}
+  .y27-rack-pic{display:block;aspect-ratio:1/1}
+  .y27-rack-pic img{object-position:50% 30%}
+  .y27-worn{gap:0}
+  .y27-hope{grid-template-columns:1fr}
+  .y27-hope>div+div{padding:32px 20px 48px}
+  .y27-hopes ul{grid-template-columns:1fr 1fr}
+  .y27-hopes .y27-face button{padding:0}
+  .y27-hopes .y27-btn{padding:9px 13px;font-size:15px}
+  .y27-worn img{height:64vw}
+  .y27-worn h2{font-size:clamp(28px,8.4vw,44px);padding:0 16px}
   .y27-top{flex-wrap:wrap;justify-content:space-between;padding-top:10px;padding-bottom:4px;gap:0 12px}
   .y27-logo img{height:42px}
   .y27-top nav{order:3;width:100%;justify-content:space-between;margin:0;gap:10px}
@@ -344,9 +382,6 @@
   .y27-split>img{aspect-ratio:1/1;height:auto}
   .y27-split.is-flip>img{order:0}
   .y27-split>div,.y27-split.is-flip>div{padding:48px 20px 52px}
-  .y27-bar{flex-direction:column;gap:6px}
-  .y27 .y27-bar div{flex:none;min-height:0;padding:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;background:none;color:var(--paper)}
-  .y27-bar b{flex:none;width:calc(var(--n)*1.8%);min-width:78px;padding:14px 10px;font-size:23px}
   .y27-voices li{grid-template-columns:1fr}
   .y27-end{height:78vw}
 }

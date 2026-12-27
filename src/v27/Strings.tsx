@@ -5,8 +5,12 @@ import { FIELDS } from './data'
 // finger that crosses them plucks them, so they swing and settle again.
 const COLOURS = ['#E5483F', ...FIELDS.map((f) => f.line)]
 const STEP = 14
+// The opening: the red thread crosses alone, then the six leave it one after the other.
+const ALONE = 1700, EACH = 260, JOIN = 1700
+export const THREADS_MS = ALONE + EACH * 5 + JOIN
+const ease = (s: number) => s * s * (3 - 2 * s)
 
-export default function Strings({ join = false, className = '' }: { join?: boolean; className?: string }) {
+export default function Strings({ join = false, opening = false, className = '' }: { join?: boolean; opening?: boolean; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const el = ref.current
@@ -24,7 +28,7 @@ export default function Strings({ join = false, className = '' }: { join?: boole
       if (!join || !k) return calm
       // Each cause climbs out of its own field below and joins the first thread.
       const s = Math.max(0, Math.min(1, (x - from(k)) / (w * 0.15)))
-      return h + 8 + (calm - h - 8) * (s * s * (3 - 2 * s))
+      return h + 8 + (calm - h - 8) * ease(s)
     }
     const size = () => {
       const r = el.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1)
@@ -37,14 +41,19 @@ export default function Strings({ join = false, className = '' }: { join?: boole
     const draw = (now: number) => {
       const t = still ? 0 : now / 1000
       if (!born) born = now
-      const grow = still ? 1 : Math.min(1, (now - born) / 2200)
+      const age = now - born
+      const grow = still ? 1 : Math.min(1, age / (opening ? ALONE : 2200))
       const reach = (w + STEP) * (1 - Math.pow(1 - grow, 3))
       const steps = Math.max(1, Math.min(3, Math.round((now - last) / 16))); last = now
       g.clearRect(0, 0, w, h)
       g.lineWidth = w < 700 ? 4 : 5
       g.lineJoin = 'round'
-      COLOURS.forEach((c, k) => {
-        const o = off[k], v = vel[k]
+      // The red one is drawn last, so it stays in front while the others leave it.
+      ;[1, 2, 3, 4, 5, 6, 0].forEach((k) => {
+        const c = COLOURS[k], o = off[k], v = vel[k]
+        const left = still || !opening || !k ? 1 : Math.max(0, Math.min(1, (age - ALONE - EACH * (k - 1)) / JOIN))
+        if (!left) return
+        const out = ease(left)
         for (let s = 0; s < steps; s++) {
           for (let i = 1; i < n - 1; i++) v[i] = (v[i] + (o[i - 1] + o[i + 1] - 2 * o[i]) * 0.22 - o[i] * 0.012) * 0.965
           for (let i = 1; i < n - 1; i++) o[i] += v[i]
@@ -56,7 +65,8 @@ export default function Strings({ join = false, className = '' }: { join?: boole
           const x = i * STEP
           if (x < from(k)) continue
           if (x > reach) break
-          const y = rest(k, x, t) + o[i]
+          const own = rest(k, x, t)
+          const y = (out < 1 ? rest(0, x, t) * (1 - out) + own * out : own) + o[i]
           if (begun) g.lineTo(x, y); else { g.moveTo(x, y); begun = true }
         }
         g.stroke()
@@ -89,6 +99,6 @@ export default function Strings({ join = false, className = '' }: { join?: boole
     size(); io.observe(el); ro.observe(el)
     window.addEventListener('pointermove', move, { passive: true })
     return () => { on = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); window.removeEventListener('pointermove', move) }
-  }, [join])
+  }, [join, opening])
   return <canvas ref={ref} className={'y27-strings ' + className} aria-hidden="true" />
 }

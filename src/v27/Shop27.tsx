@@ -51,7 +51,7 @@ export default function Shop27() {
 
       {piece
         ? <section className="y27-band is-paper y27-gridband"><div className="y27-in y27-shop">{inLine.filter((i) => i.kind === piece).map((i) => <Card key={i.p.id} item={i} />)}</div></section>
-        : FIELDS.map((f) => <Rack key={f.slug} slug={f.slug} items={inLine.filter((i) => i.slug === f.slug)} />)}
+        : FIELDS.map((f) => <Rack key={f.slug} photo slug={f.slug} items={inLine.filter((i) => i.slug === f.slug)} />)}
 
       {!cause && !piece && logos.length > 0 && (
         <section className="y27-band is-paper" aria-labelledby="y27-logo">

@@ -5,7 +5,7 @@ import { useT } from '../v2/t'
 import { CAUSES, IMPACT, SITES, ext, type GiveKind } from '../v2/causes'
 import { usePageTitle } from '../hooks/usePageTitle'
 import Shell27 from './Shell27'
-import { Rack, Two } from './Bits'
+import { HopeOf, Rack, Two } from './Bits'
 import { FIELDS, GARMENT, KINDS, fieldOf, useItems } from './data'
 
 const TITLES: Record<string, [string, string]> = { 'THE CHALLENGE': ['The', 'challenge.'], 'WHAT WE DO TOGETHER': ['What we do', 'together.'] }
@@ -37,6 +37,8 @@ export default function Cause27() {
         <img src={`/v2/img/mm-${GARMENT[c.slug]}.webp`} alt="" />
       </section>
 
+      <HopeOf key={c.slug} slug={c.slug} />
+
       <section className="y27-band is-paper"><div className="y27-in y27-blocks">
         {c.blocks.map((b) => (
           <div key={b.title}>
@@ -48,7 +50,7 @@ export default function Cause27() {
         ))}
       </div></section>
 
-      <section className="y27-band is-ink" aria-labelledby="y27-does"><div className="y27-in">
+      <section className={`y27-band is-${f.bg}`} aria-labelledby="y27-does"><div className="y27-in">
         <h2 id="y27-does"><Two a="What your piece" b="does." /></h2>
         <p className="y27-lead">{tr('A fixed amount of every piece is donated to')} {c.partner}.</p>
         <ul className="y27-does">

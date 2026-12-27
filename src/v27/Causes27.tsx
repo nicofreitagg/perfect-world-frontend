@@ -4,7 +4,7 @@ import { CAUSES } from '../v2/causes'
 import { usePageTitle } from '../hooks/usePageTitle'
 import Shell27 from './Shell27'
 import Strings from './Strings'
-import { Two } from './Bits'
+import { HopeAll, Two } from './Bits'
 import { FIELDS, GARMENT } from './data'
 
 export default function Causes27() {
@@ -34,6 +34,7 @@ export default function Causes27() {
           </A>
         )
       })}
+      <HopeAll />
       <section className="y27-band is-paper"><div className="y27-in">
         <h2><Two a="Pick a piece." b="We pass it on." /></h2>
         <div className="y27-acts"><A href="/shop" className="y27-btn is-ink">{tr('Shop the clothes')}</A><A href="/how-giving-works" className="y27-link">{tr('How giving works')}</A></div>

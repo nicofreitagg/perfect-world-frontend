@@ -5,6 +5,12 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import Shell27 from './Shell27'
 import { Say, Two } from './Bits'
 
+const VOICES = [
+  { name: 'Ilai Bachrach', quote: 'Perfect World for me is about creating one world where we care for each other and love each other the way we are, as imperfect beings.' },
+  { name: 'Sandro Gambardella', quote: 'Other than the really cool designs, I love knowing that after I buy something, it goes to a cause that fuels something positive.' },
+  { name: 'Nico Higgins', quote: 'It makes it easier for people to make a difference and help charities they may not have heard of.' },
+]
+
 export default function Story27() {
   const tr = useT()
   usePageTitle('Our story')
@@ -53,6 +59,13 @@ export default function Story27() {
           <p className="y27-lead">{tr('Because I believe we are stronger together. Change happens and hope grows when we join forces.')}</p>
         </div>
       </section>
+
+      <section className="y27-band is-lav" aria-labelledby="y27-voices"><div className="y27-in">
+        <h2 id="y27-voices"><Two a="Why they" b="wear it." /></h2>
+        <ul className="y27-voices">
+          {VOICES.map((v) => <li key={v.name}><blockquote>{tr(v.quote)}</blockquote><p>{v.name}</p></li>)}
+        </ul>
+      </div></section>
 
       <section className="y27-band is-paper"><div className="y27-in">
         <h2><Two a="Perfect World isn’t mine anymore." b="It’s ours." /></h2>

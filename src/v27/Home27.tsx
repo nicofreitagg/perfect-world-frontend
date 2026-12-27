@@ -5,35 +5,13 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import { MIN_DESIGNS } from '../v2/data'
 import { FAQ } from '../v2/faq'
 import Shell27 from './Shell27'
-import Strings from './Strings'
-import { CauseFields, Questions, Slide, Two } from './Bits'
-import { KINDS, partnerOf, useItems, type Field } from './data'
+import Strings, { THREADS_MS } from './Strings'
+import { CauseFields, Questions, Two } from './Bits'
+import { FIELDS, KINDS, linkOf, partnerOf, useItems, type Field } from './data'
+import { WORN, wornPic } from './worn'
 
 // Home in the 2027 look: who it's for, the clothes, the people they fund, how it works.
 const FILM_START_S = 1.25
-
-const SHOP = [
-  { slug: 'endangered-oceans', kind: 'tshirt', img: 'oceans', bg: 'apricot' },
-  { slug: 'wild-at-heart', kind: 'hoodie', img: 'wild-hoodie', bg: 'red' },
-  { slug: 'one-world', kind: 'oversized', img: 'one-world-oversized', bg: 'sky' },
-  { slug: 'cool-down', kind: 'tote', img: 'cool-tote', bg: 'yellow' },
-  { slug: 'rich-in-life', kind: 'women', img: 'womens-rich', bg: 'green' },
-  { slug: 'talk-about-it', kind: 'bomber', img: 'talk-bomber', bg: 'lav' },
-] as const
-
-const GIVES = [
-  { name: 'Tote or beanie', kind: 'tote', bg: 'yellow' },
-  { name: 'T-shirt', kind: 'tshirt', bg: 'sky' },
-  { name: 'Oversized shirt', kind: 'oversized', bg: 'lav' },
-  { name: 'Hoodie', kind: 'hoodie', bg: 'apricot' },
-  { name: 'Bomber jacket', kind: 'bomber', bg: 'paper' },
-] as const
-
-const VOICES = [
-  { name: 'Ilai Bachrach', quote: 'Perfect World for me is about creating one world where we care for each other and love each other the way we are, as imperfect beings.' },
-  { name: 'Sandro Gambardella', quote: 'Other than the really cool designs, I love knowing that after I buy something, it goes to a cause that fuels something positive.' },
-  { name: 'Nico Higgins', quote: 'It makes it easier for people to make a difference and help charities they may not have heard of.' },
-]
 
 const FIRST_Q = ['How long will delivery take?', 'How do I find my size?', 'How does giving work?']
 const QUESTIONS = [...FIRST_Q.map((q) => FAQ.find((f) => f.q === q)!), ...FAQ.filter((f) => !FIRST_Q.includes(f.q))]
@@ -59,7 +37,7 @@ function Hero() {
   useEffect(() => {
     // One round by itself, then it stays put.
     if (still || film || turn >= ENDINGS.length) return
-    const t = setTimeout(() => setTurn((n) => n + 1), turn ? 1700 : 2600)
+    const t = setTimeout(() => setTurn((n) => n + 1), turn ? 1700 : THREADS_MS)
     return () => clearTimeout(t)
   }, [turn, still, film])
   const now = turn % ENDINGS.length
@@ -81,7 +59,7 @@ function Hero() {
         {film
           ? <video key="film" src={`/assets/videos/home-film-1111${size}.mp4#t=${FILM_START_S}`} controls autoPlay playsInline aria-label={tr('The Perfect World film')} />
           : <video key="loop" ref={loop} src={still ? undefined : `/assets/videos/home-loop${size}.mp4`} poster={`/v2/img/home-loop${size}.webp`} loop muted playsInline preload="auto" aria-label={tr('Friends laughing and hugging in Munich, wearing Perfect World')} />}
-        {!film && <Strings />}
+        {!film && <Strings opening />}
       </div>
     </section>
   )
@@ -91,9 +69,10 @@ export default function Home27() {
   const tr = useT()
   usePageTitle()
   const items = useItems()
-  const shop = useMemo(() => SHOP.map((s) => {
-    const hit = items?.find((i) => i.style === 'minimal' && i.slug === s.slug && i.kind === s.kind)
-    return { ...s, name: MIN_DESIGNS.find((d) => d.slug === s.slug)!.name, partner: partnerOf(s), href: hit ? `/product/${hit.p.handle}` : `/shop?design=${s.slug}` }
+  const shop = useMemo(() => FIELDS.map(({ slug }) => {
+    const w = WORN[slug]
+    const hit = items?.find((i) => i.style === 'minimal' && i.slug === slug && i.kind === w.kind)
+    return { slug, ...w, name: MIN_DESIGNS.find((d) => d.slug === slug)!.name, partner: partnerOf({ slug }), href: hit ? linkOf(hit, w.colour) : `/shop?design=${slug}` }
   }), [items])
 
   return (
@@ -104,11 +83,14 @@ export default function Home27() {
           <div className="y27-in">
             <h2 id="y27-shop"><Two a="Wear what" b="you hope for." /></h2>
             <p className="y27-lead">{tr('Six designs, each made with one cause. A fixed part of the price is donated to it.')}</p>
-            <ul className="y27-shop">
+            <ul className="y27-shop is-worn">
               {shop.map((s) => (
-                <li key={s.img}>
+                <li key={s.slug}>
                   <A href={s.href}>
-                    <span className={`y27-tile is-${s.bg}`}><img src={`/v2/img/mm-${s.img}.webp`} alt="" loading="lazy" /></span>
+                    <span className="y27-tile">
+                      <img src={wornPic(s.slug)} alt={`${s.name}, ${tr(KINDS[s.kind].name)}`} loading="lazy" />
+                      {s.front && <img src={wornPic(s.slug, 'front')} alt="" loading="lazy" />}
+                    </span>
                     <span className="y27-name">{s.name}</span>
                     <span className="y27-piece">{tr(KINDS[s.kind].name)}, €{KINDS[s.kind].price}</span>
                     <span className="y27-give">€{KINDS[s.kind].give} {tr('donated to')} {s.partner}</span>
@@ -136,34 +118,11 @@ export default function Home27() {
             <ol className="y27-steps">
               <li><b>{tr('Pick a design')}</b>{tr('Each one belongs to one of six causes.')}</li>
               <li><b>{tr('We print it for you')}</b>{tr('Made to order, so there are no piles of unsold stock.')}</li>
-              <li><b>{tr('A fixed amount is donated')}</b>{tr('Already in the price of every piece.')}</li>
+              <li><b>{tr('A fixed amount is donated')}</b>{tr('Between €7.77 and €33.33, already in the price.')}</li>
             </ol>
-          </div>
-        </section>
-
-        <section className="y27-band is-blue" aria-labelledby="y27-gives">
-          <div className="y27-in">
-            <h2 id="y27-gives"><Two a="What each piece" b="gives." /></h2>
-            <p className="y27-lead">{tr('This is what gets donated, not what you pay on top.')}</p>
-            <div className="y27-bar">
-              {GIVES.map((g) => (
-                <div key={g.name} className={`is-${g.bg}`} style={{ ['--n' as string]: Number(KINDS[g.kind].give) }}><b className={`is-${g.bg}`}>€{KINDS[g.kind].give}</b><span>{tr(g.name)}</span></div>
-              ))}
-            </div>
             <A href="/how-giving-works" className="y27-link">{tr('How giving works')}</A>
           </div>
         </section>
-
-        <section className="y27-band is-apricot" aria-labelledby="y27-voices">
-          <div className="y27-in">
-            <h2 id="y27-voices"><Two a="Why they" b="wear it." /></h2>
-            <ul className="y27-voices">
-              {VOICES.map((v) => <li key={v.name}><blockquote>{tr(v.quote)}</blockquote><p>{v.name}</p></li>)}
-            </ul>
-          </div>
-        </section>
-
-        <Slide a="Together." b="Not alone." bg="lav" />
 
         <section className="y27-split is-flip" aria-labelledby="y27-story">
           <img src="/v2/img/vision.webp" alt={tr('Nico, founder of Perfect World')} loading="lazy" />

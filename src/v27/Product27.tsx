@@ -14,7 +14,7 @@ import { useNoDeliveryHere } from '../v2/shipZone'
 import FitScale from '../v2/FitScale'
 import type { ShopifyProduct } from '../types/shopify.types'
 import Shell27 from './Shell27'
-import { Garment, Rack } from './Bits'
+import { Garment, Rack, Worn } from './Bits'
 import { COLOUR, KINDS, SIZE, coloursOf, fieldOf, itemOf, optOf, partnerOf, shotsOf, useItems } from './data'
 
 export default function Product27() {
@@ -116,6 +116,7 @@ function Sheet({ p }: { p: ShopifyProduct }) {
           {p.descriptionHtml ? <div className="pw-desc" dangerouslySetInnerHTML={{ __html: cleanDescription(p.descriptionHtml) }} /> : p.description && <p>{p.description}</p>}
         </div>
       </section>
+      <Worn item={item} items={items} />
       {mates.length > 0 && item.slug && <Rack slug={item.slug} items={mates} />}
       {item.style !== 'logo' && (
         <section className="y27-band is-paper"><div className="y27-in y27-also">
