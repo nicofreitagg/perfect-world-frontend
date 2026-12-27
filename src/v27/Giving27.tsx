@@ -9,7 +9,7 @@ import { Questions, Two } from './Bits'
 import Count from './Count'
 import { FIELDS, KINDS, KIND_ORDER, type Field, type Kind } from './data'
 
-const BG: Record<Kind, Field> = { tshirt: 'sky', women: 'green', oversized: 'lav', hoodie: 'apricot', bomber: 'red', tote: 'yellow', beanie: 'blue' }
+const BG: Record<Kind, Field> = { tshirt: 'sky', women: 'green', oversized: 'grey', hoodie: 'apricot', bomber: 'red', tote: 'brown', beanie: 'blue' }
 const QS = ['How does giving work?', 'How do I know the money really arrives?', 'Can I choose a different cause for a piece?', 'Why a fixed amount instead of 100% of profits?', 'Does the shipping fee go to the cause?', 'Is Perfect World a charity?'].map((q) => FAQ.find((f) => f.q === q)!)
 
 export default function Giving27() {

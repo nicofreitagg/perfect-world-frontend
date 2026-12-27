@@ -60,7 +60,7 @@ export default function Story27() {
         </div>
       </section>
 
-      <section className="y27-band is-lav" aria-labelledby="y27-voices"><div className="y27-in">
+      <section className="y27-band is-sky" aria-labelledby="y27-voices"><div className="y27-in">
         <h2 id="y27-voices"><Two a="Why they" b="wear it." /></h2>
         <ul className="y27-voices">
           {VOICES.map((v) => <li key={v.name}><blockquote>{tr(v.quote)}</blockquote><p>{v.name}</p></li>)}

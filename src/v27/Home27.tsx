@@ -18,7 +18,7 @@ const QUESTIONS = [...FIRST_Q.map((q) => FAQ.find((f) => f.q === q)!), ...FAQ.fi
 
 // The cover: the sentence tries a few endings, the field changes colour with each, and it rests on
 // "care." Tapping the word tries the next one. The threads run across the film.
-const ENDINGS: { w: string; bg: Field }[] = [{ w: 'care.', bg: 'red' }, { w: 'hope.', bg: 'sky' }, { w: 'believe.', bg: 'yellow' }, { w: 'try.', bg: 'green' }]
+const ENDINGS: { w: string; bg: Field }[] = [{ w: 'care.', bg: 'red' }, { w: 'hope.', bg: 'sky' }, { w: 'believe.', bg: 'apricot' }, { w: 'try.', bg: 'green' }]
 
 function Hero() {
   const tr = useT()

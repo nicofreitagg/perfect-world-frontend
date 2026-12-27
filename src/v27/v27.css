@@ -24,8 +24,8 @@
 .y27 .is-apricot{background:#F6A04D;color:var(--ink)}
 .y27 .is-green{background:#22704A;color:var(--paper)}
 .y27 .is-blue{background:#2B5E95;color:var(--paper)}
-.y27 .is-lav{background:#B9A6E8;color:var(--ink)}
-.y27 .is-yellow{background:#F2C230;color:var(--ink)}
+.y27 .is-grey{background:#525C69;color:var(--paper)}
+.y27 .is-brown{background:#7A5A4A;color:var(--paper)}
 .y27 .is-sky{background:#8FD0F0;color:var(--ink)}
 .y27-btn{display:inline-block;padding:16px 26px;background:var(--paper);color:var(--ink)!important;font-weight:500;line-height:1.2}
 .y27-btn.is-ink{color:var(--paper)!important}
@@ -291,7 +291,7 @@
 @media(max-width:640px){.y27-moments>div{grid-template-columns:1fr}}
 
 /* What sits in the shared older parts, dressed for this look */
-.y27 .pw-langnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 18px;max-width:none;margin:0;padding:8px var(--x);background:#F2C230;color:var(--ink);border:0;border-radius:0;box-shadow:none;font:400 16px/1.4 'Inter 27',system-ui,sans-serif}
+.y27 .pw-langnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 18px;max-width:none;margin:0;padding:8px var(--x);background:#F6A04D;color:var(--ink);border:0;border-radius:0;box-shadow:none;font:400 16px/1.4 'Inter 27',system-ui,sans-serif}
 .y27 .pw-langnote button{border-radius:0;background:none;color:inherit;min-height:40px;padding:0;width:auto;height:auto}
 .y27 .pw-langnote-go{font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .y27 .pw-langnote .pw-langnote-x{font-size:24px;min-width:40px}

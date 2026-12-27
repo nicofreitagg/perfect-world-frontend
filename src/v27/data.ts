@@ -6,7 +6,7 @@ import { CAUSES, causeBySlug, causeTitle } from '../v2/causes'
 import { MIN_DESIGNS, NEW_PIECES, PIECES, isNewOG, minDesignOf, pieceOf } from '../v2/data'
 import { hexOf, rankColours, variantColours } from '../v2/colours'
 
-export type Field = 'paper' | 'ink' | 'red' | 'apricot' | 'green' | 'blue' | 'lav' | 'yellow' | 'sky'
+export type Field = 'paper' | 'ink' | 'red' | 'apricot' | 'green' | 'blue' | 'grey' | 'brown' | 'sky'
 
 // Each cause has one colour field, and one strand in the thread.
 export const FIELDS: { slug: string; a: string; b: string; bg: Field; hex: string; line: string; says: string }[] = [
@@ -14,8 +14,8 @@ export const FIELDS: { slug: string; a: string; b: string; bg: Field; hex: strin
   { slug: 'one-world', a: 'One', b: 'world.', bg: 'sky', hex: '#8FD0F0', line: '#8FD0F0', says: 'Hope for children facing the realities of war.' },
   { slug: 'cool-down', a: 'Cool', b: 'down.', bg: 'green', hex: '#22704A', line: '#4CC37F', says: 'Fighting for climate justice, one tree at a time.' },
   { slug: 'endangered-oceans', a: 'Endangered', b: 'oceans.', bg: 'blue', hex: '#2B5E95', line: '#4F92DB', says: 'Saving our oceans, one coral at a time.' },
-  { slug: 'wild-at-heart', a: 'Wild', b: 'at heart.', bg: 'lav', hex: '#B9A6E8', line: '#B9A6E8', says: 'Together for giants. Together for hope.' },
-  { slug: 'rich-in-life', a: 'Rich', b: 'in life.', bg: 'yellow', hex: '#F2C230', line: '#F2C230', says: 'Rethinking what wealth truly means.' },
+  { slug: 'wild-at-heart', a: 'Wild', b: 'at heart.', bg: 'grey', hex: '#525C69', line: '#9FADBE', says: 'Together for giants. Together for hope.' },
+  { slug: 'rich-in-life', a: 'Rich', b: 'in life.', bg: 'brown', hex: '#7A5A4A', line: '#C0937A', says: 'Rethinking what wealth truly means.' },
 ]
 export const fieldOf = (slug?: string) => FIELDS.find((f) => f.slug === slug)
 
@@ -112,4 +112,4 @@ export function leadOf(i: Item, on: string, turn = 0): string | undefined {
 export const linkOf = (i: Item, colour?: string) => `/product/${i.p.handle}${colour ? `?colour=${encodeURIComponent(colour)}` : ''}`
 
 /** The garment that stands for each cause, on its own colour. */
-export const GARMENT: Record<string, string> = { 'talk-about-it': 'talk-bomber', 'one-world': 'one-world', 'cool-down': 'cool-tote', 'endangered-oceans': 'oceans', 'wild-at-heart': 'wild', 'rich-in-life': 'rich' }
+export const GARMENT: Record<string, string> = { 'talk-about-it': 'talk-bomber', 'one-world': 'one-world', 'cool-down': 'cool-tote', 'endangered-oceans': 'oceans', 'wild-at-heart': 'wild-hoodie', 'rich-in-life': 'rich' }
