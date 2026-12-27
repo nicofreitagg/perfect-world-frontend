@@ -65,8 +65,8 @@ export default function Shell27({ children, active }: { children: ReactNode; act
           <button type="button" onClick={() => setLanguage(de ? 'en' : 'de')} aria-label={de ? 'Switch to English' : 'Auf Deutsch lesen'}>{de ? 'EN' : 'DE'}</button>
           <button type="button" onClick={openCart}>{tr('Cart')} ({cartCount})</button>
         </div>
-        <LangNotice />
       </header>
+      <LangNotice />
       <main>{children}</main>
       <footer className="y27-foot">
         <Strings />

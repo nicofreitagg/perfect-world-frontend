@@ -8,7 +8,7 @@ const UP = [{ transform: 'translateY(48px)', opacity: 0 }, { transform: 'none', 
 const WIPE = [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }]
 const RISE = [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }]
 const MOVES: [string, Keyframe[], number, number][] = [
-  ['h2', UP, 700, 0],
+  ['h2:not(aside *)', UP, 700, 0],
   ['h2 i', [{ transform: 'translateX(-.35em) skewX(8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 900, 0],
   ['.y27-bar > div', WIPE, 800, 110],
   ['.y27-tile:not(.y27-card.is-bare *)', RISE, 800, 90],

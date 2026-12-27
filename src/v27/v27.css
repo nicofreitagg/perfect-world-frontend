@@ -250,6 +250,10 @@
 .y27 .y27-text h1{font-size:clamp(44px,6.4vw,92px)}
 
 /* What sits in the shared older parts, dressed for this look */
+.y27 .pw-langnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 18px;max-width:none;margin:0;padding:8px var(--x);background:#F2C230;color:var(--ink);border:0;border-radius:0;box-shadow:none;font:400 16px/1.4 'Inter 27',system-ui,sans-serif}
+.y27 .pw-langnote button{border-radius:0;background:none;color:inherit;min-height:40px;padding:0;width:auto;height:auto}
+.y27 .pw-langnote-go{font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.y27 .pw-langnote .pw-langnote-x{font-size:24px;min-width:40px}
 .y27-on .pw-prose{background:none;border:0;border-radius:0;padding:0;margin-top:clamp(28px,4vw,52px);font-size:18px;line-height:1.6;color:var(--ink)}
 .y27-on .pw-prose :is(h2,h3){font:500 clamp(24px,2.4vw,32px)/1.15 'Inter 27',system-ui,sans-serif;letter-spacing:-.03em;word-spacing:0;margin:1.6em 0 .5em;color:inherit}
 .y27-on .pw-prose h3{font-size:20px}
