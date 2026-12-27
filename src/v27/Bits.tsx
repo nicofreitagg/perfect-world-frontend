@@ -156,7 +156,6 @@ export function Face({ slug }: { slug: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [on, setOn] = useState(false)
   const h = HOPE[slug]
-  const f = fieldOf(slug)!
   const partner = partnerOf({ slug })
   const play = () => {
     document.querySelectorAll<HTMLVideoElement>('.y27-face video').forEach((v) => { if (v !== ref.current) v.pause() })
@@ -166,10 +165,10 @@ export function Face({ slug }: { slug: string }) {
   return (
     <div className="y27-face">
       <video ref={ref} src={`/v2/video/hope-${slug}.mp4`} preload="none" playsInline controls={on} onEnded={(e) => { setOn(false); e.currentTarget.load() }} aria-label={`${h.name}: ${tr('What gives you')} ${tr('hope?')}`} />
-      {!on && <button type="button" onClick={play} aria-label={`${tr('Play the video')}: ${tr('What gives you')} ${tr('hope?')} ${partner}`} style={{ ['--line' as string]: f.line }}>
+      {!on && <button type="button" onClick={play} aria-label={`${tr('What gives you')} ${tr('hope?')} ${tr('Answer from')} ${tr(h.from)}, ${partner}. ${tr('Play the video')}`} style={{ ['--g1' as string]: h.glow[0], ['--g2' as string]: h.glow[1] }}>
         <span className="y27-ask"><Two a="What gives you" b="hope?" /></span>
         <img src={CAUSES.find((c) => c.slug === slug)?.logo} alt="" loading="lazy" />
-        <span className="y27-more">{tr('Play')}</span>
+        <span className="y27-answer"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z" /></svg>{tr('Answer from')} {tr(h.from)}</span>
       </button>}
     </div>
   )

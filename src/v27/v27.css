@@ -263,12 +263,14 @@
 /* What gives them hope: the partners' own answers */
 .y27-face{position:relative;aspect-ratio:4/5;background:#fff}
 .y27-face video{width:100%;height:100%;object-fit:cover}
-.y27-face button{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:clamp(18px,8%,52px);background:#fff;color:var(--ink);container-type:inline-size}
+.y27-face button{position:absolute;inset:0;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:clamp(16px,8%,52px);background:#fff;color:var(--ink);container-type:inline-size}
+.y27-face button::before{content:'';position:absolute;z-index:-1;inset:46% 0 0;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.7,.2,1);background:radial-gradient(95% 88% at 0 100%,var(--g1),transparent),radial-gradient(95% 88% at 100% 100%,var(--g2),transparent)}
+.y27-face button:hover::before{transform:scaleY(1.22)}
 .y27-ask{font-weight:500;font-size:14cqw;letter-spacing:-.045em;line-height:.98}
 .y27-ask i{display:block;font-family:'Serif 27',Georgia,serif;font-weight:400;font-size:1.15em;letter-spacing:-.02em;line-height:.95}
-.y27-face button img{width:56cqw;height:36cqw;object-fit:contain;object-position:0 50%;margin:auto 0}
-.y27-face .y27-more{margin:0;font-size:max(15px,4.4cqw);text-decoration-color:var(--line)}
-.y27-face button:hover .y27-more{text-decoration-thickness:4px}
+.y27-face button img{width:50cqw;height:31cqw;object-fit:contain;object-position:0 50%;margin:9cqw 0 auto}
+.y27-answer{display:flex;align-items:center;gap:.7em;padding:.95em 1.3em;background:var(--ink);color:var(--paper);font-weight:500;font-size:clamp(14px,4.6cqw,20px);line-height:1.2}
+.y27-answer svg{flex:none;width:.8em;fill:currentColor}
 .y27-hope{display:grid;grid-template-columns:minmax(0,clamp(320px,40vw,620px)) 1fr;align-items:center}
 .y27-hope>div+div{padding:clamp(36px,5vw,88px) var(--x) clamp(36px,5vw,88px) clamp(24px,5vw,88px)}
 .y27-hope blockquote{margin:0 0 clamp(20px,2.4vw,34px);font-weight:500;font-size:clamp(28px,3.7vw,58px);letter-spacing:-.04em;line-height:1.08;text-wrap:balance}
@@ -347,7 +349,8 @@
   .y27-worn{gap:0}
   .y27-hope{grid-template-columns:1fr}
   .y27-hope>div+div{padding:32px 20px 48px}
-  .y27-hopes ul{grid-template-columns:1fr 1fr}
+  .y27-hopes ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(74vw,320px);margin-inline:calc(var(--x)*-1);padding-inline:var(--x);scroll-padding-inline:var(--x);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .y27-hopes li{scroll-snap-align:start}
   .y27-worn img{height:64vw}
   .y27-worn h2{font-size:clamp(28px,8.4vw,44px);padding:0 16px}
   .y27-top{flex-wrap:wrap;justify-content:space-between;padding-top:10px;padding-bottom:4px;gap:0 12px}
