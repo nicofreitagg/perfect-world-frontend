@@ -41,14 +41,17 @@
 .y27-tools button{padding:10px 12px;min-height:44px;font-weight:500;font-size:16px;white-space:nowrap}
 
 .y27-hero{display:flex;flex-direction:column;min-height:min(calc(100svh - 78px),900px)}
-.y27-hero-copy{padding:clamp(28px,3.4vw,52px) var(--x) clamp(28px,3vw,44px);transition:background-color .7s,color .5s}
+.y27-hero-copy{display:flex;align-items:center;justify-content:space-between;gap:20px clamp(28px,3vw,56px);padding:clamp(18px,1.7vw,28px) var(--x);transition:background-color .7s,color .5s}
 .y27 h1{font-size:clamp(52px,7vw,108px);letter-spacing:-.045em;line-height:.94}
-.y27 .y27-hero h1{font-size:clamp(50px,8.7vw,150px);letter-spacing:-.055em;line-height:.95;white-space:nowrap}
+.y27 .y27-hero h1{font-size:clamp(50px,5.7vw,104px);letter-spacing:-.05em;line-height:1;white-space:nowrap}
 .y27-hero h1 button{display:inline-grid;font:inherit;letter-spacing:inherit;text-align:left;vertical-align:baseline;padding:0}
 .y27-ends i{grid-area:1/1;opacity:0;transform:translateY(.45em) rotate(3deg);transform-origin:0 100%;transition:opacity .3s,transform .6s cubic-bezier(.16,.8,.24,1)}
 .y27-ends i.is-on{opacity:1;transform:none;transition-delay:.12s}
-.y27-hero-copy>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:clamp(18px,2vw,30px)}
-.y27-hero-copy p{font-size:clamp(18px,1.7vw,24px);line-height:1.35;max-width:24em}
+.y27-hero-copy>div{display:grid;gap:14px}
+.y27-hero-copy p{font-size:clamp(16px,1.25vw,20px);line-height:1.35;max-width:19em}
+.y27-hero-copy .y27-btn{padding:12px 22px}
+.y27-hero-copy .y27-acts{column-gap:22px}
+@media(max-width:1180px){.y27-hero-copy{display:block}.y27-hero-copy>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px}}
 .y27-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
 .y27-in>.y27-acts,.y27-chero .y27-acts{margin-top:30px}
 .y27-hero-pic{position:relative;flex:1;min-height:400px;background-size:cover;background-position:50% 30%}
@@ -357,10 +360,10 @@
   .y27-logo img{height:42px}
   .y27-top nav{order:3;width:100%;justify-content:space-between;margin:0;gap:10px}
   .y27-hero{min-height:0}
-  .y27-hero-copy{padding:26px 20px 26px}
-  .y27 .y27-hero h1{font-size:clamp(42px,13.6vw,84px);white-space:normal}
+  .y27-hero-copy{padding:18px 20px 20px}
+  .y27 .y27-hero h1{font-size:clamp(38px,11.6vw,76px);line-height:.96;white-space:normal}
   .y27-ends{display:block;white-space:nowrap}
-  .y27-hero-copy>div{margin-top:18px}
+  .y27-hero-copy>div{gap:14px;margin-top:12px}
   .y27-hero-pic{flex:none;min-height:0;aspect-ratio:1/1}
   .y27 h1{font-size:clamp(46px,14vw,78px)}
   .y27 .y27-chero h1{font-size:clamp(50px,15.5vw,84px)}
