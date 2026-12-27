@@ -2,8 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useCart } from '../contexts/CartContext'
 import { createCheckout } from '../utils/shopify'
 import { getCollectionKey, formatDisplayTitle } from '../utils/productGrouping'
-import { CAUSES } from './causes'
-import { PIECES, NEW_PIECES, MIN_DESIGNS, minDesignOf, pieceOf } from './data'
+import { CAUSES, causeTitle } from './causes'
+import { PIECES, NEW_PIECES, MIN_DESIGNS, isNewOG, minDesignOf, pieceOf } from './data'
 import { useT } from './t'
 import { useCutout } from './cutout'
 
@@ -22,6 +22,10 @@ const partnerOf = (title: string) => {
 // A readable line name: Minimal titles ("T-Shirt | Minimal | A World Below") become design + piece.
 const nameOf = (title: string) => {
   const d = /minimal/i.test(title) ? MIN_DESIGNS.find((x) => x.slug === minDesignOf(title)?.slug) : undefined
+  if (isNewOG(title)) {
+    const c = CAUSES.find((x) => x.name === getCollectionKey(title))
+    if (c) return { name: causeTitle(c.name), sub: 'OG' }
+  }
   return d ? { name: d.name, sub: 'Minimal' } : { name: formatDisplayTitle(title), sub: '' }
 }
 function Thumb({ src }: { src: string }) {
