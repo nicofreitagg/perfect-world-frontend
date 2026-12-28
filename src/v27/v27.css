@@ -343,6 +343,15 @@
 .y27-on aside[aria-label][style] .pw-tear{display:none}
 .y27-on div[role=dialog][style*="2147481000"]{box-shadow:none!important;outline:2px solid #141414}
 .y27-on div[role=dialog][style*="2147481000"] button{font-weight:500!important}
+/* A slim bar along the bottom, so it never lies on the cover's headline. */
+@media(min-width:1000px){
+  .y27-on div[role=dialog][style*="2147481000"]:not(:has(input)){display:flex;align-items:center;gap:12px 28px;max-width:none!important;padding:14px 20px!important}
+  .y27-on div[role=dialog][style*="2147481000"]:not(:has(input))>p{margin:0!important}
+  .y27-on div[role=dialog][style*="2147481000"]:not(:has(input))>p+p{flex:1}
+  /* One notice at a time in that corner. */
+  .y27-on:has(div[role=dialog][style*="2147481000"]) .fixed.bottom-4.right-4{visibility:hidden}
+  .y27-on div[role=dialog][style*="2147481000"]:not(:has(input))>div{min-width:300px}
+}
 .y27-on [aria-labelledby=pw-waitlist-title]{border-radius:0;background:#141414;border:0;box-shadow:none;backdrop-filter:none;font-family:'Inter 27',system-ui,sans-serif}
 .y27-on [aria-labelledby=pw-waitlist-title] *{border-radius:0;font-family:inherit}
 .y27-on [aria-labelledby=pw-waitlist-title] h3{font-weight:500;letter-spacing:-.03em}
@@ -430,7 +439,7 @@
 .y27 .y27-hero:not(.is-film){position:relative;height:calc(100svh - var(--menu));min-height:0}
 .y27 .y27-pin .y27-hero{position:sticky;top:0;height:100svh}
 .y27 .y27-pin .y27-hero-copy{bottom:var(--menu)!important}
-.y27 .y27-hero:not(.is-film) .y27-hero-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;background:none;color:var(--paper);align-items:flex-end;padding-bottom:clamp(112px,9vw,136px)}
+.y27 .y27-hero:not(.is-film) .y27-hero-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;background:none;color:var(--paper);align-items:flex-end;padding-bottom:clamp(144px,11vw,172px)}
 .y27 .y27-hero:not(.is-film) .y27-hero-pic::after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgb(20 20 20/.2) 30%,rgb(20 20 20/.62) 72%,rgb(20 20 20/.72));pointer-events:none}
 .y27 .y27-hero.is-film .y27-hero-copy{background:var(--ink);color:var(--paper)}
 .y27 .ends-sky h1 button{color:#86D2FF}
@@ -440,7 +449,7 @@
 @media(max-width:700px){
   .y27{--menu:112px}
   .y27 .y27-hero:not(.is-film) .y27-hero-pic{flex:1;aspect-ratio:auto}
-  .y27 .y27-hero:not(.is-film) .y27-hero-copy{padding-bottom:88px}
+  .y27 .y27-hero:not(.is-film) .y27-hero-copy{padding-bottom:108px}
 }
 .y27 .y27-stage{z-index:2}
 .y27 .y27-hero.is-film .y27-hero-pic{z-index:2}

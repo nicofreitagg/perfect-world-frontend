@@ -70,7 +70,9 @@ function homeStops(root: HTMLElement): Stop[] {
   }
   const pin = root.querySelector('.y27-pin')?.getBoundingClientRect()
   // The line is laid as the cover looks when it lets go; `hold` moves its first part along until then.
-  const low = pin ? pin.bottom - base.top - (pin.top - base.top) : 0
+  // Measured from the headline itself, so a notice bar above the page can't push the two together.
+  const hero = root.querySelector('.y27-hero')?.getBoundingClientRect(), copy = root.querySelector('.y27-hero-copy')?.getBoundingClientRect()
+  const low = pin && hero && copy ? pin.bottom - base.top - (hero.bottom - copy.bottom) : 0
   const pic = box('.y27-hero-pic'), shop = box('.y27-shop'), causes = box('.y27-causes .y27-strings'), fields = box('.y27-fields')
   const [one, two] = [...root.querySelectorAll('.y27-split')].map((e) => { const r = e.getBoundingClientRect(); const p = e.querySelector('img')!.getBoundingClientRect(); return { top: r.top - base.top, bottom: r.bottom - base.top, left: p.left - base.left, right: p.right - base.left } })
   const faq = box('.y27-faq'), end = box('.y27-end'), foot = box('.y27-foot .y27-strings')
@@ -88,7 +90,7 @@ function homeStops(root: HTMLElement): Stop[] {
     : [{ x: w * 0.86, y: band - 14, braid: 24 }, { x: w * 0.5, y: band + 16, braid: 24 }, { x: w * 0.15, y: band - 6, braid: 24 }, { x: edge, y: band + 150, braid: thin }, { x: edge + 20, y: fields.bottom + 10, braid: thin }]
   return [
     // Under the headline that stands on the film.
-    ...[-80, w * 0.3, w * 0.68, right - thin].map((x, i) => ({ x, y: (low || pic.bottom) - (small ? 40 : 62) + [6, -6, 4, 14][i], braid: [1, 1, 1, 0.6][i] * (small ? 13 : 24), dark: 1, hold: 1 })),
+    ...[-80, w * 0.3, w * 0.68, right - thin].map((x, i) => ({ x, y: (low || pic.bottom) - (small ? 42 : 56) + [6, -4, 4, 10][i], braid: [1, 1, 1, 0.6][i] * (small ? 12 : 21), dark: 1, hold: 1 })),
     { x: right, y: (pin ? pin.bottom - base.top : pic.bottom) + (small ? 40 : 90), braid: thin },
     { x: right, y: (shop.top + shop.bottom) / 2, braid: thin },
     { x: right, y: shop.bottom, braid: thin },
