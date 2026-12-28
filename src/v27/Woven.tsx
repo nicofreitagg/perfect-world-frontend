@@ -31,8 +31,8 @@ function stops(root: HTMLElement): Stop[] {
   if (!pic || !shop || !causes || !fields || !one || !two || !faq || !end || !foot) return []
   const inner = Math.min(1240, w - 2 * Math.max(w * 0.05, 20))
   const edge = (w - inner) / 4, right = w - edge
-  const thin = Math.min(edge * 0.62, 34), wide = small ? 20 : 44, slim = small ? thin : Math.min(30, w * 0.022)
-  const mid = small ? edge : w / 2
+  const thin = Math.min(edge * 0.62, 34), wide = small ? 20 : 44, slim = small ? thin : Math.min(26, w * 0.018)
+  const mid = small ? edge : w / 2 - 12
   const fan = small ? w / 7 : w / 6
   return [
     { x: -80, y: pic.bottom - pic.h * 0.2, braid: wide, dark: 1 },
@@ -44,7 +44,7 @@ function stops(root: HTMLElement): Stop[] {
     w <= 1000 ? { x: right, y: causes.top - 30, braid: thin } : { x: w * 0.62, y: causes.top + causes.h * 0.35, braid: wide * 0.6, fan: fan * 0.55 },
     { x: w / 2, y: fields.top + 30, braid: 5, fan },
     { x: w / 2, y: fields.bottom - 30, braid: 5, fan },
-    { x: mid, y: one.top + (small ? 20 : 60), braid: slim, dark: 1 },
+    { x: mid, y: one.top + (small ? 20 : 110), braid: slim, dark: 1 },
     { x: mid, y: (one.top + one.bottom) / 2, braid: slim, dark: 1 },
     { x: mid, y: one.bottom - (small ? 24 : 120), braid: slim, dark: 1 },
     { x: small ? right : mid, y: two.top + (small ? 80 : 160), braid: slim },
@@ -76,7 +76,7 @@ function lay(list: Stop[]): Spot[] {
       const fp = p.fan ?? 0, fa = a.fan ?? 0, fb = b.fan ?? 0, fq = q.fan ?? 0
       out.push({
         x: h1 * a.x + h2 * tax + h3 * b.x + h4 * tbx, y: h1 * a.y + h2 * tay + h3 * b.y + h4 * tby,
-        braid: go(a.braid, b.braid), fan: h1 * fa + h2 * slope(p, b, fb - fp) + h3 * fb + h4 * slope(a, q, fq - fa), dark: go(a.dark ?? 0, b.dark ?? 0), nx: 0, ny: 0,
+        braid: go(a.braid, b.braid), fan: h1 * fa + h2 * (fa ? slope(p, b, fb - fp) : 0) + h3 * fb + h4 * (fb ? slope(a, q, fq - fa) : 0), dark: go(a.dark ?? 0, b.dark ?? 0), nx: 0, ny: 0,
       })
     }
   }
@@ -93,7 +93,7 @@ export default function Woven({ root }: { root: RefObject<HTMLElement | null> })
     const el = ref.current, page = root.current, g = el?.getContext('2d')
     if (!el || !page || !g) return
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let line: Spot[] = [], cover = 0, off: Float32Array[] = [], vel: Float32Array[] = []
+    let line: Spot[] = [], cover = 0, sink = [0, 0], off: Float32Array[] = [], vel: Float32Array[] = []
     let w = 0, h = 0, top = 0, raf = 0, last = 0, shown = 0, px = 0, py = 0, had = false, key = ''
 
     const phase = (k: number, i: number, t: number) => (i * STEP) / (105 + k * 11) + k * 2.4 + t * (0.32 + k * 0.03)
@@ -106,6 +106,8 @@ export default function Woven({ root }: { root: RefObject<HTMLElement | null> })
       if (now === key) return
       key = now
       line = lay(stops(page))
+      const f = page.querySelector('.y27-fields')?.getBoundingClientRect()
+      sink = f ? [f.top - r.top, f.bottom - r.top] : [0, 0]
       cover = line.findIndex((s) => s.x > r.width * 0.7)
       off = ON_PAPER.map(() => new Float32Array(line.length)); vel = ON_PAPER.map(() => new Float32Array(line.length))
       const d = Math.min(2, window.devicePixelRatio || 1)
@@ -152,6 +154,9 @@ export default function Woven({ root }: { root: RefObject<HTMLElement | null> })
       for (let i = a; i < tip - 1; i += KNOT) {
         const j = Math.min(tip - 1, i + KNOT), m = line[Math.min(line.length - 1, i + 3)]
         const order = [0, 1, 2, 3, 4, 5, 6].sort((p, q) => Math.cos(phase(p, i, t)) - Math.cos(phase(q, i, t)))
+        // Inside the causes' own colours the strings sink away, and surface again below.
+        g.globalAlpha = Math.max(0, Math.min(1, Math.max((sink[0] + 50 - m.y) / 70, (m.y - sink[1] + 24) / 60)))
+        if (!g.globalAlpha) continue
         for (const k of order) {
           g.strokeStyle = mix(k, m.dark)
           g.beginPath()
@@ -160,6 +165,7 @@ export default function Woven({ root }: { root: RefObject<HTMLElement | null> })
           g.stroke()
         }
       }
+      g.globalAlpha = 1
       if (!still && !document.hidden) raf = requestAnimationFrame(draw)
     }
     const wake = () => { if (!raf) raf = requestAnimationFrame(draw) }
