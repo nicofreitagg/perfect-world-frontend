@@ -46,21 +46,21 @@ export default function Story27() {
 
       <Say a="Money should help people," b="not hurt them." bg="green" />
 
-      <section className="y27-film is-ink" aria-label={tr('Founder video')}>
+      <section className="y27-panel y27-film is-ink" aria-label={tr('Founder video')}>
         <video ref={film} src="/v2/video/founder.mp4" poster="/v2/img/founder-poster.jpg" controls={playing} playsInline preload="none" aria-label={tr('A message from Nico')} />
         {!playing && <button type="button" className="y27-btn" onClick={() => { setPlaying(true); film.current?.play().catch(() => {}) }}>{tr('Play the video')}</button>}
       </section>
 
       <section className="y27-split is-flip">
         <img src="/v2/img/y27-hug.webp" alt={tr('Two friends hugging on a Munich street')} loading="lazy" />
-        <div className="is-red">
+        <div className="is-lavender">
           <h2><Two a="Help," b="not take." /></h2>
           <p className="y27-lead">{tr('From day one, Perfect World was my way of showing that buying and business can exist to help, not to take.')}</p>
           <p className="y27-lead">{tr('Because I believe we are stronger together. Change happens and hope grows when we join forces.')}</p>
         </div>
       </section>
 
-      <section className="y27-band is-sky" aria-labelledby="y27-voices"><div className="y27-in">
+      <section className="y27-panel y27-band is-sky" aria-labelledby="y27-voices"><div className="y27-in">
         <h2 id="y27-voices"><Two a="Why they" b="wear it." /></h2>
         <ul className="y27-voices">
           {VOICES.map((v) => <li key={v.name}><blockquote>{tr(v.quote)}</blockquote><p>{v.name}</p></li>)}

@@ -3,7 +3,6 @@ import { useT } from '../v2/t'
 import { CAUSES } from '../v2/causes'
 import { usePageTitle } from '../hooks/usePageTitle'
 import Shell27 from './Shell27'
-import Strings from './Strings'
 import { CauseIcon, HopeAll, Two } from './Bits'
 import { FIELDS, GARMENT } from './data'
 
@@ -17,12 +16,11 @@ export default function Causes27() {
           <h1><Two a="The people doing" b="the work." /></h1>
           <p className="y27-lead">{tr('Six causes, six partners. Each design is made with one of them, and its amount always goes there.')}</p>
         </div></div>
-        <Strings join light className="is-join" />
       </section>
       {FIELDS.map((f, n) => {
         const c = CAUSES.find((x) => x.slug === f.slug)!
         return (
-          <A key={f.slug} href={`/project/${f.slug}`} className={`y27-wide is-${f.bg}${n % 2 ? ' is-flip' : ''}`}>
+          <A key={f.slug} href={`/project/${f.slug}`} className={`y27-panel y27-wide is-${f.bg}${n % 2 ? ' is-flip' : ''}`}>
             <span className="y27-wide-pic"><img src={`/v2/img/mm-${GARMENT[f.slug]}.webp`} alt="" loading="lazy" /></span>
             <span className="y27-wide-copy">
               <CauseIcon slug={f.slug} />

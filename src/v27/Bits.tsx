@@ -28,7 +28,7 @@ export function Say({ a, b, bg }: { a: string; b: string; bg: Field }) {
   useScrollShare(ref)
   const words = [...tr(a).split(/\s+/).map((w) => [w, false] as const), ...tr(b).split(/\s+/).map((w) => [w, true] as const)]
   return (
-    <section ref={ref} className={`y27-say is-${bg}`}>
+    <section ref={ref} className={`y27-panel y27-say is-${bg}`}>
       <p>{words.map(([w, em], n) => {
         const st = { ['--at' as string]: (0.26 + (n / words.length) * 0.26).toFixed(3) }
         return <span key={n}>{em ? <i style={st}>{w}</i> : <span style={st}>{w}</span>} </span>
@@ -89,7 +89,7 @@ export function Rack({ slug, items, head = true, photo = false }: { slug: string
   const w = photo ? WORN[slug] : undefined
   const worn = w && items.find((i) => i.style === 'minimal' && i.kind === w.kind)
   return (
-    <section className={`y27-rack is-${f.bg}${worn ? ' has-photo' : ''}`} aria-label={`${f.a} ${f.b}`}>
+    <section className={`y27-panel y27-rack is-${f.bg}${worn ? ' has-photo' : ''}`} aria-label={`${f.a} ${f.b}`}>
       {worn && w && (
         <A href={linkOf(worn, w.colour)} className="y27-rack-pic">
           <img src={wornPic(slug)} alt={`${tr(worn.name)}, ${tr(KINDS[w.kind].name)}, ${w.colour}`} loading="lazy" />
@@ -147,7 +147,7 @@ export function Worn({ item, items }: { item: Item; items?: Item[] }) {
   const piece = same ? item : items?.find((i) => i.style === 'minimal' && i.slug === item.slug && i.kind === w.kind)
   const label = `${tr(KINDS[w.kind].name)}, ${w.colour}`
   return (
-    <section className={`y27-worn is-${f.bg}`} aria-label={tr('Worn')}>
+    <section className={`y27-panel y27-worn is-${f.bg}`} aria-label={tr('Worn')}>
       <img src={wornPic(item.slug)} alt={`${tr(item.name)}, ${label}`} loading="lazy" />
       {w.front ? <img src={wornPic(item.slug, 'front')} alt={label} loading="lazy" /> : <h2>{tr(f.says)}</h2>}
       <p>{tr('In the photo')}: {same || !piece ? label : <A href={linkOf(piece, w.colour)}>{label}</A>}</p>

@@ -63,7 +63,7 @@ export default function Shop27() {
         </section>
       )}
 
-      <section className="y27-band is-ink" aria-labelledby="y27-made">
+      <section className="y27-panel y27-band is-sand" aria-labelledby="y27-made">
         <div className="y27-in">
           <h2 id="y27-made"><Two a="Made once" b="you order." /></h2>
           <ul className="y27-facts">

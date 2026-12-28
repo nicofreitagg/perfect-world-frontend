@@ -5,12 +5,9 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import { MIN_DESIGNS } from '../v2/data'
 import { FAQ } from '../v2/faq'
 import Shell27 from './Shell27'
-import Strings, { THREADS_MS } from './Strings'
 import { CauseFields, Questions, Two } from './Bits'
 import { FIELDS, KINDS, linkOf, partnerOf, useItems, type Field } from './data'
 import { WORN, wornPic } from './worn'
-import OneField from './OneField'
-import { coverOf, isOneField, isWoven } from './look'
 
 // Home in the 2027 look: who it's for, the clothes, the people they fund, how it works.
 const FILM_START_S = 1.25
@@ -18,20 +15,15 @@ const FILM_START_S = 1.25
 const FIRST_Q = ['How long will delivery take?', 'How do I find my size?', 'How does giving work?']
 const QUESTIONS = [...FIRST_Q.map((q) => FAQ.find((f) => f.q === q)!), ...FAQ.filter((f) => !FIRST_Q.includes(f.q))]
 
-// The cover: the sentence tries a few endings, the field changes colour with each, and it rests on
-// "care." Tapping the word tries the next one. The threads run across the film.
-const ENDINGS: { w: string; bg: Field }[] = [{ w: 'care.', bg: 'red' }, { w: 'hope.', bg: 'sky' }, { w: 'believe.', bg: 'apricot' }, { w: 'try.', bg: 'green' }]
-// The looser version starts calm, without the red (Nico, 28 Dec), and the words also change with the scroll.
-const CALM: typeof ENDINGS = [{ w: 'care.', bg: 'sky' }, { w: 'hope.', bg: 'lavender' }, { w: 'believe.', bg: 'apricot' }, { w: 'try.', bg: 'green' }]
+// The cover: the film, with the sentence on it. It holds still while the first screens of scrolling
+// go through four endings, each in its own colour and for the same stretch, so the scroll alone decides the word.
+const ENDINGS: { w: string; bg: Field }[] = [{ w: 'care.', bg: 'sky' }, { w: 'hope.', bg: 'lavender' }, { w: 'believe.', bg: 'apricot' }, { w: 'try.', bg: 'green' }]
 
 function Hero() {
   const tr = useT()
   const [film, setFilm] = useState(false)
-  const [turn, setTurn] = useState(0)
   const [step, setStep] = useState(0)
-  const [kind] = useState(coverOf)
-  const woven = isWoven(), endings = woven ? CALM : ENDINGS
-  const cover = useRef<HTMLElement>(null)
+  const cover = useRef<HTMLDivElement>(null)
   const [size] = useState(() => (window.matchMedia('(max-width:700px)').matches ? '-43' : ''))
   const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const loop = useRef<HTMLVideoElement>(null)
@@ -43,36 +35,38 @@ function Hero() {
     v.play().catch(() => {})
   }, [still, film])
   useEffect(() => {
-    // One round by itself, then it stays put.
-    if (still || film || step || turn >= ENDINGS.length) return
-    const t = setTimeout(() => setTurn((n) => n + 1), turn ? 1700 : woven ? 1500 : THREADS_MS)
-    return () => clearTimeout(t)
-  }, [turn, step, still, film, woven])
-  useEffect(() => {
-    // While the band stays on screen, every stretch of scrolling brings the next word and colour.
-    if (!woven || still || film) return
+    if (still || film) return
     const onScroll = () => {
-      const el = cover.current
-      if (!el) return
-      const copy = (el.firstElementChild as HTMLElement).offsetHeight
-      const way = kind === 'band' ? el.offsetHeight - copy : kind === 'word' ? copy + 60 : el.offsetHeight * 0.7
-      setStep(Math.max(0, Math.min(ENDINGS.length, Math.ceil((window.scrollY - 24) / (way / ENDINGS.length)))))
+      const r = cover.current?.getBoundingClientRect()
+      if (r) setStep(Math.max(0, Math.min(ENDINGS.length - 1, Math.floor((-r.top / (r.height - window.innerHeight)) * ENDINGS.length))))
     }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [woven, still, film, kind])
-  const now = (turn + step) % ENDINGS.length
+  }, [still, film])
+  // A tap on the word goes to the next one, by scrolling there.
+  const go = () => {
+    const el = cover.current, next = (step + 1) % ENDINGS.length
+    if (still || film || !el) return setStep(next)
+    const from = el.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({ top: next ? from + (el.offsetHeight - window.innerHeight) * ((next + 0.5) / ENDINGS.length) : 0, behavior: 'smooth' })
+  }
+  const play = () => {
+    setFilm(true)
+    window.scrollTo({ top: 0 })
+  }
   return (
-    <section ref={cover} className={'y27-hero' + (woven ? ` is-c-${kind}` : '') + (film ? ' is-film' : '')} id="top">
-      <div className={`y27-hero-copy is-${endings[now].bg}`}>
+    <div ref={cover} className={film || still ? undefined : 'y27-pin'}>
+    <section className={'y27-hero' + (film ? ' is-film' : '')} id="top">
+      <div className={`y27-hero-copy ends-${ENDINGS[step].bg}`}>
         <h1 aria-label="For people who still care.">
-          <span aria-hidden="true">For people who <span className="y27-ends">still <button type="button" tabIndex={-1} onClick={() => setTurn((n) => n + 1)}>{endings.map((e, n) => <i key={e.w} className={n === now ? 'is-on' : undefined}>{e.w}</i>)}</button></span></span>
+          <span aria-hidden="true">For people who <span className="y27-ends">still <button type="button" tabIndex={-1} onClick={go}>{ENDINGS.map((e, n) => <i key={e.w} className={n === step ? 'is-on' : undefined}>{e.w}</i>)}</button></span></span>
         </h1>
         <div>
           <p>{tr('We make clothes that fund people doing something about it.')}</p>
           <div className="y27-acts">
             <A href="/shop" className="y27-btn">{tr('Shop the clothes')}</A>
-            <button type="button" className="y27-link" onClick={() => setFilm(true)} disabled={film}>{tr('Watch the film')}</button>
+            <button type="button" className="y27-link" onClick={play} disabled={film}>{tr('Watch the film')}</button>
           </div>
         </div>
       </div>
@@ -80,9 +74,9 @@ function Hero() {
         {film
           ? <video key="film" src={`/assets/videos/home-film-1111${size}.mp4#t=${FILM_START_S}`} controls autoPlay playsInline aria-label={tr('The Perfect World film')} />
           : <video key="loop" ref={loop} src={still ? undefined : `/assets/videos/home-loop${size}.mp4`} poster={`/v2/img/home-loop${size}.webp`} loop muted playsInline preload="auto" aria-label={tr('Friends laughing and hugging in Munich, wearing Perfect World')} />}
-        {!film && !woven && <Strings opening />}
       </div>
     </section>
+    </div>
   )
 }
 
@@ -128,8 +122,8 @@ export default function Home27() {
             <h2 id="y27-causes"><Two a="Look what we’re" b="capable of." /></h2>
             <p className="y27-lead">{tr('It started as one line. Then six causes joined, and the people who wear them.')}</p>
           </div></div>
-          {isWoven() ? <div className="y27-strings" /> : <Strings join light className="is-join" />}
-          {isOneField() ? <OneField /> : <CauseFields />}
+          <div className="y27-strings" />
+          <CauseFields />
         </section>
 
         <section className="y27-split" aria-labelledby="y27-how">

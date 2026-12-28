@@ -91,7 +91,7 @@ function Sheet({ p }: { p: ShopifyProduct }) {
           <p>{item.style === 'logo' ? 'Perfect World' : <A href={`/shop?design=${item.slug}${item.style === 'og' ? '&og=1' : ''}`}>{item.style === 'og' ? 'OG' : 'Minimal'}</A>}</p>
           <h1>{tr(item.name)}</h1>
           <p className="y27-price">{tr(kind.name)}, €{price.toFixed(2)}</p>
-          <div className={`y27-gives is-${field?.bg ?? 'red'}`}>
+          <div className={`y27-gives is-${field?.bg ?? 'apricot'}`}>
             <b>€{kind.give}</b>
             <p>{partner ? <>{tr('of this is donated to')} <A href={`/project/${item.slug}`}>{partner}</A>.</> : tr('of this is donated, shared by all six partners.')}{does && <span>{tr(does)}</span>}</p>
           </div>

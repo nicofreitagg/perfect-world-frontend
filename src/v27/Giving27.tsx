@@ -9,7 +9,7 @@ import { Questions, Two } from './Bits'
 import Count from './Count'
 import { FIELDS, KINDS, KIND_ORDER, type Field, type Kind } from './data'
 
-const BG: Record<Kind, Field> = { tshirt: 'sky', women: 'green', oversized: 'grey', hoodie: 'apricot', bomber: 'red', tote: 'brown', beanie: 'blue' }
+const BG: Record<Kind, Field> = { tshirt: 'sky', women: 'green', oversized: 'grey', hoodie: 'apricot', bomber: 'lavender', tote: 'brown', beanie: 'blue' }
 const QS = ['How does giving work?', 'How do I know the money really arrives?', 'Can I choose a different cause for a piece?', 'Why a fixed amount instead of 100% of profits?', 'Does the shipping fee go to the cause?', 'Is Perfect World a charity?'].map((q) => FAQ.find((f) => f.q === q)!)
 
 export default function Giving27() {
@@ -28,7 +28,7 @@ export default function Giving27() {
         </div>
       </div></section>
       {/* The whole strip is the price; the coloured part is what is donated. */}
-      <section className="y27-share is-ink" aria-live="polite" style={{ ['--share' as string]: `${share}%` }}>
+      <section className="y27-panel y27-share is-ink" aria-live="polite" style={{ ['--share' as string]: `${share}%` }}>
         <div className={`is-${BG[kind]}`}><b><Count to={k.give} /></b><span>{tr(kind === 'beanie' ? 'donated, shared by all six partners' : "donated to your design's partner")}</span></div>
         <div><b><Count to={k.price} /></b><span>{tr('is what you pay')}</span></div>
       </section>
