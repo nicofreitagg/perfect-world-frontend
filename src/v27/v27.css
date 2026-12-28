@@ -423,6 +423,9 @@
 .is-woven .y27-signup div{gap:8px}
 .is-woven .y27-signup input{padding-left:22px}
 .is-woven .y27-causes{padding-bottom:clamp(56px,8vw,120px)}
+/* The cover's colour fades into the film in eased steps, so no edge or grey band shows. */
+.is-woven .y27-hero-copy{position:relative;z-index:2}
+.is-woven .y27-hero:not(.is-film) .y27-hero-copy::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);height:clamp(110px,17vw,300px);background:inherit;pointer-events:none;--fade:linear-gradient(#000,rgb(0 0 0/.92) 12%,rgb(0 0 0/.76) 26%,rgb(0 0 0/.54) 42%,rgb(0 0 0/.32) 58%,rgb(0 0 0/.14) 75%,rgb(0 0 0/.04) 89%,transparent);-webkit-mask:var(--fade);mask:var(--fade)}
 /* Colour and photo overlap, and paper shows around both. */
 .is-woven .y27-split{background:var(--paper);grid-template-columns:42% 58%;align-items:start;padding-bottom:clamp(90px,9vw,150px)}
 .is-woven .y27-split>img{width:calc(100% - var(--x) + 5vw);margin:clamp(56px,6vw,96px) 0 0 var(--x);height:auto;max-height:none;aspect-ratio:4/5}
