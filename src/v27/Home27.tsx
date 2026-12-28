@@ -10,7 +10,7 @@ import { CauseFields, Questions, Two } from './Bits'
 import { FIELDS, KINDS, linkOf, partnerOf, useItems, type Field } from './data'
 import { WORN, wornPic } from './worn'
 import OneField from './OneField'
-import { isOneField, isWoven } from './look'
+import { coverOf, isOneField, isWoven } from './look'
 
 // Home in the 2027 look: who it's for, the clothes, the people they fund, how it works.
 const FILM_START_S = 1.25
@@ -21,11 +21,17 @@ const QUESTIONS = [...FIRST_Q.map((q) => FAQ.find((f) => f.q === q)!), ...FAQ.fi
 // The cover: the sentence tries a few endings, the field changes colour with each, and it rests on
 // "care." Tapping the word tries the next one. The threads run across the film.
 const ENDINGS: { w: string; bg: Field }[] = [{ w: 'care.', bg: 'red' }, { w: 'hope.', bg: 'sky' }, { w: 'believe.', bg: 'apricot' }, { w: 'try.', bg: 'green' }]
+// The looser version starts calm, without the red (Nico, 28 Dec), and the words also change with the scroll.
+const CALM: typeof ENDINGS = [{ w: 'care.', bg: 'sky' }, { w: 'hope.', bg: 'lavender' }, { w: 'believe.', bg: 'apricot' }, { w: 'try.', bg: 'green' }]
 
 function Hero() {
   const tr = useT()
   const [film, setFilm] = useState(false)
   const [turn, setTurn] = useState(0)
+  const [step, setStep] = useState(0)
+  const [kind] = useState(coverOf)
+  const woven = isWoven(), endings = woven ? CALM : ENDINGS
+  const cover = useRef<HTMLElement>(null)
   const [size] = useState(() => (window.matchMedia('(max-width:700px)').matches ? '-43' : ''))
   const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const loop = useRef<HTMLVideoElement>(null)
@@ -38,17 +44,29 @@ function Hero() {
   }, [still, film])
   useEffect(() => {
     // One round by itself, then it stays put.
-    if (still || film || turn >= ENDINGS.length) return
-    const t = setTimeout(() => setTurn((n) => n + 1), turn ? 1700 : THREADS_MS)
+    if (still || film || step || turn >= ENDINGS.length) return
+    const t = setTimeout(() => setTurn((n) => n + 1), turn ? 1700 : woven ? 1500 : THREADS_MS)
     return () => clearTimeout(t)
-  }, [turn, still, film])
-  const now = turn % ENDINGS.length
-  const woven = isWoven()
+  }, [turn, step, still, film, woven])
+  useEffect(() => {
+    // While the band stays on screen, every stretch of scrolling brings the next word and colour.
+    if (!woven || still || film) return
+    const onScroll = () => {
+      const el = cover.current
+      if (!el) return
+      const copy = (el.firstElementChild as HTMLElement).offsetHeight
+      const way = kind === 'band' ? el.offsetHeight - copy : kind === 'word' ? copy + 60 : el.offsetHeight * 0.7
+      setStep(Math.max(0, Math.min(ENDINGS.length, Math.ceil((window.scrollY - 24) / (way / ENDINGS.length)))))
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [woven, still, film, kind])
+  const now = (turn + step) % ENDINGS.length
   return (
-    <section className={'y27-hero' + (film ? ' is-film' : '')} id="top">
-      <div className={`y27-hero-copy is-${ENDINGS[now].bg}`}>
+    <section ref={cover} className={'y27-hero' + (woven ? ` is-c-${kind}` : '') + (film ? ' is-film' : '')} id="top">
+      <div className={`y27-hero-copy is-${endings[now].bg}`}>
         <h1 aria-label="For people who still care.">
-          <span aria-hidden="true">For people who <span className="y27-ends">still <button type="button" tabIndex={-1} onClick={() => setTurn((n) => n + 1)}>{ENDINGS.map((e, n) => <i key={e.w} className={n === now ? 'is-on' : undefined}>{e.w}</i>)}</button></span></span>
+          <span aria-hidden="true">For people who <span className="y27-ends">still <button type="button" tabIndex={-1} onClick={() => setTurn((n) => n + 1)}>{endings.map((e, n) => <i key={e.w} className={n === now ? 'is-on' : undefined}>{e.w}</i>)}</button></span></span>
         </h1>
         <div>
           <p>{tr('We make clothes that fund people doing something about it.')}</p>

@@ -43,9 +43,10 @@ function stops(root: HTMLElement): Stop[] {
       ? [{ x: gap, y: fields.top + 40, braid: 11 }, { x: gap, y: fields.bottom, braid: 11 }]
       : [{ x: w * 0.86, y: band - 14, braid: 24 }, { x: w * 0.5, y: band + 16, braid: 24 }, { x: w * 0.15, y: band - 6, braid: 24 }, { x: edge, y: band + 150, braid: thin }, { x: edge + 20, y: fields.bottom + 10, braid: thin }]
   return [
-    { x: -80, y: pic.bottom - pic.h * 0.2, braid: wide, dark: 1 },
-    { x: w * 0.3, y: pic.bottom - pic.h * 0.13, braid: wide, dark: 1 },
-    { x: w * 0.7, y: pic.bottom - pic.h * 0.19, braid: wide, dark: 1 },
+    ...(root.querySelector('.is-c-film')
+      // Under the headline that stands on the film.
+      ? [-80, w * 0.3, w * 0.7].map((x, i) => ({ x, y: pic.bottom - (small ? 40 : 62) + [6, -6, 4][i], braid: small ? 13 : 24, dark: 1 }))
+      : [-80, w * 0.3, w * 0.7].map((x, i) => ({ x, y: pic.bottom - pic.h * [0.2, 0.13, 0.19][i], braid: wide, dark: 1 }))),
     { x: right, y: pic.bottom + (small ? 40 : 90), braid: thin },
     { x: right, y: (shop.top + shop.bottom) / 2, braid: thin },
     { x: right, y: shop.bottom, braid: thin },

@@ -424,8 +424,31 @@
 .is-woven .y27-signup input{padding-left:22px}
 .is-woven .y27-causes{padding-bottom:clamp(56px,8vw,120px)}
 /* The menu's paper fades into the cover's colour: short, in eased steps. The film keeps its clean edge. */
-.is-woven .y27-hero-copy{position:relative;padding-top:calc(clamp(18px,1.7vw,28px) + clamp(16px,1.5vw,26px))}
-.is-woven .y27-hero-copy::before{content:'';position:absolute;left:0;right:0;top:-1px;height:clamp(28px,2.9vw,52px);background:var(--paper);pointer-events:none;--fade:linear-gradient(#000,rgb(0 0 0/.92) 12%,rgb(0 0 0/.76) 26%,rgb(0 0 0/.54) 42%,rgb(0 0 0/.32) 58%,rgb(0 0 0/.14) 75%,rgb(0 0 0/.04) 89%,transparent);-webkit-mask:var(--fade);mask:var(--fade)}
+.is-woven .is-c-band.is-film .y27-hero-copy{position:relative}
+.is-woven .is-c-band .y27-hero-copy{position:sticky;top:0;z-index:3;padding-top:calc(clamp(18px,1.7vw,28px) + clamp(16px,1.5vw,26px))}
+.is-woven .is-c-band .y27-hero-copy::before{content:'';position:absolute;left:0;right:0;top:-1px;height:clamp(28px,2.9vw,52px);background:var(--paper);pointer-events:none;--fade:linear-gradient(#000,rgb(0 0 0/.92) 12%,rgb(0 0 0/.76) 26%,rgb(0 0 0/.54) 42%,rgb(0 0 0/.32) 58%,rgb(0 0 0/.14) 75%,rgb(0 0 0/.04) 89%,transparent);-webkit-mask:var(--fade);mask:var(--fade)}
+/* No field: the headline stands on paper and only its last word carries the colour. */
+.is-woven .is-c-word .y27-hero-copy{background:var(--paper);color:var(--ink);padding-top:clamp(18px,2.4vw,40px);padding-bottom:clamp(26px,3vw,48px)}
+.is-woven .is-c-word .y27-hero-copy a.y27-btn{background:var(--ink);color:var(--paper)!important}
+.is-woven .y27-hero.is-film .y27-hero-pic{z-index:2}
+.is-woven :is(.is-c-word,.is-c-film) h1 button{transition:color .7s}
+.is-c-word .is-sky h1 button{color:#3A9FE3}
+.is-c-word .is-lavender h1 button{color:#9A7CEB}
+.is-c-word .is-apricot h1 button{color:#FF9A3D}
+.is-c-word .is-green h1 button{color:#118C59}
+/* The headline on the film, over a soft shade at its foot. */
+.is-woven .is-c-film:not(.is-film){position:relative}
+.is-woven .is-c-film:not(.is-film) .y27-hero-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;background:none;color:var(--paper);align-items:flex-end;padding-bottom:clamp(112px,9vw,136px)}
+.is-woven .is-c-film:not(.is-film) .y27-hero-pic::after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgb(20 20 20/.2) 30%,rgb(20 20 20/.62) 72%,rgb(20 20 20/.72));pointer-events:none}
+.is-woven .is-c-film.is-film .y27-hero-copy{background:var(--ink);color:var(--paper)}
+.is-c-film .is-sky h1 button{color:#86D2FF}
+.is-c-film .is-lavender h1 button{color:#BBA4F6}
+.is-c-film .is-apricot h1 button{color:#FF9A3D}
+.is-c-film .is-green h1 button{color:#3CCB86}
+@media(max-width:700px){
+  .is-woven .is-c-film:not(.is-film) .y27-hero-pic{aspect-ratio:auto;height:calc(100svh - 120px);min-height:520px}
+  .is-woven .is-c-film:not(.is-film) .y27-hero-copy{padding-bottom:88px}
+}
 /* Colour and photo overlap, and paper shows around both. */
 .is-woven .y27-split{background:var(--paper);grid-template-columns:42% 58%;align-items:start;padding-bottom:clamp(90px,9vw,150px)}
 .is-woven .y27-split>img{width:calc(100% - var(--x) + 5vw);margin:clamp(56px,6vw,96px) 0 0 var(--x);height:auto;max-height:none;aspect-ratio:4/5}
