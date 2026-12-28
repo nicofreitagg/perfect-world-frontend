@@ -31,8 +31,8 @@ export function coverOf(): Cover {
   try {
     const c = new URLSearchParams(window.location.search).get('cover')
     if (c) sessionStorage.setItem('pw-cover', c)
-    return all.find((x) => x === sessionStorage.getItem('pw-cover')) ?? 'word'
+    return all.find((x) => x === sessionStorage.getItem('pw-cover')) ?? 'film'
   } catch {
-    return 'word'
+    return 'film'
   }
 }
