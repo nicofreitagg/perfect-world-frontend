@@ -415,7 +415,7 @@
 }
 /* The looser version, home only (?look=woven): colours fade into each other, round buttons, and one
    set of strings through the whole page. The strings lie above the grounds and below the content. */
-.is-woven{position:relative;isolation:isolate;--melt:clamp(70px,8vw,130px);--flow:clamp(150px,17vw,270px)}
+.is-woven{position:relative;isolation:isolate;--melt:clamp(16px,1.8vw,28px);--flow:clamp(36px,4vw,64px);--room:clamp(90px,10vw,150px)}
 .y27-woven{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none}
 .is-woven .y27-top{z-index:80}
 .is-woven :is(.y27-hero-copy>*,.y27-in,.y27-field>*,.y27-end,.y27-split>div>*){position:relative;z-index:2}
@@ -425,13 +425,13 @@
 .is-woven .y27-tile{border-radius:18px}
 .is-woven :is(.y27-steps,.y27-steps li,.y27-faq,.y27-faq details){border-color:color-mix(in srgb,currentColor 40%,transparent)}
 .y27-melt{position:absolute;z-index:0;inset:-1px 0 auto;height:calc(var(--melt)*.6);transition:background-color .7s;pointer-events:none;-webkit-mask:linear-gradient(#000,rgba(0,0,0,.45) 40%,transparent);mask:linear-gradient(#000,rgba(0,0,0,.45) 40%,transparent)}
-.is-woven .y27-hero-copy{background-image:linear-gradient(var(--paper),transparent 26px);padding-top:36px}
+.is-woven .y27-hero-copy{background-image:linear-gradient(var(--paper),transparent 10px);padding-top:28px}
 .is-woven .y27-hero-pic{-webkit-mask:linear-gradient(#000 calc(100% - var(--melt)*.8),transparent);mask:linear-gradient(#000 calc(100% - var(--melt)*.8),transparent)}
-.is-woven .y27-causes{padding-bottom:calc(var(--flow)*.3)}
+.is-woven .y27-causes{padding-bottom:var(--room)}
 .is-woven .y27-field{background:none;overflow:visible}
 .is-woven .y27-field img{position:absolute}
 /* The colours carry on below their fields, under the green that follows, so no light strip parts them. */
-.is-woven .y27-field::before{content:'';position:absolute;z-index:0;inset:calc(var(--melt)*-.7) 0 calc(var(--flow)*-1.4);background:linear-gradient(90deg in oklab,var(--l),var(--c) 30%,var(--c) 70%,var(--r));-webkit-mask:linear-gradient(transparent,#000 calc(var(--melt)*.9));mask:linear-gradient(transparent,#000 calc(var(--melt)*.9))}
+.is-woven .y27-field::before{content:'';position:absolute;z-index:0;inset:calc(var(--melt)*-.7) 0 calc((var(--room) + var(--flow)*1.1)*-1);background:linear-gradient(90deg in oklab,var(--l),var(--c) 9%,var(--c) 91%,var(--r));-webkit-mask:linear-gradient(transparent,#000 calc(var(--melt)*.9));mask:linear-gradient(transparent,#000 calc(var(--melt)*.9))}
 /* Neighbours meet in the same half-way colour, so no edge shows between them. */
 .is-woven .y27-fields{--ab:#6A8EE7;--bc:#2697A0;--cd:#1F7A97;--de:#4870B5;--ef:#886F70}
 .is-woven .is-lavender{--c:#9A7CEB;--l:var(--c);--r:var(--ab)}
@@ -441,22 +441,18 @@
 .is-woven .is-grey{--c:#64799A;--l:var(--de);--r:var(--ef)}
 .is-woven .is-brown{--c:#AB6445;--l:var(--ef);--r:var(--c)}
 .is-woven .y27-split{position:relative;background:linear-gradient(rgba(17,140,89,0),rgba(17,140,89,.5) calc(var(--flow)*.5),#118C59 var(--flow),#118C59 calc(100% - var(--flow)*.8),#F2ECE2)}
-.is-woven .y27-split:not(.is-flip)>div{padding-bottom:calc(var(--flow)*.95)}
-.is-woven .y27-split.is-flip{background:linear-gradient(#F2ECE2 70%,var(--paper))}
+.is-woven .y27-split.is-flip{background:linear-gradient(#F2ECE2 calc(100% - var(--flow)),var(--paper))}
 .is-woven .y27-split>div{background:none}
-.is-woven .y27-split>img{-webkit-mask:linear-gradient(90deg,#000 80%,transparent),linear-gradient(transparent,#000 var(--flow),#000 calc(100% - var(--flow)*.8),transparent);mask:linear-gradient(90deg,#000 80%,transparent),linear-gradient(transparent,#000 var(--flow),#000 calc(100% - var(--flow)*.8),transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
-.is-woven .y27-split.is-flip>img{-webkit-mask-image:linear-gradient(270deg,#000 84%,transparent),linear-gradient(transparent,#000 var(--melt),#000 calc(100% - var(--melt)),transparent);mask-image:linear-gradient(270deg,#000 84%,transparent),linear-gradient(transparent,#000 var(--melt),#000 calc(100% - var(--melt)),transparent)}
 .is-woven .y27-end{-webkit-mask:linear-gradient(transparent,#000 var(--melt));mask:linear-gradient(transparent,#000 var(--melt))}
 .is-woven .y27-foot{position:relative}
-.is-woven .y27-foot::before{content:'';position:absolute;z-index:2;left:0;right:0;bottom:100%;height:calc(var(--melt)*1.6);background:linear-gradient(transparent,var(--ink));pointer-events:none}
+.is-woven .y27-foot::before{content:'';position:absolute;z-index:2;left:0;right:0;bottom:100%;height:var(--melt);background:linear-gradient(transparent,var(--ink));pointer-events:none}
 @media(max-width:1000px){
   .is-woven .y27-field::before{bottom:calc(var(--melt)*-.7);-webkit-mask:linear-gradient(transparent,#000 calc(var(--melt)*1.4));mask:linear-gradient(transparent,#000 calc(var(--melt)*1.4))}
-  .is-woven .y27-field:nth-child(n+5)::before{bottom:calc(var(--flow)*-1.4)}
+  .is-woven .y27-field:nth-child(n+5)::before{bottom:calc((var(--room) + var(--flow)*1.1)*-1)}
 }
-@media(min-width:701px) and (max-width:1000px){.is-woven .y27-field:nth-child(4)::before{bottom:calc(var(--flow)*-1.4)}.is-woven .is-green{--r:var(--c)}.is-woven .is-blue{--l:var(--c)}}
+@media(min-width:701px) and (max-width:1000px){.is-woven .y27-field:nth-child(4)::before{bottom:calc((var(--room) + var(--flow)*1.1)*-1)}.is-woven .is-green{--r:var(--c)}.is-woven .is-blue{--l:var(--c)}}
 @media(max-width:700px){
   .is-woven .is-sky,.is-woven .is-blue{--r:var(--c)}
   .is-woven .is-green,.is-woven .is-grey{--l:var(--c)}
-  .is-woven .y27-split>img,.is-woven .y27-split.is-flip>img{-webkit-mask:linear-gradient(transparent,#000 var(--melt),#000 calc(100% - var(--melt)),transparent);mask:linear-gradient(transparent,#000 var(--melt),#000 calc(100% - var(--melt)),transparent)}
 }
 @media(prefers-reduced-motion:reduce){.y27 *{animation:none!important;transition:none!important}}

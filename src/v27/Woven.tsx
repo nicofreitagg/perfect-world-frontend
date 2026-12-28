@@ -44,7 +44,7 @@ function stops(root: HTMLElement): Stop[] {
     w <= 1000 ? { x: right, y: causes.top - 30, braid: thin } : { x: w * 0.62, y: causes.top + causes.h * 0.35, braid: wide * 0.6, fan: fan * 0.55 },
     { x: w / 2, y: fields.top + 30, braid: 5, fan },
     { x: w / 2, y: fields.bottom - 30, braid: 5, fan },
-    { x: mid, y: one.top + (small ? 20 : 110), braid: slim, dark: 1 },
+    { x: mid, y: one.top + (small ? 20 : 60), braid: slim, dark: 1 },
     { x: mid, y: (one.top + one.bottom) / 2, braid: slim, dark: 1 },
     { x: mid, y: one.bottom - (small ? 24 : 120), braid: slim, dark: 1 },
     { x: small ? right : mid, y: two.top + (small ? 80 : 160), braid: slim },
@@ -126,7 +126,7 @@ export default function Woven({ root }: { root: RefObject<HTMLElement | null> })
         el.style.transform = `translateY(${top}px)`
       }
       g.clearRect(0, 0, w, h)
-      g.lineWidth = w <= 700 ? 3 : 5
+      g.lineWidth = w <= 700 ? 3 : 4.5
       g.lineCap = g.lineJoin = 'round'
       const ticks = Math.max(1, Math.min(3, Math.round((now - last) / 16)))
       const dt = Math.min(60, now - last); last = now
