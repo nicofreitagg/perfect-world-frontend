@@ -15,8 +15,10 @@ function asked(): string | null {
   }
 }
 
-export const isLook27 = () => ['2027', 'woven'].includes(asked() ?? '')
+export const isLook27 = () => /^(2027|woven[ab]?)$/.test(asked() ?? '')
 
-// The looser version (28 Dec): colours fade into each other and one set of strings runs through
+// The looser version (28 Dec): air between the colours and one set of strings through
 // the whole page. Home only so far, with ?look=woven, so it can sit next to the current one.
-export const isWoven = () => asked() === 'woven'
+export const isWoven = () => /^woven[ab]?$/.test(asked() ?? '')
+// Two ways to show the six causes: ?look=wovena is one field that changes colour, ?look=wovenb is six panels with air and the strings running over and under them.
+export const isOneField = () => asked() === 'wovena'

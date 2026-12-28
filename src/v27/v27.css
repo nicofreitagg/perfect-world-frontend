@@ -413,39 +413,67 @@
   .y27-voices li{grid-template-columns:1fr}
   .y27-end{height:78vw}
 }
-/* The looser version, home only (?look=woven): full colours cut along flowing lines, round buttons, and
-   one set of strings through the whole page, above the grounds and below the content. */
-.is-woven{position:relative;isolation:isolate;--wave:clamp(26px,3.4vw,52px);--w1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C150 2 330 0 520 22S880 58 1080 34S1340 6 1440 18V61H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;--w2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 12C180 40 340 56 560 38S900 2 1100 14S1330 44 1440 34V61H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+/* The looser version, home only (?look=wovena / wovenb): crisp colours with air between them, photos that
+   step out of their colour, and one set of strings through the whole page. */
+.is-woven{position:relative;isolation:isolate}
 .y27-woven{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none}
 .is-woven .y27-top{z-index:80}
-.is-woven :is(.y27-hero-copy>*,.y27-in,.y27-field>*,.y27-end,.y27-split>div>*){position:relative;z-index:2}
-.is-woven .y27-field img{position:absolute}
+.is-woven :is(.y27-hero-copy>*,.y27-in,.y27-end,.y27-split>img,.y27-split>div>*,.y27-one>*){position:relative;z-index:2}
 .is-woven :is(.y27-btn,.y27-signup input,.y27-signup button){border-radius:999px}
 .is-woven .y27-signup div{gap:8px}
 .is-woven .y27-signup input{padding-left:22px}
-.is-woven .y27-tile{border-radius:18px}
-.is-woven :is(.y27-causes,.y27-split,.y27-split>img,.y27-foot,.y27-hero-copy,.y27-band){position:relative}
-.is-woven .y27-causes{padding-bottom:clamp(110px,11vw,170px)}
-.is-woven .y27-field{background:none}
-.is-woven .y27-field p{white-space:normal}
-@media(max-width:1000px){.is-woven .y27-field{padding-bottom:36px}}
-.y27-flow{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-/* Each ground reaches into the one above it with a wave. */
-.is-woven .y27-hero-copy::after,.is-woven .y27-hero+.y27-band::before,.is-woven .y27-split::before,.is-woven #faq::before,.is-woven .y27-foot::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:var(--wave);background:var(--paper);-webkit-mask:var(--w1);mask:var(--w1);pointer-events:none}
-.is-woven .y27-hero-copy::after{z-index:1;top:calc(100% - 1px);bottom:auto;background:inherit;transform:scaleY(-1);height:calc(var(--wave)*.8)}
-.is-woven .y27-split::before{left:46%;background:#118C59}
-.is-woven .y27-split.is-flip::before{left:0;right:46%;background:#F2ECE2;-webkit-mask:var(--w2);mask:var(--w2)}
-.is-woven .y27-hero+.y27-band::before{-webkit-mask:var(--w2);mask:var(--w2)}
-.is-woven .y27-foot::before{z-index:2;background:var(--ink);-webkit-mask:var(--w2);mask:var(--w2)}
-.is-woven .y27-split{background:#118C59}
-.is-woven .y27-split.is-flip{background:#F2ECE2}
-.is-woven .y27-split>img{height:calc(100% + var(--wave));max-height:none;margin-top:calc(var(--wave)*-1);-webkit-clip-path:url(#y27-cut-l);clip-path:url(#y27-cut-l)}
-.is-woven .y27-split.is-flip>img{-webkit-clip-path:url(#y27-cut-r);clip-path:url(#y27-cut-r)}
-.is-woven .y27-end{-webkit-clip-path:url(#y27-cut-t);clip-path:url(#y27-cut-t)}
+.is-woven .y27-causes{padding-bottom:clamp(56px,8vw,120px)}
+/* Colour and photo overlap, and paper shows around both. */
+.is-woven .y27-split{background:var(--paper);grid-template-columns:42% 58%;align-items:start;padding-bottom:clamp(90px,9vw,150px)}
+.is-woven .y27-split>img{width:calc(100% - var(--x) + 5vw);margin:clamp(56px,6vw,96px) 0 0 var(--x);height:auto;max-height:none;aspect-ratio:4/5}
+.is-woven .y27-split>div{min-height:clamp(480px,46vw,720px);padding:64px var(--x) 64px calc(5vw + 84px)}
+.is-woven .y27-split.is-flip{grid-template-columns:58% 42%}
+.is-woven .y27-split.is-flip>img{margin-left:-5vw;aspect-ratio:1/1}
+.is-woven .y27-split.is-flip>div{min-height:clamp(420px,40vw,620px);padding:64px calc(5vw + 84px) 64px var(--x)}
+/* A: one field in the colour of one cause at a time. */
+.y27-one{display:grid;grid-template-columns:1fr minmax(0,32vw) minmax(150px,15vw);gap:0 clamp(24px,3vw,48px);align-items:end;padding:clamp(40px,4.6vw,72px) var(--x);transition:background-color .7s}
+.y27-one ul{align-self:center;display:grid;gap:clamp(6px,.9vw,14px)}
+.y27-one li{opacity:.65;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.y27-one li.is-on{opacity:1;transform:translateX(14px)}
+.y27-one h3{font-size:clamp(34px,4.3vw,66px);white-space:nowrap}
+.y27-one li a{display:block}
+.y27-one-pic{aspect-ratio:4/5;margin-bottom:calc(clamp(40px,4.6vw,72px)*-1 - clamp(28px,4vw,64px))}
+.y27-one-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.y27-one-pic img.is-on{opacity:1}
+.y27-one-who{animation:y27-who .6s both}
+.y27-one-who p{margin:10px 0 14px;font-size:clamp(14px,1.1vw,17px);line-height:1.4;font-weight:500}
+.y27-one-who b{display:block;font-weight:600}
+.y27 .y27-one-who .y27-more{display:inline-block;margin:0;text-decoration:underline;text-decoration-thickness:2px}
+@keyframes y27-who{from{opacity:0;transform:translateY(8px)}}
+/* B: six panels with air, the strings run over one and under the next. */
+.is-six .y27-fields{max-width:1240px;width:calc(100% - 2*var(--x));margin:auto;gap:clamp(10px,1.4vw,20px);height:clamp(440px,37vw,540px)}
+.is-six .y27-field{z-index:0;padding:20px 16px 20px}
+.is-six .y27-field:nth-child(even){z-index:2;top:clamp(20px,3vw,44px)}
+.is-six .y27-field:is(:hover,:focus-visible){z-index:3}
+@media(min-width:1001px){.is-six .y27-field:is(:hover,:focus-visible){flex-grow:1.9}}
+.is-six .y27-field h3{font-size:clamp(20px,1.95vw,29px)}
+.is-six .y27-field p{white-space:normal}
+@media(max-width:1000px){
+  .is-six .y27-fields{height:auto;row-gap:44px}
+  .is-six .y27-field{min-height:330px}
+  .is-six .y27-causes{padding-bottom:100px}
+  .y27-one{grid-template-columns:1fr 46vw}
+  .y27-one-pic{margin-bottom:0}
+  .y27-one-who{margin-top:24px}
+}
 @media(max-width:700px){
-  .is-woven .y27-split:nth-child(n)::before{display:none}
-  .is-woven .y27-split>img,.is-woven .y27-split.is-flip>img{height:auto;aspect-ratio:1/1.08;margin-top:calc(var(--wave)*-1.5);-webkit-clip-path:url(#y27-cut-t);clip-path:url(#y27-cut-t)}
-  .is-woven .y27-split>div::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:var(--wave);background:inherit;-webkit-mask:var(--w1);mask:var(--w1)}
-  .is-woven .y27-split>div{position:relative}
+  .is-woven .y27-split,.is-woven .y27-split.is-flip{display:block;padding-bottom:56px}
+  .is-woven .y27-split>img,.is-woven .y27-split.is-flip>img{width:calc(100% - 2*var(--x));margin:0 auto -64px;aspect-ratio:1/1.1}
+  .is-woven .y27-split>div,.is-woven .y27-split.is-flip>div{min-height:0;padding:104px 34px 52px}
+  .is-six .y27-fields{gap:16px 12px}
+  .is-six .y27-field{min-height:290px;padding:16px 14px}
+  .is-six .y27-field:nth-child(even){top:22px}
+  .is-six .y27-field:is(:nth-child(4n+1),:nth-child(4n)){z-index:0}
+  .is-six .y27-field:is(:nth-child(4n+2),:nth-child(4n+3)){z-index:2}
+  .is-six .y27-field h3{font-size:clamp(22px,6.4vw,28px)}
+  .y27-one{grid-template-columns:1fr;padding:36px 34px 0 20px}
+  .y27-one h3{font-size:clamp(34px,10vw,46px)}
+  .y27-one-pic{margin:28px 0 0}
+  .y27-one-who{margin:20px 0 32px}
 }
 @media(prefers-reduced-motion:reduce){.y27 *{animation:none!important;transition:none!important}}

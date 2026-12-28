@@ -2,15 +2,15 @@ import { useEffect, useRef, type RefObject } from 'react'
 import { FIELDS } from './data'
 
 // One set of seven strings for the whole page. They start on the cover, run down beside the clothes,
-// open out so each cause's string sinks into its own colour, braid together again below and end in
+// pass over and under the causes, go on past the photos and end in
 // the footer. They draw themselves as the page scrolls, sway a little, and swing when touched.
 const RED = '#E52322' // the red of the logo
 const ON_PAPER = [RED, ...FIELDS.map((f) => f.hex)]
 const ON_DARK = [RED, ...FIELDS.map((f) => (f.slug === 'rich-in-life' ? '#B9785A' : f.line))]
 const STEP = 9, KNOT = 7
 
-/** A place the strings pass: how wide they braid, how far they fan out, and if the ground is dark. */
-type Stop = { x: number; y: number; braid: number; fan?: number; dark?: number }
+/** A place the strings pass: how wide they braid, and if the ground is dark. */
+type Stop = { x: number; y: number; braid: number; dark?: number }
 type Spot = Required<Stop> & { nx: number; ny: number }
 
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
@@ -25,15 +25,23 @@ function stops(root: HTMLElement): Stop[] {
     const r = root.querySelector(sel)?.getBoundingClientRect()
     return r && { top: r.top - base.top, bottom: r.bottom - base.top, h: r.height }
   }
-  const pic = box('.y27-hero-pic'), shop = box('.y27-shop'), causes = box('.y27-causes .y27-strings'), fields = box('.y27-fields')
-  const [one, two] = [...root.querySelectorAll('.y27-split')].map((e) => { const r = e.getBoundingClientRect(); return { top: r.top - base.top, bottom: r.bottom - base.top } })
+  const pic = box('.y27-hero-pic'), shop = box('.y27-shop'), causes = box('.y27-causes .y27-strings'), fields = box('.y27-fields, .y27-one'), single = !!root.querySelector('.y27-one')
+  const [one, two] = [...root.querySelectorAll('.y27-split')].map((e) => { const r = e.getBoundingClientRect(); const p = e.querySelector('img')!.getBoundingClientRect(); return { top: r.top - base.top, bottom: r.bottom - base.top, left: p.left - base.left, right: p.right - base.left } })
   const faq = box('.y27-faq'), end = box('.y27-end'), foot = box('.y27-foot .y27-strings')
   if (!pic || !shop || !causes || !fields || !one || !two || !faq || !end || !foot) return []
   const inner = Math.min(1240, w - 2 * Math.max(w * 0.05, 20))
   const edge = (w - inner) / 4, right = w - edge
   const thin = Math.min(edge * 0.62, 34), wide = small ? 20 : 44, slim = small ? thin : Math.min(26, w * 0.018)
-  const mid = small ? edge : w / 2 - 12
-  const fan = small ? w / 7 : w / 6
+  // Through the causes: down one field, or over and under the six panels (on small screens between them).
+  const mid = small ? edge : one.right + 38, next = small ? right : two.left - 38
+  const cards = [...root.querySelectorAll('.y27-field')], cols = small ? 2 : 3
+  const gap = cards.length ? (cards[cols - 1].getBoundingClientRect().left + cards[cols - 2].getBoundingClientRect().right) / 2 - base.left : 0
+  const band = fields.top + fields.h * 0.37
+  const through: Stop[] = single
+    ? [{ x: small ? right : w * 0.53, y: fields.top + 20, braid: slim, dark: 1 }, { x: small ? right : w * 0.53, y: fields.bottom - 20, braid: slim, dark: 1 }]
+    : w <= 1000
+      ? [{ x: gap, y: fields.top + 40, braid: 11 }, { x: gap, y: fields.bottom, braid: 11 }]
+      : [{ x: w * 0.86, y: band - 14, braid: 24 }, { x: w * 0.5, y: band + 16, braid: 24 }, { x: w * 0.15, y: band - 6, braid: 24 }, { x: edge, y: band + 150, braid: thin }, { x: edge + 20, y: fields.bottom + 10, braid: thin }]
   return [
     { x: -80, y: pic.bottom - pic.h * 0.2, braid: wide, dark: 1 },
     { x: w * 0.3, y: pic.bottom - pic.h * 0.13, braid: wide, dark: 1 },
@@ -41,14 +49,13 @@ function stops(root: HTMLElement): Stop[] {
     { x: right, y: pic.bottom + (small ? 40 : 90), braid: thin },
     { x: right, y: (shop.top + shop.bottom) / 2, braid: thin },
     { x: right, y: shop.bottom, braid: thin },
-    w <= 1000 ? { x: right, y: causes.top - 30, braid: thin } : { x: w * 0.62, y: causes.top + causes.h * 0.35, braid: wide * 0.6, fan: fan * 0.55 },
-    { x: w / 2, y: fields.top + 30, braid: 5, fan },
-    { x: w / 2, y: fields.bottom - 30, braid: 5, fan },
-    { x: mid, y: one.top + (small ? 20 : 60), braid: slim, dark: 1 },
-    { x: mid, y: (one.top + one.bottom) / 2, braid: slim, dark: 1 },
+    { x: right, y: causes.top, braid: thin },
+    ...through,
+    ...(single || w <= 1000 ? [{ x: mid, y: one.top + (small ? 20 : 60), braid: slim, dark: 1 }] : []),
+    { x: single || w <= 1000 ? mid : mid - 70, y: (one.top + one.bottom) / 2, braid: slim, dark: 1 },
     { x: mid, y: one.bottom - (small ? 24 : 120), braid: slim, dark: 1 },
-    { x: small ? right : mid, y: two.top + (small ? 80 : 160), braid: slim },
-    { x: small ? right : mid, y: two.bottom - 140, braid: slim },
+    { x: next, y: two.top + (small ? 80 : 160), braid: slim },
+    { x: next, y: two.bottom - 140, braid: slim },
     { x: right, y: faq.top + 20, braid: thin },
     { x: right, y: faq.bottom, braid: thin },
     { x: right - w * 0.05, y: end.bottom - 40, braid: wide, dark: 1 },
@@ -67,16 +74,14 @@ function lay(list: Stop[]): Spot[] {
     const len = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(2, Math.round(len / STEP))
     // Tangents as long as this stretch, so uneven distances never make it loop.
     const dir = (s: Stop, e: Stop) => { const d = Math.hypot(e.x - s.x, e.y - s.y) || 1; return [((e.x - s.x) / d) * len, ((e.y - s.y) / d) * len] }
-    const slope = (s: Stop, e: Stop, d: number) => (d / (Math.hypot(e.x - s.x, e.y - s.y) || 1)) * len
     const [tax, tay] = dir(p, b), [tbx, tby] = dir(a, q)
     for (let j = 0; j < n; j++) {
       const t = j / n, u = t * t * (3 - 2 * t)
       const h1 = 2 * t ** 3 - 3 * t * t + 1, h2 = t ** 3 - 2 * t * t + t, h3 = 1 - h1, h4 = t ** 3 - t * t
       const go = (c: number, d: number) => c + (d - c) * u
-      const fp = p.fan ?? 0, fa = a.fan ?? 0, fb = b.fan ?? 0, fq = q.fan ?? 0
       out.push({
         x: h1 * a.x + h2 * tax + h3 * b.x + h4 * tbx, y: h1 * a.y + h2 * tay + h3 * b.y + h4 * tby,
-        braid: go(a.braid, b.braid), fan: h1 * fa + h2 * (fa ? slope(p, b, fb - fp) : 0) + h3 * fb + h4 * (fb ? slope(a, q, fq - fa) : 0), dark: go(a.dark ?? 0, b.dark ?? 0), nx: 0, ny: 0,
+        braid: go(a.braid, b.braid), dark: go(a.dark ?? 0, b.dark ?? 0), nx: 0, ny: 0,
       })
     }
   }
@@ -93,21 +98,19 @@ export default function Woven({ root }: { root: RefObject<HTMLElement | null> })
     const el = ref.current, page = root.current, g = el?.getContext('2d')
     if (!el || !page || !g) return
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let line: Spot[] = [], cover = 0, sink = [0, 0], off: Float32Array[] = [], vel: Float32Array[] = []
+    let line: Spot[] = [], cover = 0, off: Float32Array[] = [], vel: Float32Array[] = []
     let w = 0, h = 0, top = 0, raf = 0, last = 0, shown = 0, px = 0, py = 0, had = false, key = ''
 
     const phase = (k: number, i: number, t: number) => (i * STEP) / (105 + k * 11) + k * 2.4 + t * (0.32 + k * 0.03)
     const place = (k: number, i: number, t: number): [number, number] => {
       const s = line[i], away = s.braid * Math.sin(phase(k, i, t)) + off[k][i]
-      return [s.x + s.nx * away + (k ? k - 3.5 : 0) * s.fan, s.y + s.ny * away]
+      return [s.x + s.nx * away, s.y + s.ny * away]
     }
     const measure = () => {
       const r = page.getBoundingClientRect(), now = `${Math.round(r.width)}x${Math.round(r.height)}`
       if (now === key) return
       key = now
       line = lay(stops(page))
-      const f = page.querySelector('.y27-fields')?.getBoundingClientRect()
-      sink = f ? [f.top - r.top, f.bottom - r.top] : [0, 0]
       cover = line.findIndex((s) => s.x > r.width * 0.7)
       off = ON_PAPER.map(() => new Float32Array(line.length)); vel = ON_PAPER.map(() => new Float32Array(line.length))
       const d = Math.min(2, window.devicePixelRatio || 1)
@@ -126,7 +129,7 @@ export default function Woven({ root }: { root: RefObject<HTMLElement | null> })
         el.style.transform = `translateY(${top}px)`
       }
       g.clearRect(0, 0, w, h)
-      g.lineWidth = w <= 700 ? 3 : 4.5
+      g.lineWidth = w <= 700 ? 2 : 2.75
       g.lineCap = g.lineJoin = 'round'
       const ticks = Math.max(1, Math.min(3, Math.round((now - last) / 16)))
       const dt = Math.min(60, now - last); last = now
@@ -154,9 +157,6 @@ export default function Woven({ root }: { root: RefObject<HTMLElement | null> })
       for (let i = a; i < tip - 1; i += KNOT) {
         const j = Math.min(tip - 1, i + KNOT), m = line[Math.min(line.length - 1, i + 3)]
         const order = [0, 1, 2, 3, 4, 5, 6].sort((p, q) => Math.cos(phase(p, i, t)) - Math.cos(phase(q, i, t)))
-        // Inside the causes' own colours the strings sink away, and surface again below.
-        g.globalAlpha = Math.max(0, Math.min(1, Math.max((sink[0] + 50 - m.y) / 70, (m.y - sink[1] + 24) / 60)))
-        if (!g.globalAlpha) continue
         for (const k of order) {
           g.strokeStyle = mix(k, m.dark)
           g.beginPath()
@@ -165,7 +165,6 @@ export default function Woven({ root }: { root: RefObject<HTMLElement | null> })
           g.stroke()
         }
       }
-      g.globalAlpha = 1
       if (!still && !document.hidden) raf = requestAnimationFrame(draw)
     }
     const wake = () => { if (!raf) raf = requestAnimationFrame(draw) }

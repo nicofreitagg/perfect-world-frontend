@@ -19,6 +19,7 @@ export const FIELDS: { slug: string; a: string; b: string; bg: Field; hex: strin
 ]
 // The six cause icons, the same set the carousels use.
 export const ICON: Record<string, string> = { 'talk-about-it': 'talk', 'one-world': 'one-world', 'cool-down': 'cool', 'endangered-oceans': 'oceans', 'wild-at-heart': 'wild', 'rich-in-life': 'rich' }
+export const PLACE: Record<string, string> = { 'talk-about-it': 'Munich, Germany', 'one-world': 'Lviv, Ukraine', 'cool-down': 'Tutzing, Germany', 'endangered-oceans': 'Curaçao, Caribbean', 'wild-at-heart': 'Botswana, Africa', 'rich-in-life': 'Paya, Colombia' }
 export const fieldOf = (slug?: string) => FIELDS.find((f) => f.slug === slug)
 
 const np = (id: string) => NEW_PIECES.find((n) => n.id === id)!

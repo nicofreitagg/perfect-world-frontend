@@ -9,8 +9,8 @@ import Strings, { THREADS_MS } from './Strings'
 import { CauseFields, Questions, Two } from './Bits'
 import { FIELDS, KINDS, linkOf, partnerOf, useItems, type Field } from './data'
 import { WORN, wornPic } from './worn'
-import Flow from './Flow'
-import { isWoven } from './look'
+import OneField from './OneField'
+import { isOneField, isWoven } from './look'
 
 // Home in the 2027 look: who it's for, the clothes, the people they fund, how it works.
 const FILM_START_S = 1.25
@@ -111,8 +111,7 @@ export default function Home27() {
             <p className="y27-lead">{tr('It started as one line. Then six causes joined, and the people who wear them.')}</p>
           </div></div>
           {isWoven() ? <div className="y27-strings" /> : <Strings join light className="is-join" />}
-          <CauseFields />
-          {isWoven() && <Flow />}
+          {isOneField() ? <OneField /> : <CauseFields />}
         </section>
 
         <section className="y27-split" aria-labelledby="y27-how">

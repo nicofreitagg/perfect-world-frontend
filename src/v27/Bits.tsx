@@ -8,7 +8,7 @@ import { MOMENTS, type Moment } from './moments'
 import { calm, useScrollShare } from './motion'
 import { WORN, wornPic } from './worn'
 import { HOPE } from './hope'
-import { FIELDS, GARMENT, ICON, KINDS, type Field, type Item, coloursOf, fieldOf, leadOf, linkOf, partnerOf, shotsOf } from './data'
+import { PLACE, FIELDS, GARMENT, ICON, KINDS, type Field, type Item, coloursOf, fieldOf, leadOf, linkOf, partnerOf, shotsOf } from './data'
 
 /** Plain words, then the ones that carry the feeling, in the serif italic. */
 export function Two({ a, b }: { a: string; b: string }) {
@@ -124,7 +124,6 @@ export function CauseFields() {
     </div>
   )
 }
-const PLACE: Record<string, string> = { 'talk-about-it': 'Munich, Germany', 'one-world': 'Lviv, Ukraine', 'cool-down': 'Tutzing, Germany', 'endangered-oceans': 'Curaçao, Caribbean', 'wild-at-heart': 'Botswana, Africa', 'rich-in-life': 'Paya, Colombia' }
 
 /** Questions as plain rows that open. */
 export function Questions({ list, first }: { list: { q: string; a: string }[]; first?: number }) {

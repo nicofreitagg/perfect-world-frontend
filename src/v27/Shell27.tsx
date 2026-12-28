@@ -9,7 +9,7 @@ import CartDrawer from '../v2/CartDrawerV2'
 import LangNotice from '../v2/LangNotice'
 import Strings from './Strings'
 import Woven from './Woven'
-import { isWoven } from './look'
+import { isOneField, isWoven } from './look'
 import { useReveal } from './motion'
 
 const NAV = [['/shop', 'Shop', 'Shop'], ['/how-giving-works', 'Giving', 'Geben'], ['/projects', 'Causes', 'Projekte'], ['/about', 'Our story', 'Über uns']]
@@ -60,7 +60,7 @@ export default function Shell27({ children, active }: { children: ReactNode; act
     return () => clearTimeout(t)
   }, [])
   return (
-    <div className={'y27' + (woven ? ' is-woven' : '')} ref={root}>
+    <div className={'y27' + (woven ? ' is-woven' + (isOneField() ? ' is-one' : ' is-six') : '')} ref={root}>
       {woven && <Woven root={root} />}
       <header className="y27-top">
         <A href="/" aria-label="Perfect World, home" className="y27-logo"><img src="/v2/img/logo-black.png" alt="Perfect World" /></A>
