@@ -9,6 +9,7 @@ import Strings, { THREADS_MS } from './Strings'
 import { CauseFields, Questions, Two } from './Bits'
 import { FIELDS, KINDS, linkOf, partnerOf, useItems, type Field } from './data'
 import { WORN, wornPic } from './worn'
+import Flow from './Flow'
 import { isWoven } from './look'
 
 // Home in the 2027 look: who it's for, the clothes, the people they fund, how it works.
@@ -61,7 +62,6 @@ function Hero() {
         {film
           ? <video key="film" src={`/assets/videos/home-film-1111${size}.mp4#t=${FILM_START_S}`} controls autoPlay playsInline aria-label={tr('The Perfect World film')} />
           : <video key="loop" ref={loop} src={still ? undefined : `/assets/videos/home-loop${size}.mp4`} poster={`/v2/img/home-loop${size}.webp`} loop muted playsInline preload="auto" aria-label={tr('Friends laughing and hugging in Munich, wearing Perfect World')} />}
-        {woven && <div className={`y27-melt is-${ENDINGS[now].bg}`} />}
         {!film && !woven && <Strings opening />}
       </div>
     </section>
@@ -112,6 +112,7 @@ export default function Home27() {
           </div></div>
           {isWoven() ? <div className="y27-strings" /> : <Strings join light className="is-join" />}
           <CauseFields />
+          {isWoven() && <Flow />}
         </section>
 
         <section className="y27-split" aria-labelledby="y27-how">
