@@ -8,6 +8,8 @@ import { joinList } from '../utils/waitlist'
 import CartDrawer from '../v2/CartDrawerV2'
 import LangNotice from '../v2/LangNotice'
 import Strings from './Strings'
+import Woven from './Woven'
+import { isWoven } from './look'
 import { useReveal } from './motion'
 
 const NAV = [['/shop', 'Shop', 'Shop'], ['/how-giving-works', 'Giving', 'Geben'], ['/projects', 'Causes', 'Projekte'], ['/about', 'Our story', 'Über uns']]
@@ -42,6 +44,7 @@ export default function Shell27({ children, active }: { children: ReactNode; act
   const { language, setLanguage } = useLocale()
   const { cartCount, isCartOpen, openCart, closeCart } = useCart()
   const de = language === 'de'
+  const woven = active === '/' && isWoven()
   const root = useRef<HTMLDivElement>(null)
   useReveal(root)
   // The cart, cookie note and signup sit outside the page; this class dresses them too.
@@ -57,7 +60,8 @@ export default function Shell27({ children, active }: { children: ReactNode; act
     return () => clearTimeout(t)
   }, [])
   return (
-    <div className="y27" ref={root}>
+    <div className={'y27' + (woven ? ' is-woven' : '')} ref={root}>
+      {woven && <Woven root={root} />}
       <header className="y27-top">
         <A href="/" aria-label="Perfect World, home" className="y27-logo"><img src="/v2/img/logo-black.png" alt="Perfect World" /></A>
         <nav aria-label={tr('Main')}>{NAV.map(([href, en, ger]) => <A key={href} href={href} aria-current={active === href ? 'page' : undefined}>{de ? ger : en}</A>)}</nav>
@@ -69,7 +73,7 @@ export default function Shell27({ children, active }: { children: ReactNode; act
       <LangNotice />
       <main>{children}</main>
       <footer className="y27-foot">
-        <Strings />
+        {woven ? <div className="y27-strings" /> : <Strings />}
         <div className="y27-in">
           <h2>Together. <i>Not alone.</i></h2>
           <div className="y27-foot-row">

@@ -9,6 +9,7 @@ import Strings, { THREADS_MS } from './Strings'
 import { CauseFields, Questions, Two } from './Bits'
 import { FIELDS, KINDS, linkOf, partnerOf, useItems, type Field } from './data'
 import { WORN, wornPic } from './worn'
+import { isWoven } from './look'
 
 // Home in the 2027 look: who it's for, the clothes, the people they fund, how it works.
 const FILM_START_S = 1.25
@@ -41,6 +42,7 @@ function Hero() {
     return () => clearTimeout(t)
   }, [turn, still, film])
   const now = turn % ENDINGS.length
+  const woven = isWoven()
   return (
     <section className={'y27-hero' + (film ? ' is-film' : '')} id="top">
       <div className={`y27-hero-copy is-${ENDINGS[now].bg}`}>
@@ -59,7 +61,8 @@ function Hero() {
         {film
           ? <video key="film" src={`/assets/videos/home-film-1111${size}.mp4#t=${FILM_START_S}`} controls autoPlay playsInline aria-label={tr('The Perfect World film')} />
           : <video key="loop" ref={loop} src={still ? undefined : `/assets/videos/home-loop${size}.mp4`} poster={`/v2/img/home-loop${size}.webp`} loop muted playsInline preload="auto" aria-label={tr('Friends laughing and hugging in Munich, wearing Perfect World')} />}
-        {!film && <Strings opening />}
+        {woven && <div className={`y27-melt is-${ENDINGS[now].bg}`} />}
+        {!film && !woven && <Strings opening />}
       </div>
     </section>
   )
@@ -107,7 +110,7 @@ export default function Home27() {
             <h2 id="y27-causes"><Two a="Look what we’re" b="capable of." /></h2>
             <p className="y27-lead">{tr('It started as one line. Then six causes joined, and the people who wear them.')}</p>
           </div></div>
-          <Strings join light className="is-join" />
+          {isWoven() ? <div className="y27-strings" /> : <Strings join light className="is-join" />}
           <CauseFields />
         </section>
 
