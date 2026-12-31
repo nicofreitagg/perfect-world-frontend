@@ -22,6 +22,11 @@ export default function GivingV2() {
     document.body.style.background = '#13110f'
     return () => { document.body.style.background = '' }
   }, [])
+  // The footer's "Where it goes" link lands on that section.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300)
+  }, [])
 
   return (
     <>
@@ -41,7 +46,7 @@ export default function GivingV2() {
     </section>
   </div>
 
-  <section className="pw-iso" aria-label={tr("Where it goes")} style={{ position: "relative", zIndex: "78", maxWidth: "1240px", margin: "0 auto", padding: "clamp(40px, 8vw, 110px) clamp(16px, 4vw, 56px) 0" }}>
+  <section className="pw-iso" id="where" aria-label={tr("Where it goes")} style={{ position: "relative", zIndex: "78", maxWidth: "1240px", margin: "0 auto", padding: "clamp(40px, 8vw, 110px) clamp(16px, 4vw, 56px) 0" }}>
     <h2 style={{ margin: "0", fontWeight: "800", fontSize: "clamp(26px, 4.6vw, 64px)", lineHeight: ".95" }} className="pw-fat">{tr("Where it goes")}</h2>
     <div style={{ marginTop: "34px", background: "#fbf6ec", color: "#0b0b0c", border: "1px solid #e2d6c1", borderRadius: "28px", padding: "clamp(28px, 4vw, 48px)" }}>
       <p style={{ margin: "16px 0 0", fontSize: "clamp(18px, 1.6vw, 21px)", lineHeight: "1.6", color: "#2a2a2a", maxWidth: "820px" }}>{tr("Every design is made with one of six partners, and its amount always goes to that partner. We pass it on directly, and you can ask us any time what a cause has received.")}</p>

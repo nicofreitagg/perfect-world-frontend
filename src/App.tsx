@@ -14,6 +14,14 @@ import WaitlistPopup from './components/ui/WaitlistPopup'
 
 // Route-level code splitting: each page loads on demand so the initial
 // bundle stays small (three.js in particular only loads with Home's scene)
+const Pick = lazy(() => import('./v27/Pick'))
+const Giving27 = lazy(() => import('./v27/Giving27'))
+const Causes27 = lazy(() => import('./v27/Causes27'))
+const Cause27 = lazy(() => import('./v27/Cause27'))
+const Story27 = lazy(() => import('./v27/Story27'))
+const Shop27 = lazy(() => import('./v27/Shop27'))
+const Product27 = lazy(() => import('./v27/Product27'))
+const Design27 = lazy(() => import('./v27/Design27'))
 const HomeGate = lazy(() => import('./v2/HomeGate'))
 const GivingV2 = lazy(() => import('./v2/GivingV2'))
 const V2Only = lazy(() => import('./v2/V2Only'))
@@ -76,15 +84,15 @@ function App() {
           <Suspense fallback={<PageFallback />}>
             <Routes>
               <Route path="/" element={<HomeGate />} />
-              <Route path="/how-giving-works" element={<V2Only><GivingV2 /></V2Only>} />
-              <Route path="/projects" element={<Swap next={<CausesV2 />} current={<ProjectSelection />} />} />
-              <Route path="/project/:slug" element={<Swap next={<CauseV2 />} current={<ProjectPage />} />} />
-              <Route path="/product/:handle" element={<Swap next={<ProductHandleV2 />} current={<ProductDetail />} />} />
-              <Route path="/about" element={<Swap next={<VisionV2 />} current={<AboutUs />} />} />
+              <Route path="/how-giving-works" element={<V2Only><Pick now={<GivingV2 />} next={<Giving27 />} /></V2Only>} />
+              <Route path="/projects" element={<Swap next={<Pick now={<CausesV2 />} next={<Causes27 />} />} current={<ProjectSelection />} />} />
+              <Route path="/project/:slug" element={<Swap next={<Pick now={<CauseV2 />} next={<Cause27 />} />} current={<ProjectPage />} />} />
+              <Route path="/product/:handle" element={<Swap next={<Pick now={<ProductHandleV2 />} next={<Product27 />} />} current={<ProductDetail />} />} />
+              <Route path="/about" element={<Swap next={<Pick now={<VisionV2 />} next={<Story27 />} />} current={<AboutUs />} />} />
               <Route path="/transparency" element={<Swap next={<To to="/how-giving-works" />} current={<AboutUs />} />} />
               <Route path="/founders" element={<Swap next={<To to="/about" />} current={<Founders />} />} />
-              <Route path="/shop" element={<Swap next={<ShopV2 />} current={<Shop />} />} />
-              <Route path="/design/:slug" element={<V2Only><ProductV2 /></V2Only>} />
+              <Route path="/shop" element={<Swap next={<Pick now={<ShopV2 />} next={<Shop27 />} />} current={<Shop />} />} />
+              <Route path="/design/:slug" element={<V2Only><Pick now={<ProductV2 />} next={<Design27 />} /></V2Only>} />
               <Route path="/size-guide" element={<V2Only><SizeGuideV2 /></V2Only>} />
               <Route path="/rich-in-life" element={<Swap next={<To to="/project/rich-in-life" />} current={<RichInLifePreOrder />} />} />
               <Route path="/cart" element={<Swap next={<CartPageV2 />} current={<Cart />} />} />

@@ -29,7 +29,8 @@ export default function WaitlistPopup() {
 
     let timer: ReturnType<typeof setTimeout>
     const show = () => {
-      timer = setTimeout(() => setIsVisible(true), 1200)
+      // Give people time to look around before asking for their email.
+      timer = setTimeout(() => setIsVisible(true), 25000)
     }
 
     // Don't stack on top of the cookie banner — wait until consent is decided.

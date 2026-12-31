@@ -6,6 +6,7 @@ import CartDrawerV2 from './CartDrawerV2'
 import { A } from './A'
 import { useCart } from '../contexts/CartContext'
 import { useT } from './t'
+import { isLook27 } from '../v27/look'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { SIZE_CHARTS } from './sizes'
 
@@ -20,7 +21,7 @@ export function To({ to }: { to: string }) {
 
 export function NotFoundV2() {
   const t = useT()
-  usePageTitle('Not found')
+  usePageTitle(t('Not found'))
   return (
     <Shell>
       <Page kicker={t('oops.')} title={t('This page wandered off.')}>
@@ -36,7 +37,7 @@ export function NotFoundV2() {
 
 export function ContactV2() {
   const t = useT()
-  usePageTitle('Contact')
+  usePageTitle(t('Contact'))
   const [form, setForm] = useState({ name: '', email: '', comment: '' })
   const send = (e: FormEvent) => {
     e.preventDefault()
@@ -46,7 +47,7 @@ export function ContactV2() {
   }
   return (
     <Shell>
-      <Page kicker={t('say hi.')} title={t('Contact us')}>
+      <Page kicker={t('say hi.')} title={t('Contact us')} sub={isLook27() ? t("Questions, ideas, or just something nice to say? We'd love to hear from you.") : undefined}>
         <form onSubmit={send} style={{ display: 'grid', gap: '12px' }}>
           <input aria-label={t('Name')} placeholder={t('Name')} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} style={field} />
           <input aria-label={t('Email')} type="email" required placeholder={t('Email') + ' *'} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} style={field} />
@@ -66,7 +67,8 @@ export function ContactV2() {
 }
 
 export function CartPageV2() {
-  usePageTitle('Cart')
+  const t = useT()
+  usePageTitle(t('Cart'))
   return (
     <Shell>
       <CartDrawerV2 isOpen inline onClose={() => {}} />
@@ -76,7 +78,7 @@ export function CartPageV2() {
 
 export function OrderSuccessV2() {
   const t = useT()
-  usePageTitle('Thank you')
+  usePageTitle(t('Thank you'))
   const [params] = useSearchParams()
   const { clearCart } = useCart()
   const orderId = params.get('order_id')
@@ -108,14 +110,14 @@ export function InfoV2({ k }: { k: 'together' | 'fashionTool' }) {
 /** Size guide with the official Stanley/Stella measurements. */
 export function SizeGuideV2() {
   const t = useT()
-  usePageTitle('Size guide')
+  usePageTitle(t('Size guide'))
   useEffect(() => {
     const id = window.location.hash.slice(1)
     if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300)
   }, [])
   return (
     <Shell active="/shop">
-      <Page kicker={t('fits like this.')} title={t('Size guide')} sub={t('Every piece is a Stanley/Stella garment in organic cotton. These are the official measurements, in centimetres, with the piece laid flat.')}>
+      <Page kicker={t('fits like this.')} title={t('Size guide')} sub={t('These are the official measurements, in centimetres, with the piece laid flat.')}>
         <div className="pw-howto">
           <p><b>A · {t('Half chest')}</b> {t('Straight across the front, 2.5 cm below the armholes.')}</p>
           <p><b>B · {t('Body length')}</b> {t('From the highest point of the shoulder down to the hem.')}</p>
@@ -131,7 +133,7 @@ export function SizeGuideV2() {
                 <thead><tr><th scope="col">{t('Size')}</th>{c.rows.map((r) => <th key={r[0]} scope="col">{r[0]}</th>)}</tr></thead>
                 <tbody>
                   {c.cols.map(([letter, col], i) => (
-                    <tr key={col}><th scope="row">{letter} · {t(col)}</th>{c.rows.map((r) => <td key={r[0]}>{r[i + 1]}</td>)}</tr>
+                    <tr key={col}><th scope="row">{letter} · {t(col)}</th>{c.rows.map((r) => <td key={r[0]}>{t(String(r[i + 1]))}</td>)}</tr>
                   ))}
                 </tbody>
               </table>
