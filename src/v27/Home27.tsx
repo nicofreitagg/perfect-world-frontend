@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { A } from '../v2/A'
-import { useT } from '../v2/t'
+import { useEur, useT } from '../v2/t'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { MIN_DESIGNS } from '../v2/data'
 import { FAQ } from '../v2/faq'
 import Shell27 from './Shell27'
 import { CauseFields, Questions, Two } from './Bits'
-import { FIELDS, KINDS, linkOf, partnerOf, useItems, type Field } from './data'
+import { FIELDS, KINDS, inText, linkOf, partnerOf, useItems, type Field } from './data'
 import { WORN, wornPic } from './worn'
 
 // Home in the 2027 look: who it's for, the clothes, the people they fund, how it works.
@@ -82,6 +82,7 @@ function Hero() {
 
 export default function Home27() {
   const tr = useT()
+  const eur = useEur()
   usePageTitle()
   const items = useItems()
   const shop = useMemo(() => FIELDS.map(({ slug }) => {
@@ -97,7 +98,7 @@ export default function Home27() {
         <section className="y27-band is-paper" aria-labelledby="y27-shop">
           <div className="y27-in">
             <h2 id="y27-shop"><Two a="Wear what" b="you hope for." /></h2>
-            <p className="y27-lead">{tr('Six designs, each made with one cause. A fixed part of the price is donated to it.')}</p>
+            <p className="y27-lead">{tr('Six designs for six causes. Each one helps the people behind it keep going.')}</p>
             <ul className="y27-shop is-worn">
               {shop.map((s) => (
                 <li key={s.slug}>
@@ -107,8 +108,8 @@ export default function Home27() {
                       {s.front && <img src={wornPic(s.slug, 'front')} alt="" loading="lazy" />}
                     </span>
                     <span className="y27-name">{s.name}</span>
-                    <span className="y27-piece">{tr(KINDS[s.kind].name)}, €{KINDS[s.kind].price}</span>
-                    <span className="y27-give">€{KINDS[s.kind].give} {tr('donated to')} {s.partner}</span>
+                    <span className="y27-piece">{tr(KINDS[s.kind].name)}, {eur(KINDS[s.kind].price)}</span>
+                    <span className="y27-give">{eur(KINDS[s.kind].give)} {tr('donated to')} {inText(tr, s.partner)}</span>
                   </A>
                 </li>
               ))}
@@ -120,7 +121,7 @@ export default function Home27() {
         <section className="y27-causes" aria-labelledby="y27-causes">
           <div className="y27-pad"><div className="y27-in">
             <h2 id="y27-causes"><Two a="Look what we’re" b="capable of." /></h2>
-            <p className="y27-lead">{tr('It started as one line. Then six causes joined, and the people who wear them.')}</p>
+            <p className="y27-lead">{tr('It started with a single thread. Then others took hold of it.')}</p>
           </div></div>
           <div className="y27-strings" />
           <CauseFields />
@@ -129,11 +130,11 @@ export default function Home27() {
         <section className="y27-split" aria-labelledby="y27-how">
           <img src="/v2/img/y27-hug.webp" alt={tr('Two friends hugging on a Munich street')} loading="lazy" />
           <div className="is-green">
-            <h2 id="y27-how"><Two a="You wear it." b="They do it." /></h2>
+            <h2 id="y27-how"><Two a="You wear it." b="They make it happen." /></h2>
             <ol className="y27-steps">
-              <li><b>{tr('Pick a design')}</b>{tr('Each one belongs to one of six causes.')}</li>
-              <li><b>{tr('We print it for you')}</b>{tr('Made to order, so there are no piles of unsold stock.')}</li>
-              <li><b>{tr('A fixed amount is donated')}</b>{tr('Between €7.77 and €33.33, already in the price.')}</li>
+              <li><b>{tr('You choose what matters to you')}</b>{tr('The ocean, a child in Lviv, a friend who needs to talk.')}</li>
+              <li><b>{tr('We make it just for you')}</b>{tr('Once you order, and not before. Nothing waits in a warehouse.')}</li>
+              <li><b>{tr('They keep going')}</b>{tr('€7.77 to €33.33 from every piece is donated to the people doing the work.')}</li>
             </ol>
             <A href="/how-giving-works" className="y27-link">{tr('How giving works')}</A>
           </div>

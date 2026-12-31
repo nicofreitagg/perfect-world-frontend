@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { A } from '../v2/A'
-import { useT } from '../v2/t'
+import { useEur, useT } from '../v2/t'
+import { useLocale } from '../contexts/LocaleContext'
 import { useCutout } from '../v2/cutout'
 import { hexOf } from '../v2/colours'
 import { CAUSES } from '../v2/causes'
@@ -8,7 +9,7 @@ import { MOMENTS, type Moment } from './moments'
 import { calm, useScrollShare } from './motion'
 import { WORN, wornPic } from './worn'
 import { HOPE } from './hope'
-import { PLACE, FIELDS, GARMENT, ICON, KINDS, type Field, type Item, coloursOf, fieldOf, leadOf, linkOf, partnerOf, shotsOf } from './data'
+import { PLACE, FIELDS, GARMENT, ICON, KINDS, type Field, type Item, coloursOf, fieldOf, inText, leadOf, linkOf, partnerOf, shotsOf } from './data'
 
 /** Plain words, then the ones that carry the feeling, in the serif italic. */
 export function Two({ a, b }: { a: string; b: string }) {
@@ -57,6 +58,7 @@ export function Garment({ src, alt = '', size = 600, now = false }: { src?: stri
 /** A piece in the shop: the garment on its cause's colour, then what it costs and what is donated. */
 export function Card({ item, turn = 0, bare = false }: { item: Item; turn?: number; bare?: boolean }) {
   const tr = useT()
+  const eur = useEur()
   const f = fieldOf(item.slug)
   const bg: Field = f?.bg ?? 'paper'
   const colours = coloursOf(item)
@@ -69,8 +71,8 @@ export function Card({ item, turn = 0, bare = false }: { item: Item; turn?: numb
       <A href={linkOf(item, lead)}>
         <span className={bare ? 'y27-tile' : `y27-tile is-${item.slug ? bg : 'sand'}`}><Garment src={shotsOf(item.p, over ?? lead)[0]} size={bare ? 420 : 640} /></span>
         <span className="y27-name">{bare ? tr(kind.name) : tr(item.name)}</span>
-        <span className="y27-piece">{bare ? '' : `${tr(kind.name)}, `}€{Number(item.p.priceRange.minVariantPrice.amount).toFixed(2)}</span>
-        {bare ? <span className="y27-give">€{kind.give} {tr('donated')}</span> : <span className="y27-give">€{kind.give} {partner ? `${tr('donated to')} ${partner}` : tr('donated, shared by all six')}</span>}
+        <span className="y27-piece">{bare ? '' : `${tr(kind.name)}, `}{eur(item.p.priceRange.minVariantPrice.amount)}</span>
+        {bare ? <span className="y27-give">{eur(kind.give)} {tr('donated')}</span> : <span className="y27-give">{eur(kind.give)} {partner ? `${tr('donated to')} ${inText(tr, partner)}` : tr('donated, shared by all six')}</span>}
       </A>
       {!bare && colours.length > 1 && (
         <span className="y27-dots">
@@ -182,13 +184,15 @@ export function Face({ slug }: { slug: string }) {
 /** One partner's answer, large: the film beside their words. */
 export function HopeOf({ slug }: { slug: string }) {
   const tr = useT()
+  const { language } = useLocale()
+  const quote = (s: string) => (language === 'de' ? `„${s}“` : `“${s}”`)
   const h = HOPE[slug]
   if (!h) return null
   return (
     <section className="y27-hope is-paper" aria-label={`${tr('What gives you')} ${tr('hope?')}`}>
       <Face slug={slug} />
       <div>
-        <blockquote>“{tr(h.says)}”</blockquote>
+        <blockquote>{quote(tr(h.says))}</blockquote>
         <p><b>{tr(h.name)}</b><br />{h.role && `${tr(h.role)}, `}{partnerOf({ slug })}</p>
         {h.note && <p>{tr(h.note)}</p>}
       </div>

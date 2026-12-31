@@ -13,7 +13,7 @@ const VOICES = [
 
 export default function Story27() {
   const tr = useT()
-  usePageTitle('Our story')
+  usePageTitle(tr('Our story'))
   const film = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
   return (

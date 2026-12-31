@@ -10,7 +10,7 @@ import LangNotice from '../v2/LangNotice'
 import Woven from './Woven'
 import { useReveal } from './motion'
 
-const NAV = [['/shop', 'Shop', 'Shop'], ['/how-giving-works', 'Giving', 'Geben'], ['/projects', 'Causes', 'Projekte'], ['/about', 'Our story', 'Über uns']]
+const NAV = [['/shop', 'Shop', 'Shop'], ['/how-giving-works', 'Giving', 'Wirkung'], ['/projects', 'Causes', 'Projekte'], ['/about', 'Our story', 'Über uns']]
 
 function Signup() {
   const tr = useT()

@@ -14,7 +14,7 @@ const QS = ['How does giving work?', 'How do I know the money really arrives?', 
 
 export default function Giving27() {
   const tr = useT()
-  usePageTitle('How giving works')
+  usePageTitle(tr('How giving works'))
   const [kind, setKind] = useState<Kind>('tshirt')
   const k = KINDS[kind]
   const share = (Number(k.give) / Number(k.price)) * 100
@@ -22,20 +22,20 @@ export default function Giving27() {
     <Shell27 active="/how-giving-works">
       <section className="y27-band is-paper"><div className="y27-in">
         <h1><Two a="Every piece" b="gives." /></h1>
-        <p className="y27-lead">{tr('A fixed amount, already in the price and the same every time. Pick a piece and see.')}</p>
+        <p className="y27-lead">{tr("You know it before you buy, and it's the same every time. Pick a piece and see.")}</p>
         <div className="y27-chips" role="group" aria-label={tr('Pick a piece')}>
           {KIND_ORDER.map((x) => <button key={x} type="button" aria-pressed={x === kind} onClick={() => setKind(x)}>{tr(KINDS[x].name)}</button>)}
         </div>
       </div></section>
       {/* The whole strip is the price; the coloured part is what is donated. */}
       <section className="y27-panel y27-share is-ink" aria-live="polite" style={{ ['--share' as string]: `${share}%` }}>
-        <div className={`is-${BG[kind]}`}><b><Count to={k.give} /></b><span>{tr(kind === 'beanie' ? 'donated, shared by all six partners' : "donated to your design's partner")}</span></div>
-        <div><b><Count to={k.price} /></b><span>{tr('is what you pay')}</span></div>
+        <div className={`is-${BG[kind]}`}><b><Count to={k.give} /></b><span>{tr(kind === 'beanie' ? 'donated, shared by all six partners' : 'donated to the cause on your design')}</span></div>
+        <div><b><Count to={k.price} /></b><span>{tr('what you pay')}</span></div>
       </section>
 
       <section className="y27-band is-paper" id="where"><div className="y27-in">
         <h2><Two a="Where it" b="goes." /></h2>
-        <p className="y27-lead">{tr('Every design is made with one of six partners, and its amount always goes to that partner. We pass it on directly, and you can ask us any time what a cause has received.')}</p>
+        <p className="y27-lead">{tr('Straight to the six partners behind our designs. If you ever want to know what a cause has received, just ask us.')}</p>
         <div className="y27-logos">
           {FIELDS.map((f) => {
             const c = CAUSES.find((x) => x.slug === f.slug)!
@@ -50,7 +50,7 @@ export default function Giving27() {
         <div className="is-green">
           <h2 id="y27-why"><Two a="From profits to a" b="fixed amount." /></h2>
           <p className="y27-lead">{tr('From day one, 100% of profits was the mission behind Perfect World: proof that buying and business can exist to help, not to take.')}</p>
-          <p className="y27-lead">{tr("Since 11.11, that mission has a number: every piece gives a fixed amount, shown next to the price and passed on to the partner. It's our next step in transparency.")}</p>
+          <p className="y27-lead">{tr("Since 11.11, that mission has a number. You see it next to the price, and we pass it on to the partner. The reason behind it hasn't changed.")}</p>
         </div>
       </section>
 

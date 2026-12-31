@@ -25,7 +25,7 @@ function pageStops(root: HTMLElement): Stop[] {
   const foot = root.querySelector('.y27-foot .y27-strings')?.getBoundingClientRect()
   const parts = [...root.querySelectorAll<HTMLElement>('main>*')].filter((e) => e.offsetHeight > 40)
   if (!foot || !parts.length) return []
-  const inner = Math.min(1240, w - 2 * Math.max(w * 0.05, 20))
+  const inner = Math.min(1720, w - 2 * Math.max(w * 0.05, 20))
   const edge = (w - inner) / 4, right = w - edge, thin = Math.min(edge * 0.55, 30), wide = small ? 20 : 44
   const out: Stop[] = []
   parts.forEach((e, n) => {
@@ -77,7 +77,7 @@ function homeStops(root: HTMLElement): Stop[] {
   const [one, two] = [...root.querySelectorAll('.y27-split')].map((e) => { const r = e.getBoundingClientRect(); const p = e.querySelector('img')!.getBoundingClientRect(); return { top: r.top - base.top, bottom: r.bottom - base.top, left: p.left - base.left, right: p.right - base.left } })
   const faq = box('.y27-faq'), end = box('.y27-end'), foot = box('.y27-foot .y27-strings')
   if (!pic || !shop || !causes || !fields || !one || !two || !faq || !end || !foot) return []
-  const inner = Math.min(1240, w - 2 * Math.max(w * 0.05, 20))
+  const inner = Math.min(1720, w - 2 * Math.max(w * 0.05, 20))
   const edge = (w - inner) / 4, right = w - edge
   const thin = Math.min(edge * 0.62, 34), wide = small ? 20 : 44, slim = small ? thin : Math.min(26, w * 0.018)
   // Through the causes: over and under the six panels (on small screens between them).

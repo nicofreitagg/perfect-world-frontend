@@ -9,7 +9,7 @@ import { FIELDS, KINDS, KIND_ORDER, fieldOf, useItems, type Kind } from './data'
 // The shop: six fields, one per cause, with its pieces on them. Pick a piece and it becomes a plain grid.
 export default function Shop27() {
   const tr = useT()
-  usePageTitle('Shop')
+  usePageTitle(tr('Shop'))
   const items = useItems()
   const [params, setParams] = useSearchParams()
   const og = params.has('og') || window.location.hash === '#og'
@@ -32,8 +32,8 @@ export default function Shop27() {
     <Shell27 active="/shop">
       <section className="y27-band is-paper y27-shophead">
         <div className="y27-in">
-          <h1>{cause ? <>{cause.a} <i>{cause.b}</i></> : <Two a="Pick your" b="cause." />}</h1>
-          <p className="y27-lead">{tr(og ? 'OG is where it all began: big, bold back prints.' : 'Minimal is one fine line drawing and a small logo.')}</p>
+          <h1>{cause ? <>{cause.a} <i>{cause.b}</i></> : <Two a="What matters" b="to you?" />}</h1>
+          <p className="y27-lead">{tr(og ? 'OG says it out loud. This is where it all began.' : 'Minimal says it quietly: one fine line and a small logo.')}</p>
           <div className="y27-tabs" role="group" aria-label={tr('Collection')}>
             <button type="button" aria-pressed={!og} onClick={() => line(false)}>Minimal</button>
             <button type="button" aria-pressed={og} onClick={() => line(true)}>OG</button>
@@ -57,7 +57,7 @@ export default function Shop27() {
         <section className="y27-band is-paper" aria-labelledby="y27-logo">
           <div className="y27-in">
             <h2 id="y27-logo"><Two a="For all" b="six." /></h2>
-            <p className="y27-lead">{tr('What these pieces give is shared by all six partners.')}</p>
+            <p className="y27-lead">{tr("Can't choose just one? What these pieces donate is shared by all six.")}</p>
             <div className="y27-shop">{logos.map((i) => <Card key={i.p.id} item={i} />)}</div>
           </div>
         </section>
@@ -65,7 +65,7 @@ export default function Shop27() {
 
       <section className="y27-panel y27-band is-sand" aria-labelledby="y27-made">
         <div className="y27-in">
-          <h2 id="y27-made"><Two a="Made once" b="you order." /></h2>
+          <h2 id="y27-made"><Two a="Made for you," b="not for a shelf." /></h2>
           <ul className="y27-facts">
             <li><b>{tr('Organic cotton')}</b>{tr('T-shirts and hoodies')}</li>
             <li><b>{tr('Recycled fabric')}</b>{tr('Bomber and tote bag')}</li>

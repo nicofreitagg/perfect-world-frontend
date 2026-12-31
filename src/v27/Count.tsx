@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { useEur } from '../v2/t'
 import { calm } from './motion'
 
 /** A number that runs to its new value. */
 export default function Count({ to }: { to: string }) {
+  const eur = useEur()
   const [n, setN] = useState(Number(to))
   const at = useRef(Number(to))
   useEffect(() => {
@@ -17,5 +19,5 @@ export default function Count({ to }: { to: string }) {
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
   }, [to])
-  return <>€{n.toFixed(2)}</>
+  return <>{eur(n)}</>
 }

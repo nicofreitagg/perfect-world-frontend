@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { A } from '../v2/A'
-import { useT } from '../v2/t'
+import { useEur, useT } from '../v2/t'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useCart } from '../contexts/CartContext'
 import { trackViewContent } from '../utils/metaPixel'
@@ -9,13 +9,13 @@ import { getProduct } from '../utils/shopify'
 import { getCollectionKey } from '../utils/productGrouping'
 import { hexOf } from '../v2/colours'
 import { CAUSES, causeBySlug, impactOf } from '../v2/causes'
-import { cleanDescription } from '../v2/richText'
 import { useNoDeliveryHere } from '../v2/shipZone'
 import FitScale from '../v2/FitScale'
 import type { ShopifyProduct } from '../types/shopify.types'
 import Shell27 from './Shell27'
+import About from './About'
 import { Garment, Rack, Worn } from './Bits'
-import { COLOUR, KINDS, SIZE, coloursOf, fieldOf, itemOf, optOf, partnerOf, shotsOf, useItems } from './data'
+import { COLOUR, KINDS, SIZE, coloursOf, fieldOf, inText, itemOf, optOf, partnerOf, shotsOf, useItems } from './data'
 
 export default function Product27() {
   const { handle } = useParams()
@@ -44,6 +44,7 @@ export default function Product27() {
 
 function Sheet({ p }: { p: ShopifyProduct }) {
   const tr = useT()
+  const eur = useEur()
   const item = useMemo(() => itemOf(p)!, [p])
   usePageTitle(p.title.split('|')[0].trim())
   const { addToCart, openCart } = useCart()
@@ -90,10 +91,10 @@ function Sheet({ p }: { p: ShopifyProduct }) {
         <div className="y27-buy is-paper">
           <p>{item.style === 'logo' ? 'Perfect World' : <A href={`/shop?design=${item.slug}${item.style === 'og' ? '&og=1' : ''}`}>{item.style === 'og' ? 'OG' : 'Minimal'}</A>}</p>
           <h1>{tr(item.name)}</h1>
-          <p className="y27-price">{tr(kind.name)}, €{price.toFixed(2)}</p>
+          <p className="y27-price">{tr(kind.name)}, {eur(price)}</p>
           <div className={`y27-gives is-${field?.bg ?? 'apricot'}`}>
-            <b>€{kind.give}</b>
-            <p>{partner ? <>{tr('of this is donated to')} <A href={`/project/${item.slug}`}>{partner}</A>.</> : tr('of this is donated, shared by all six partners.')}{does && <span>{tr(does)}</span>}</p>
+            <b>{eur(kind.give)}</b>
+            <p>{partner ? <>{tr('of this is donated to')} {inText(tr, partner) !== partner && `${tr('the')} `}<A href={`/project/${item.slug}`}>{partner}</A>.</> : tr('of this is donated, shared by all six partners.')}{does && <span>{tr(does)}</span>}</p>
           </div>
           {colours.length > 1 && (
             <fieldset>
@@ -109,11 +110,11 @@ function Sheet({ p }: { p: ShopifyProduct }) {
           )}
           <FitScale piece={item.kind} />
           <button type="button" className="y27-btn is-ink y27-add" disabled={!variant} onClick={add}>
-            {variant ? `${tr('Add to cart')}, €${price.toFixed(2)}` : tr(noShip ? "We don't deliver to your country yet" : 'Sold out')}
+            {variant ? `${tr('Add to cart')}, ${eur(price)}` : tr(noShip ? "We don't deliver to your country yet" : 'Sold out')}
           </button>
           {noShip && !variant && <p>{tr('Currently we only ship within the EU and Switzerland. We hope to come to you soon.')} {tr('Still keen? Write to us at')} <a href="mailto:info@perfectworld.global">info@perfectworld.global</a>{tr(', maybe we can find a way.')}</p>}
           <p className="y27-when">{tr('Made to order in about 1½ to 2 weeks. Shipping from €5.95.')}</p>
-          {p.descriptionHtml ? <div className="pw-desc" dangerouslySetInnerHTML={{ __html: cleanDescription(p.descriptionHtml) }} /> : p.description && <p>{p.description}</p>}
+          <About item={item} />
         </div>
       </section>
       <Worn item={item} items={items} />
